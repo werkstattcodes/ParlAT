@@ -1,11 +1,3 @@
-# failed extractions are distinct from successful empty replies
-
-    Code
-      analyse_fixture(data, "openai/test", text_column = "full_text")
-    Condition
-      Error in `value[[3L]]()`:
-      ! Argument extraction failed for submission "s1". Check provider access, structured output support and input size.
-
 # verbatim quotes and well-formed extraction records are required
 
     Code

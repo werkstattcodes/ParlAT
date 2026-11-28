@@ -30,7 +30,7 @@ group. Fewer topics may be returned.}
 A list containing \code{arguments} with topic assignments (\code{group_id}),
 \code{submissions}, \code{groups} (IDs, names and definitions), \code{frequencies} (total
 occurrences, distinct submissions and proportions per topic),
-\code{direction_frequencies} (the same counts separately for pro and contra)
+\code{direction_frequencies} (the same counts for each direction requested at extraction)
 and \code{metadata} (grouping settings and extraction metadata).
 }
 \description{

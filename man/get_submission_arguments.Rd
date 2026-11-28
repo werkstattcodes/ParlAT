@@ -38,6 +38,7 @@ A \code{parlat_submission_arguments} list with \code{arguments} (one row per
 occurrence: \code{submission_id}, unique \code{argument_id}, \code{argument}, \code{direction}
 and a \code{quotes} list-column), \code{submissions} (\code{submission_id}, \code{status} and
 \code{n_arguments}) and \code{metadata} (model, settings and analysed denominator).
+Failed submissions include a short \code{failure_reason}; other rows have \code{NA}.
 Status is \code{"analysed"}, \code{"missing_text"} or \code{"failed"}. Unanalysed
 submissions have \code{NA} argument counts.
 }

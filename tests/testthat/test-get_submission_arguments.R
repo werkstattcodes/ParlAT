@@ -24,7 +24,7 @@ test_that("frequencies count submissions once and retain zero-argument cases", {
       ),
       groups = list(list(group_id = "g1", group_name = "Resources", definition = "Cost and time")),
       assign = {
-        batch <- jsonlite::fromJSON(input)
+        batch <- jsonlite::fromJSON(input)$arguments
         lapply(batch$argument_id, function(id) list(argument_id = id, group_id = "g1"))
       }
     )
@@ -65,7 +65,9 @@ test_that("failed extractions are distinct from successful empty replies", {
   expect_equal(result$submissions$status, c("failed", "analysed"))
   expect_equal(result$submissions$n_arguments, c(NA_integer_, 0L))
   expect_equal(result$metadata$n_analysed, 1L)
-  expect_snapshot(error = TRUE, analyse_fixture(data, "openai/test", text_column = "full_text"))
+  expect_equal(result$submissions$failure_reason, c("Model request failed", NA))
+  err <- tryCatch(get_submission_arguments(data, "openai/test", text_column = "full_text"), error = identity)
+  expect_identical(conditionMessage(err$parent), "Simulated provider error")
 })
 
 test_that("verbatim quotes and well-formed extraction records are required", {

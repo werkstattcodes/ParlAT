@@ -18,10 +18,12 @@ test_that("shared topics retain both directions without double-counting submissi
         "empty" = list()
       ),
       groups = list(list(group_id = "g1", group_name = "Resources", definition = "Cost and time")),
-      assign = lapply(
-        jsonlite::fromJSON(input)$argument_id,
-        function(id) list(argument_id = id, group_id = "g1")
-      )
+      assign = {
+        payload <- jsonlite::fromJSON(input)
+        expect_false(grepl("Cost and time", prompt, fixed = TRUE))
+        expect_equal(payload$codebook$definition, "Cost and time")
+        lapply(payload$arguments$argument_id, function(id) list(argument_id = id, group_id = "g1"))
+      }
     )
   })
   extracted <- get_submission_arguments(data, "openai/test")
@@ -50,6 +52,11 @@ test_that("shared topics retain both directions without double-counting submissi
   expect_equal(pro$arguments$direction, "pro")
   expect_equal(pro$submissions$n_arguments, c(1L, 0L, 0L))
   contra <- get_submission_arguments(data, "openai/test", direction = "contra")
+  for (one_side in list(pro, contra)) {
+    counts <- group_submission_arguments(one_side, "openai/test")$direction_frequencies
+    expect_identical(counts$direction, one_side$metadata$direction)
+    expect_equal(counts$n_arguments, nrow(one_side$arguments))
+  }
   expect_equal(contra$arguments$direction, rep("contra", 3))
   expect_equal(contra$submissions$n_arguments, c(2L, 1L, 0L))
 })
