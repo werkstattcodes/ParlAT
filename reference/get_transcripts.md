@@ -158,9 +158,9 @@ download.
                   echo = TRUE)
 #> Results on the Parliament website:
 #> https://www.parlament.gv.at/recherchieren/protokolle?STENO_211GP_CODE=XXVIII&STENO_211NBVS=NRSITZ&STENO_211search=gesundheit
-#> Hits: 24
+#> Hits: 27
   dplyr::glimpse(result)
-#> Rows: 24
+#> Rows: 27
 #> Columns: 8
 #> $ date                    <date> 2024-12-11, 2025-03-26, 2025-04-24, 2025-05-1…
 #> $ meeting_url             <chr> "/gegenstand/XXVIII/NRSITZ/5", "/gegenstand/XX…
