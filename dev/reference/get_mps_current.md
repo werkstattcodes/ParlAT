@@ -325,34 +325,29 @@ for the requested institution is returned.
 #> Results on the Parliament website:
 #> https://www.parlament.gv.at/recherchieren/personen/nationalrat/index.html?WFW_002M=M&WFW_002W=W
 #> Hits: 183
-#> ⠙ Fetching MPs' names 3/183 | ETA:  1m
-#> ⠹ Fetching MPs' names 9/183 | ETA:  1m
-#> ⠸ Fetching MPs' names 17/183 | ETA:  1m
-#> ⠼ Fetching MPs' names 26/183 | ETA:  1m
-#> ⠴ Fetching MPs' names 35/183 | ETA:  1m
-#> ⠦ Fetching MPs' names 43/183 | ETA: 49s
-#> ⠧ Fetching MPs' names 52/183 | ETA: 46s
-#> ⠇ Fetching MPs' names 60/183 | ETA: 43s
-#> ⠏ Fetching MPs' names 69/183 | ETA: 40s
-#> ⠋ Fetching MPs' names 78/183 | ETA: 37s
-#> ⠙ Fetching MPs' names 86/183 | ETA: 34s
-#> ⠹ Fetching MPs' names 95/183 | ETA: 31s
-#> ⠸ Fetching MPs' names 103/183 | ETA: 28s
-#> ⠼ Fetching MPs' names 112/183 | ETA: 25s
-#> ⠴ Fetching MPs' names 120/183 | ETA: 22s
-#> ⠦ Fetching MPs' names 129/183 | ETA: 19s
-#> ⠧ Fetching MPs' names 138/183 | ETA: 16s
-#> ⠇ Fetching MPs' names 146/183 | ETA: 13s
-#> ⠏ Fetching MPs' names 155/183 | ETA: 10s
-#> ⠋ Fetching MPs' names 163/183 | ETA:  7s
-#> ⠙ Fetching MPs' names 172/183 | ETA:  4s
-#> ⠹ Fetching MPs' names 180/183 | ETA:  1s
+#> ⠙ Fetching MPs' names 4/183 | ETA: 47s
+#> ⠹ Fetching MPs' names 6/183 | ETA: 47s
+#> ⠸ Fetching MPs' names 17/183 | ETA: 45s
+#> ⠼ Fetching MPs' names 29/183 | ETA: 41s
+#> ⠴ Fetching MPs' names 40/183 | ETA: 38s
+#> ⠦ Fetching MPs' names 51/183 | ETA: 35s
+#> ⠧ Fetching MPs' names 63/183 | ETA: 32s
+#> ⠇ Fetching MPs' names 74/183 | ETA: 29s
+#> ⠏ Fetching MPs' names 85/183 | ETA: 26s
+#> ⠋ Fetching MPs' names 96/183 | ETA: 23s
+#> ⠙ Fetching MPs' names 108/183 | ETA: 20s
+#> ⠹ Fetching MPs' names 119/183 | ETA: 17s
+#> ⠸ Fetching MPs' names 130/183 | ETA: 14s
+#> ⠼ Fetching MPs' names 141/183 | ETA: 11s
+#> ⠴ Fetching MPs' names 153/183 | ETA:  8s
+#> ⠦ Fetching MPs' names 164/183 | ETA:  5s
+#> ⠧ Fetching MPs' names 175/183 | ETA:  2s
 #> Fetched 183 MPs' names.
 #> 
   dplyr::glimpse(nr_members)
 #> Rows: 183
 #> Columns: 10
-#> $ time_stamp                     <dttm> 2026-11-29 22:21:56, 2026-11-29 22:21:…
+#> $ time_stamp                     <dttm> 2026-11-29 22:51:18, 2026-11-29 22:51:…
 #> $ name                           <chr> "Lisa Aldali", "Mag. Katrin Auer", "Mag…
 #> $ pad_intern                     <chr> "38385", "30688", "30668", "30689", "19…
 #> $ party                          <chr> "NEOS", "SPÖ", "NEOS", "SPÖ", "ÖVP", "S…
@@ -375,7 +370,7 @@ for the requested institution is returned.
   dplyr::glimpse(br_female_vienna)
 #> Rows: 4
 #> Columns: 11
-#> $ time_stamp                     <dttm> 2026-11-29 22:23:00, 2026-11-29 22:23:…
+#> $ time_stamp                     <dttm> 2026-11-29 22:52:06, 2026-11-29 22:52:…
 #> $ pad_intern                     <chr> "32831", "84868", "17881", "33455"
 #> $ name                           <chr> "Mag. Dr. Julia Deutsch", "Mag. Daniela…
 #> $ electoral_district_region_code <chr> "9 Wien", "9 Wien", "9 Wien", "9 Wien"
@@ -395,17 +390,16 @@ for the requested institution is returned.
 #> Results on the Parliament website:
 #> https://www.parlament.gv.at/recherchieren/personen/nationalrat/index.html?WFW_002M=M&WFW_002W=W&WFW_002WP=SP%C3%96
 #> Hits: 41
-#> ⠙ Fetching MPs' names 3/41 | ETA: 13s
-#> ⠹ Fetching MPs' names 9/41 | ETA: 11s
-#> ⠸ Fetching MPs' names 18/41 | ETA:  8s
-#> ⠼ Fetching MPs' names 26/41 | ETA:  5s
-#> ⠴ Fetching MPs' names 35/41 | ETA:  2s
+#> ⠙ Fetching MPs' names 4/41 | ETA: 10s
+#> ⠹ Fetching MPs' names 10/41 | ETA:  8s
+#> ⠸ Fetching MPs' names 21/41 | ETA:  5s
+#> ⠼ Fetching MPs' names 32/41 | ETA:  2s
 #> Fetched 41 MPs' names.
 #> 
   dplyr::glimpse(spo_nr)
 #> Rows: 41
 #> Columns: 10
-#> $ time_stamp                     <dttm> 2026-11-29 22:23:02, 2026-11-29 22:23:…
+#> $ time_stamp                     <dttm> 2026-11-29 22:52:08, 2026-11-29 22:52:…
 #> $ name                           <chr> "Mag. Katrin Auer", "Roland Baumann", "…
 #> $ pad_intern                     <chr> "30688", "30689", "14835", "30693", "14…
 #> $ party                          <chr> "SPÖ", "SPÖ", "SPÖ", "SPÖ", "SPÖ", "SPÖ…
