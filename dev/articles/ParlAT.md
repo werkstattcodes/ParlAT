@@ -27,45 +27,45 @@ df_current <- get_mps_current(institution = "NR", echo=TRUE)
 #> 
 #> ⠼ Fetching MPs' names 22/183 | ETA:  1m
 #> 
-#> ⠴ Fetching MPs' names 29/183 | ETA:  1m
+#> ⠴ Fetching MPs' names 30/183 | ETA:  1m
 #> 
-#> ⠦ Fetching MPs' names 37/183 | ETA:  1m
+#> ⠦ Fetching MPs' names 38/183 | ETA:  1m
 #> 
 #> ⠧ Fetching MPs' names 45/183 | ETA:  1m
 #> 
 #> ⠇ Fetching MPs' names 53/183 | ETA:  1m
 #> 
-#> ⠏ Fetching MPs' names 60/183 | ETA: 48s
+#> ⠏ Fetching MPs' names 61/183 | ETA: 47s
 #> 
-#> ⠋ Fetching MPs' names 68/183 | ETA: 45s
+#> ⠋ Fetching MPs' names 69/183 | ETA: 44s
 #> 
-#> ⠙ Fetching MPs' names 76/183 | ETA: 42s
+#> ⠙ Fetching MPs' names 76/183 | ETA: 41s
 #> 
-#> ⠹ Fetching MPs' names 84/183 | ETA: 39s
+#> ⠹ Fetching MPs' names 84/183 | ETA: 38s
 #> 
-#> ⠸ Fetching MPs' names 91/183 | ETA: 36s
+#> ⠸ Fetching MPs' names 92/183 | ETA: 35s
 #> 
-#> ⠼ Fetching MPs' names 99/183 | ETA: 33s
+#> ⠼ Fetching MPs' names 100/183 | ETA: 32s
 #> 
-#> ⠴ Fetching MPs' names 107/183 | ETA: 30s
+#> ⠴ Fetching MPs' names 107/183 | ETA: 29s
 #> 
-#> ⠦ Fetching MPs' names 114/183 | ETA: 27s
+#> ⠦ Fetching MPs' names 115/183 | ETA: 26s
 #> 
-#> ⠧ Fetching MPs' names 122/183 | ETA: 24s
+#> ⠧ Fetching MPs' names 123/183 | ETA: 23s
 #> 
-#> ⠇ Fetching MPs' names 130/183 | ETA: 21s
+#> ⠇ Fetching MPs' names 131/183 | ETA: 20s
 #> 
-#> ⠏ Fetching MPs' names 137/183 | ETA: 18s
+#> ⠏ Fetching MPs' names 139/183 | ETA: 17s
 #> 
-#> ⠋ Fetching MPs' names 145/183 | ETA: 15s
+#> ⠋ Fetching MPs' names 146/183 | ETA: 14s
 #> 
-#> ⠙ Fetching MPs' names 153/183 | ETA: 12s
+#> ⠙ Fetching MPs' names 154/183 | ETA: 11s
 #> 
-#> ⠹ Fetching MPs' names 161/183 | ETA:  9s
+#> ⠹ Fetching MPs' names 162/183 | ETA:  8s
 #> 
-#> ⠸ Fetching MPs' names 168/183 | ETA:  6s
+#> ⠸ Fetching MPs' names 170/183 | ETA:  5s
 #> 
-#> ⠼ Fetching MPs' names 176/183 | ETA:  3s
+#> ⠼ Fetching MPs' names 177/183 | ETA:  2s
 #> 
 #> Fetched 183 MPs' names.
 nrow(df_current)
@@ -233,19 +233,18 @@ MPs (top 5 are shown below).
 
 df_mandates <- get_mandates(pad_intern=df_current$pad_intern, institution = "NR")
 #> ⠙ Fetching mandates 6/183 | ETA: 31s
-#> ⠹ Fetching mandates 7/183 | ETA: 31s
-#> ⠸ Fetching mandates 21/183 | ETA: 33s
-#> ⠼ Fetching mandates 35/183 | ETA: 30s
-#> ⠴ Fetching mandates 49/183 | ETA: 28s
-#> ⠦ Fetching mandates 64/183 | ETA: 25s
-#> ⠧ Fetching mandates 78/183 | ETA: 22s
-#> ⠇ Fetching mandates 92/183 | ETA: 19s
-#> ⠏ Fetching mandates 107/183 | ETA: 16s
-#> ⠋ Fetching mandates 121/183 | ETA: 13s
-#> ⠙ Fetching mandates 136/183 | ETA: 10s
-#> ⠹ Fetching mandates 150/183 | ETA:  7s
-#> ⠸ Fetching mandates 164/183 | ETA:  4s
-#> ⠼ Fetching mandates 179/183 | ETA:  1s
+#> ⠹ Fetching mandates 12/183 | ETA: 33s
+#> ⠸ Fetching mandates 26/183 | ETA: 32s
+#> ⠼ Fetching mandates 40/183 | ETA: 29s
+#> ⠴ Fetching mandates 55/183 | ETA: 26s
+#> ⠦ Fetching mandates 69/183 | ETA: 24s
+#> ⠧ Fetching mandates 83/183 | ETA: 21s
+#> ⠇ Fetching mandates 98/183 | ETA: 18s
+#> ⠏ Fetching mandates 112/183 | ETA: 15s
+#> ⠋ Fetching mandates 127/183 | ETA: 12s
+#> ⠙ Fetching mandates 141/183 | ETA:  9s
+#> ⠹ Fetching mandates 155/183 | ETA:  6s
+#> ⠸ Fetching mandates 168/183 | ETA:  3s
 #> Fetched mandates for 183 persons.
 #> 
 
