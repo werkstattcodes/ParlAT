@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ParlAT</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.1.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,12 +43,12 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="parlat-development-version">ParlAT (development version)<a class="anchor" aria-label="anchor" href="#parlat-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.1" id="parlat-011">ParlAT 0.1.1<a class="anchor" aria-label="anchor" href="#parlat-011"></a></h2>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p><code><a href="../reference/get_events.html">get_events()</a></code> now orders events by descending date and ascending link within each date, preventing row-order differences between API calls for events on the same day.</p></li>
-<li><p><code><a href="../reference/get_items.html">get_items()</a></code> and <code><a href="../reference/get_events.html">get_events()</a></code> no longer treat a lone <code>date_end</code> as a start date. Previously, <code>get_items(date_end = "29-11-2022")</code> returned items <em>from</em> 29 November 2022 onwards instead of up to that date (likewise for <code><a href="../reference/get_events.html">get_events()</a></code>). An open bound is now sent to the API as <code>"null"</code>, as <code><a href="../reference/get_transcripts.html">get_transcripts()</a></code> already did. Calls that supply both <code>date_start</code> and <code>date_end</code>, or only <code>date_start</code>, return the same results as before.</p></li>
-<li><p><code>get_plenary_meeting_details(details_on = "timeline")</code> now returns one row per statement in <code>statements</code>, with <code>protocol_ref</code> (e.g. <code>"RN/6"</code>) and <code>protocol_url</code> filled in. The API delivers the protocol cell as a one-row data frame; it was coerced column by column, which multiplied every statement into about seven rows and left <code>protocol_url</code> as <code>NA</code>.</p></li>
+<h3 id="bug-fixes-0-1-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-1"></a></h3>
+<ul><li><p><code><a href="../reference/get_events.html">get_events()</a></code> now orders events by descending date and ascending link within each date, preventing row-order differences between API calls for events on the same day (<a href="https://github.com/werkstattcodes/ParlAT/issues/45" class="external-link">#45</a>).</p></li>
+<li><p><code><a href="../reference/get_items.html">get_items()</a></code> and <code><a href="../reference/get_events.html">get_events()</a></code> no longer treat a lone <code>date_end</code> as a start date. Previously, <code>get_items(date_end = "29-11-2022")</code> returned items <em>from</em> 29 November 2022 onwards instead of up to that date (likewise for <code><a href="../reference/get_events.html">get_events()</a></code>). An open bound is now sent to the API as <code>"null"</code>, as <code><a href="../reference/get_transcripts.html">get_transcripts()</a></code> already did. Calls that supply both <code>date_start</code> and <code>date_end</code>, or only <code>date_start</code>, return the same results as before (<a href="https://github.com/werkstattcodes/ParlAT/issues/46" class="external-link">#46</a>).</p></li>
+<li><p><code>get_plenary_meeting_details(details_on = "timeline")</code> now returns one row per statement in <code>statements</code>, with <code>protocol_ref</code> (e.g. <code>"RN/6"</code>) and <code>protocol_url</code> filled in. The API delivers the protocol cell as a one-row data frame; it was coerced column by column, which multiplied every statement into about seven rows and left <code>protocol_url</code> as <code>NA</code> (<a href="https://github.com/werkstattcodes/ParlAT/issues/47" class="external-link">#47</a>).</p></li>
 </ul></div>
 </div>
     <div class="section level2">

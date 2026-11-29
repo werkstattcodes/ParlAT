@@ -19,45 +19,49 @@ the function
 df_current <- get_mps_current(institution = "NR", echo=TRUE)
 #> Results on the Parliament website: https://www.parlament.gv.at/recherchieren/personen/nationalrat/index.html?WFW_002M=M&WFW_002W=W
 #> Hits: 183
-#> ⠙ Fetching MPs' names 4/183 | ETA:  1m
+#> ⠙ Fetching MPs' names 3/183 | ETA:  1m
 #> 
-#> ⠹ Fetching MPs' names 11/183 | ETA:  1m
+#> ⠹ Fetching MPs' names 7/183 | ETA:  1m
 #> 
-#> ⠸ Fetching MPs' names 20/183 | ETA:  1m
+#> ⠸ Fetching MPs' names 16/183 | ETA:  1m
 #> 
-#> ⠼ Fetching MPs' names 29/183 | ETA:  1m
+#> ⠼ Fetching MPs' names 24/183 | ETA:  1m
 #> 
-#> ⠴ Fetching MPs' names 39/183 | ETA: 47s
+#> ⠴ Fetching MPs' names 33/183 | ETA:  1m
 #> 
-#> ⠦ Fetching MPs' names 48/183 | ETA: 44s
+#> ⠦ Fetching MPs' names 41/183 | ETA:  1m
 #> 
-#> ⠧ Fetching MPs' names 57/183 | ETA: 41s
+#> ⠧ Fetching MPs' names 50/183 | ETA: 47s
 #> 
-#> ⠇ Fetching MPs' names 66/183 | ETA: 38s
+#> ⠇ Fetching MPs' names 59/183 | ETA: 44s
 #> 
-#> ⠏ Fetching MPs' names 75/183 | ETA: 35s
+#> ⠏ Fetching MPs' names 67/183 | ETA: 41s
 #> 
-#> ⠋ Fetching MPs' names 84/183 | ETA: 32s
+#> ⠋ Fetching MPs' names 76/183 | ETA: 38s
 #> 
-#> ⠙ Fetching MPs' names 93/183 | ETA: 30s
+#> ⠙ Fetching MPs' names 84/183 | ETA: 35s
 #> 
-#> ⠹ Fetching MPs' names 103/183 | ETA: 26s
+#> ⠹ Fetching MPs' names 93/183 | ETA: 32s
 #> 
-#> ⠸ Fetching MPs' names 112/183 | ETA: 23s
+#> ⠸ Fetching MPs' names 101/183 | ETA: 29s
 #> 
-#> ⠼ Fetching MPs' names 121/183 | ETA: 20s
+#> ⠼ Fetching MPs' names 110/183 | ETA: 26s
 #> 
-#> ⠴ Fetching MPs' names 130/183 | ETA: 17s
+#> ⠴ Fetching MPs' names 118/183 | ETA: 23s
 #> 
-#> ⠦ Fetching MPs' names 139/183 | ETA: 14s
+#> ⠦ Fetching MPs' names 127/183 | ETA: 20s
 #> 
-#> ⠧ Fetching MPs' names 148/183 | ETA: 11s
+#> ⠧ Fetching MPs' names 135/183 | ETA: 17s
 #> 
-#> ⠇ Fetching MPs' names 157/183 | ETA:  9s
+#> ⠇ Fetching MPs' names 144/183 | ETA: 14s
 #> 
-#> ⠏ Fetching MPs' names 166/183 | ETA:  6s
+#> ⠏ Fetching MPs' names 152/183 | ETA: 11s
 #> 
-#> ⠋ Fetching MPs' names 176/183 | ETA:  2s
+#> ⠋ Fetching MPs' names 161/183 | ETA:  8s
+#> 
+#> ⠙ Fetching MPs' names 169/183 | ETA:  5s
+#> 
+#> ⠹ Fetching MPs' names 178/183 | ETA:  2s
 #> 
 #> Fetched 183 MPs' names.
 nrow(df_current)
@@ -224,17 +228,18 @@ MPs (top 5 are shown below).
 ``` r
 
 df_mandates <- get_mandates(pad_intern=df_current$pad_intern, institution = "NR")
-#> ⠙ Fetching mandates 7/183 | ETA: 26s
-#> ⠹ Fetching mandates 16/183 | ETA: 27s
-#> ⠸ Fetching mandates 33/183 | ETA: 25s
-#> ⠼ Fetching mandates 50/183 | ETA: 23s
-#> ⠴ Fetching mandates 67/183 | ETA: 20s
-#> ⠦ Fetching mandates 85/183 | ETA: 17s
-#> ⠧ Fetching mandates 102/183 | ETA: 14s
-#> ⠇ Fetching mandates 119/183 | ETA: 11s
-#> ⠏ Fetching mandates 137/183 | ETA:  8s
-#> ⠋ Fetching mandates 154/183 | ETA:  5s
-#> ⠙ Fetching mandates 171/183 | ETA:  2s
+#> ⠙ Fetching mandates 7/183 | ETA: 29s
+#> ⠹ Fetching mandates 20/183 | ETA: 29s
+#> ⠸ Fetching mandates 36/183 | ETA: 27s
+#> ⠼ Fetching mandates 51/183 | ETA: 25s
+#> ⠴ Fetching mandates 67/183 | ETA: 22s
+#> ⠦ Fetching mandates 83/183 | ETA: 19s
+#> ⠧ Fetching mandates 99/183 | ETA: 16s
+#> ⠇ Fetching mandates 114/183 | ETA: 13s
+#> ⠏ Fetching mandates 130/183 | ETA: 10s
+#> ⠋ Fetching mandates 146/183 | ETA:  7s
+#> ⠙ Fetching mandates 161/183 | ETA:  4s
+#> ⠹ Fetching mandates 177/183 | ETA:  1s
 #> Fetched mandates for 183 persons.
 #> 
 

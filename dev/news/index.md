@@ -1,13 +1,14 @@
 # Changelog
 
-## ParlAT (development version)
+## ParlAT 0.1.1
 
 ### Bug fixes
 
 - [`get_events()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_events.md)
   now orders events by descending date and ascending link within each
   date, preventing row-order differences between API calls for events on
-  the same day.
+  the same day
+  ([\#45](https://github.com/werkstattcodes/ParlAT/issues/45)).
 
 - [`get_items()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_items.md)
   and
@@ -19,13 +20,15 @@
   An open bound is now sent to the API as `"null"`, as
   [`get_transcripts()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_transcripts.md)
   already did. Calls that supply both `date_start` and `date_end`, or
-  only `date_start`, return the same results as before.
+  only `date_start`, return the same results as before
+  ([\#46](https://github.com/werkstattcodes/ParlAT/issues/46)).
 
 - `get_plenary_meeting_details(details_on = "timeline")` now returns one
   row per statement in `statements`, with `protocol_ref` (e.g. `"RN/6"`)
   and `protocol_url` filled in. The API delivers the protocol cell as a
   one-row data frame; it was coerced column by column, which multiplied
-  every statement into about seven rows and left `protocol_url` as `NA`.
+  every statement into about seven rows and left `protocol_url` as `NA`
+  ([\#47](https://github.com/werkstattcodes/ParlAT/issues/47)).
 
 ## ParlAT 0.1.0
 
