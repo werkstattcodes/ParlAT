@@ -21,6 +21,10 @@
 #' provided.
 #'
 #' @details
+#' Results are ordered by date (newest first), then by `link` in ascending
+#' order within each date. Missing links sort last within a date. If the API
+#' omits the link column, results are ordered by date only.
+#'
 #' When `legis_period`, `date_start`, and `date_end` are all NULL, the API
 #' search is unrestricted by date. The echoed Parliament website URL derives
 #' an explicit lower date bound and availability values from the returned rows
@@ -244,6 +248,16 @@ get_events <- function(
         "date_end",
         is_end_date = TRUE
     )
+
+    # The API reads DATERANGE as a [start, end] pair; a single value is treated
+    # as the start date. Send "null" for an open bound so that a lone
+    # `date_end` is not interpreted as `date_start`.
+    if (is.null(date_start) && !is.null(date_end)) {
+        date_start <- "null"
+    }
+    if (!is.null(date_start) && is.null(date_end)) {
+        date_end <- "null"
+    }
 
     #event type
     choices_event_type <- c(
@@ -479,7 +493,7 @@ get_events <- function(
         dplyr::mutate(dplyr::across(dplyr::any_of("date"), lubridate::dmy)) %>%
         dplyr::mutate(dplyr::across(dplyr::any_of("date_time_start"), lubridate::ymd_hms)) %>%
         dplyr::mutate(dplyr::across(dplyr::any_of("date_time_end"), lubridate::ymd_hms)) %>%
-        dplyr::arrange(dplyr::desc(date))
+        dplyr::arrange(dplyr::desc(date), dplyr::across(dplyr::any_of("link")))
 
     return(df_res)
 }
