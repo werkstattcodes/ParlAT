@@ -2,6 +2,10 @@
 
 ## Bug fixes
 
+- `get_events()` now orders events by descending date and ascending link
+  within each date, preventing row-order differences between API calls for
+  events on the same day.
+
 - `get_items()` and `get_events()` no longer treat a lone `date_end` as a start
   date. Previously, `get_items(date_end = "29-11-2022")` returned items *from*
   29 November 2022 onwards instead of up to that date (likewise for
