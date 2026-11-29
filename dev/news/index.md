@@ -4,6 +4,11 @@
 
 ### Bug fixes
 
+- [`get_events()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_events.md)
+  now orders events by descending date and ascending link within each
+  date, preventing row-order differences between API calls for events on
+  the same day.
+
 - [`get_items()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_items.md)
   and
   [`get_events()`](https://werkstattcodes.github.io/ParlAT/dev/reference/get_events.md)
