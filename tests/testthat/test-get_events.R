@@ -155,7 +155,14 @@ test_that("events have stable date and link ordering across API row permutations
     with_echo$title,
     c("Newest", "Same day B", "Same day C", "Missing link", "Older")
   )
-  expect_identical(with_echo$link, c("/z", "/b", "/c", NA_character_, "/a"))
+  expect_identical(
+    with_echo$link,
+    c(
+      "https://www.parlament.gv.at/z", "https://www.parlament.gv.at/b",
+      "https://www.parlament.gv.at/c", NA_character_,
+      "https://www.parlament.gv.at/a"
+    )
+  )
   expect_identical(
     with_echo$date,
     as.Date(c("2024-03-02", rep("2024-03-01", 3), "2024-02-28"))
