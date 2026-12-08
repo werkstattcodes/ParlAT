@@ -54,6 +54,10 @@ If code is generated or heavily edited, run `air format .` when available. If
 - `man/`: generated Rd files. Do not edit by hand.
 - `vignettes/`: package vignette source.
 - `_pkgdown.yml`: pkgdown reference index and site configuration.
+- `notes/known-issues.md`: running log of source-data quirks, package
+  limitations, and check/test/environment pitfalls (excluded from the build).
+  Read it before investigating odd API or check behaviour, and add an entry
+  for each new finding; code changes still go in a GitHub issue linked there.
 
 ## Exported Functions
 
