@@ -25,6 +25,9 @@
   secondary `link2` column. Missing or blank URL values in top-level columns
   are returned as `NA_character_`.
 
+- `get_items()` preserves commas in topic names and other list-column values
+  and returns `eurovoc` as a list-column of character vectors (#49, #50).
+
 - `get_participation()` renames `statements` to `submissions_n` to clarify
   that the column counts consultation submissions (Stellungnahmen), rather
   than containing their text. It returns numeric values, including for empty

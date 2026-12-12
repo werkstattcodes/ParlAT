@@ -534,6 +534,55 @@ test_that("get_items works with valid eurovoc", {
   expect_true(is.data.frame(result) || is.null(result))
 })
 
+test_that("get_items decodes list columns under current and legacy headers", {
+  eurovoc_header <- "EUROVOC"
+  local_mocked_bindings(
+    req_perform = function(req) structure(list(), class = "httr2_response"),
+    resp_body_json = function(resp, simplifyVector = TRUE) {
+      list(
+        header = data.frame(
+          label = c(
+            "Datum", "THEMEN", "SW", eurovoc_header, "Personen", "Fraktionen"
+          ),
+          rnr = 1:6
+        ),
+        rows = rbind(
+          c(
+            "03.01.2024",
+            '["Klima, Umwelt und Energie","Innovation, Technologie und Forschung"]',
+            '["A \\"quoted\\" [keyword]"]',
+            '["Care-Ökonomie","Gesundheit"]',
+            '["Muster, Anna"]',
+            '["SPÖ","ÖVP"]'
+          ),
+          c("02.01.2024", NA, "", "[]", '["123"]', "SPÖ")
+        )
+      )
+    },
+    .package = "httr2"
+  )
+
+  result <- get_items(echo = FALSE)
+
+  expect_identical(
+    result$topics,
+    list(
+      c("Klima, Umwelt und Energie", "Innovation, Technologie und Forschung"),
+      character()
+    )
+  )
+  expect_identical(result$keywords, list('A "quoted" [keyword]', character()))
+  expect_identical(
+    result$eurovoc,
+    list(c("Care-Ökonomie", "Gesundheit"), character())
+  )
+  expect_identical(result$persons, list("Muster, Anna", "123"))
+  expect_identical(result$parl_group, list(c("SPÖ", "ÖVP"), "SPÖ"))
+
+  eurovoc_header <- "EuroVoc"
+  expect_identical(get_items(echo = FALSE)$eurovoc, result$eurovoc)
+})
+
 test_that("get_items parl_group_names_standard works", {
   # Test that the standardization function is called
   result <- run_api_call(
