@@ -1295,34 +1295,6 @@ get_items <- function(
     ))
   }
 
-  # PARSE CONTENT TO MAKE MORE AMENABLE FOR FURTHER ANALYSIS
-
-  cols_pars <- c(
-    "personen_id",
-    "personen",       # alternative column name used by some query types (e.g. J_JPR_M)
-    "thema",
-    "themen",         # alternative column name used by some query types (e.g. RV, J_JPR_M)
-    "klub_fraktion",
-    "fraktionen",     # alternative column name used by some query types (e.g. J_JPR_M)
-    "schlagwort",
-    "sw",             # alternative column name used by some query types (e.g. RV, J_JPR_M)
-    "euro_voc"
-  )
-  fn_parse_content_vec <- function(x) {
-    x |>
-      stringr::str_remove_all("\\[|\\]|\"") |>
-      stringr::str_split(",") |>
-      purrr::map(stringr::str_trim)
-  }
-
-  df_res <- df_res |>
-    dplyr::mutate(
-      dplyr::across(
-        dplyr::any_of(cols_pars),
-        fn_parse_content_vec
-      )
-    )
-
   #RENAME  & SELECT RELEVANT COLUMNS
   ## rename
   renaming_map <- c(
@@ -1353,6 +1325,24 @@ get_items <- function(
   )
 
   df_res <- .parlat_apply_renaming(df_res, renaming_map)
+
+  # Parse list-columns after normalizing the API's alternative header names.
+  list_cols <- c("topics", "keywords", "eurovoc", "persons", "parl_group")
+  parse_values <- function(x) {
+    purrr::map(trimws(x), function(value) {
+      if (is.na(value) || !nzchar(value)) {
+        return(character())
+      }
+      if (!startsWith(value, "[")) {
+        return(value)
+      }
+
+      as.character(unlist(jsonlite::fromJSON(value), use.names = FALSE))
+    })
+  }
+
+  df_res <- df_res |>
+    dplyr::mutate(dplyr::across(dplyr::any_of(list_cols), parse_values))
 
   ##select
   col_select <- c(
