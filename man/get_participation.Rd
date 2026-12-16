@@ -58,6 +58,13 @@ Furthermore, statements of other authors can be supported.
 \details{
 This function sends a request to the Austrian Parliament's API to retrieve participation data based on the provided filter criteria. It performs input validation for each parameter and constructs the API request accordingly.
 
+\strong{API result limit}
+
+The API returns at most 100,000 rows per request. At this limit,
+\code{get_participation()} warns that results may be incomplete and returns
+all rows received. Try querying one \code{legis_period} at a time. For
+\code{item = "SN"}, you can also narrow the query by \code{statement_type}.
+
 \strong{Valid values for \code{topic}:}
 \itemize{
 \item "Arbeit" (Labor)

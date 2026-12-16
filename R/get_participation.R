@@ -34,6 +34,13 @@
 #' @details
 #' This function sends a request to the Austrian Parliament's API to retrieve participation data based on the provided filter criteria. It performs input validation for each parameter and constructs the API request accordingly.
 #'
+#' **API result limit**
+#'
+#' The API returns at most 100,000 rows per request. At this limit,
+#' `get_participation()` warns that results may be incomplete and returns
+#' all rows received. Try querying one `legis_period` at a time. For
+#' `item = "SN"`, you can also narrow the query by `statement_type`.
+#'
 #' **Valid values for `topic`:**
 #' * "Arbeit" (Labor)
 #' * "Außenpolitik" (Foreign Policy)
@@ -301,6 +308,13 @@ get_participation <- function(
       unname(renaming_map),
       date_cols = "date",
       num_cols = "submissions_n"
+    ))
+  }
+
+  if (nrow(df_res) >= 100000L) {
+    cli::cli_warn(c(
+      "The API limit of 100,000 rows was reached. Results may be incomplete.",
+      "i" = "Narrow your filters or request one legislative period at a time."
     ))
   }
 

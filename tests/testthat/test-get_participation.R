@@ -37,6 +37,30 @@ test_that("get_participation keeps submissions_n numeric for empty results", {
   expect_false(any(c("statements", "statements_n") %in% names(result)))
 })
 
+test_that("get_participation warns at the API limit and keeps all rows", {
+  n <- 99999L
+  local_mocked_bindings(
+    req_perform = function(...) structure(list(), class = "httr2_response"),
+    resp_body_json = function(...) {
+      list(
+        header = data.frame(label = c("Datum", "Stellungnahmen")),
+        rows = data.frame(date = rep("01.01.2024", n), submissions = seq_len(n))
+      )
+    },
+    .package = "httr2"
+  )
+
+  expect_no_warning(below <- get_participation(item = "SN"))
+  expect_identical(nrow(below), n)
+
+  n <- 100000L
+  expect_snapshot({
+    result <- get_participation(item = "SN")
+    nrow(result)
+  })
+  expect_identical(result$submissions_n, as.numeric(seq_len(n)))
+})
+
 test_that("get_participation validates topic choices", {
   expect_error(
     get_participation(topic = "Invalid Topic"),

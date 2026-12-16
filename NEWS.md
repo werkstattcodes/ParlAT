@@ -3,6 +3,9 @@
 - `get_mps_details()` and `get_names()` now report connection and server
   errors during person lookups instead of treating them as unknown IDs.
 
+- `get_participation()` warns when a query reaches the API limit of 100,000
+  rows and results may be incomplete (#41).
+
 - `get_submission_arguments()` identifies quoted pro/contra arguments within
   submissions using an optional ellmer model. `group_submission_arguments()`
   groups those arguments into shared topics with a user-defined maximum and
