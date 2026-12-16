@@ -89,9 +89,14 @@ examples, extended examples and vignette rebuild all passed.
   live run. The previous examples took 25.5 seconds during the package check.
   Bill 2710 (XXVII) has one submission with inline text and an attachment.
   The consultation vignette now covers comparisons across initiatives.
+- [x] **Participation examples.** On 16 December the revised
+  `get_participation()` examples took 1.30 seconds in a standalone live run,
+  down from 23.6 seconds in the previous package check. They reuse one
+  search for 34 education drafts. The old statement search hit the
+  100,000-row limit. Filtering by topic and period in the consultation
+  vignette returned 3,293 statements.
 - [ ] **Review runtime.** The last full extended example run took 130 seconds
-  before the MP and consultation example changes. The `get_participation()`
-  examples took roughly 24 seconds. Prefer smaller queries.
+  before the MP, consultation and participation example changes.
   Narrow the transcript PDF example
   to a single result in `tempdir()` before enabling it. Monitor archive size
   and reduce large item and MP responses while preserving edge cases.

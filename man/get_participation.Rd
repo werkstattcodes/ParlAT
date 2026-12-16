@@ -16,7 +16,8 @@ get_participation(
 \arguments{
 \item{topic}{(\emph{Themen}) Character vector. Optional. Specifies the topic(s) of interest. See details for valid values.}
 
-\item{legis_period}{(\emph{Gesetzgebungsperiode}) Character vector. Optional. Specifies the legislative period(s).}
+\item{legis_period}{(\emph{Gesetzgebungsperiode}) Numeric or character vector.
+Optional. Specifies the legislative period(s).}
 
 \item{active}{(\emph{Aktuelle Beteiligung}) Character. Optional. If "J", only includes current participations.}
 
@@ -47,16 +48,20 @@ A tibble containing the participation data with the following columns:
 Returns a zero-row tibble with the documented columns if no results are found.
 }
 \description{
-This function retrieves participation data from the Austrian Parliament's API based on various filter criteria.
-For the pertaining website by the Austrian Parliament see \if{html}{\out{<a href="https://www.parlament.gv.at/beteiligen/stellung-nehmen/?FP_143SNFLAG=J" target="_blank">}}here\if{html}{\out{</a>}}.\if{html}{\out{<br>}}
-Once a legislative initiative, citizens' initiative, or petition has been submitted to Parliament, pertaining statements
-expressing the author's opinion regarding the pending issue can be submitted.
-This allows the author to express his/her opinion and participate in the parliamentary process.
-For ministerial drafts, statements can be submitted during the pre-parliamentary process.
-Furthermore, statements of other authors can be supported.
+Search the Austrian Parliament's
+\href{https://www.parlament.gv.at/beteiligen/stellung-nehmen/?FP_143SNFLAG=J}{participation portal}
+for ministerial drafts, legislative initiatives, citizens' initiatives,
+petitions and the written statements submitted in response.
 }
 \details{
-This function sends a request to the Austrian Parliament's API to retrieve participation data based on the provided filter criteria. It performs input validation for each parameter and constructs the API request accordingly.
+To compare the number of submissions across ministerial drafts, use
+\code{item = "ME"} and inspect \code{submissions_n}. To read submissions for one
+draft, pass its \code{item_url} to \code{\link[=get_consultation_submissions]{get_consultation_submissions()}} with
+\code{include_text = TRUE}. To search for statements across drafts, use
+\code{item = "SN"} with \code{statement_type = "SNME"}.
+
+Broad searches can return many thousands of rows. Set \code{legis_period}
+and \code{topic} in the request to limit how much data you download.
 
 \strong{API result limit}
 
@@ -129,51 +134,17 @@ blank URLs in top-level columns are returned as \code{NA_character_}.
 }
 \examples{
 \donttest{
-# Get participation data for the topic "Bildung"
-result <- get_participation(topic = "Bildung")
-dplyr::glimpse(result)
-
-# Get participation data for multiple topics and legislative periods
-result <- get_participation(
-  topic = c("Arbeit", "Soziales"),
-  legis_period = c("27", "26"),
-  item = "RGES"
+# Compare submission counts for education drafts in one legislative period.
+drafts <- get_participation(
+  item = "ME", legis_period = 27, topic = "Bildung"
 )
-dplyr::glimpse(result)
+drafts |>
+  dplyr::select(date, item_id, title, submissions_n)
 
-# Get participation data on all ministerial drafts for legislative periods 26 and 27
-result <- get_participation(
-  legis_period = c(26, 27),
-  item = "ME"
-)
-dplyr::glimpse(result)
-
-# Get all ministerial drafts (Ministervorlagen) from legislative period 28
-# and their number of consultation submissions
-get_participation(item = "ME", legis_period = 28) |>
-  dplyr::select(
-    legis_period, date, item_id, item, title, submissions_n
-  )
-
-# Pass a returned full URL directly to the detail function
-participation <- get_participation(item = "ME", legis_period = 28)
-if (nrow(participation) > 0) {
-  get_item_details(participation$item_url[[1]], stages = FALSE)
+# Use the first draft's URL to retrieve its details.
+if (nrow(drafts) > 0) {
+  get_item_details(drafts$item_url[[1]], stages = FALSE)
 }
-
-# Get statements submitted on ministerial drafts
-result <- get_participation(
-  item = "SN",
-  statement_type = "SNME"
-)
-dplyr::glimpse(result)
-
-# Get participation data on legislative initiatives with specific initiative type
-result <- get_participation(
-  item = "RGES",
-  initiative_type = "RV"
-)
-dplyr::glimpse(result)
 }
 
 }

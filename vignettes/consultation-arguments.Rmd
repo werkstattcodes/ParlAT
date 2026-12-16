@@ -38,6 +38,37 @@ If you already use a `.env` file, explicitly load it into the R process first:
 dotenv::load_dot_env(".env")
 ```
 
+## Find consultations
+
+Use `get_participation()` to compare submission counts before downloading
+individual submissions. For example, find government bills on labor or
+social affairs across two legislative periods and rank them by the number
+of submissions.
+
+```{r, eval=FALSE}
+library(ParlAT)
+
+bills <- get_participation(
+  item = "RGES", initiative_type = "RV",
+  topic = c("Arbeit", "Soziales"), legis_period = 26:27
+)
+bills |>
+  dplyr::arrange(dplyr::desc(submissions_n)) |>
+  dplyr::select(legis_period, title, submissions_n, item_url)
+```
+
+To find individual statements across ministerial drafts, use `item = "SN"`
+and `statement_type = "SNME"`. Limit the search by topic and legislative
+period because the API returns at most 100,000 rows per request.
+
+```{r, eval=FALSE}
+statements <- get_participation(
+  item = "SN", statement_type = "SNME",
+  topic = "Bildung", legis_period = 27
+)
+dplyr::glimpse(statements)
+```
+
 ## Compare consultations
 
 To compare several initiatives, start with submission metadata. The default
@@ -45,8 +76,6 @@ call retrieves all pages for each initiative without opening individual
 submissions. Keep `item_url` so you can trace each row back to its initiative.
 
 ```{r, eval=FALSE}
-library(ParlAT)
-
 items <- c("/gegenstand/XXVIII/ME/44", "/gegenstand/XXVIII/I/405")
 references <- items |>
   purrr::map(\(url) get_consultation_submissions(url, echo = FALSE)) |>
