@@ -50,8 +50,11 @@
 #' @param echo Logical. If `TRUE`, the function prints the URL to the
 #'   corresponding search results on the website of the Austrian Parliament
 #'   and the number of results. Default is `TRUE`.
-#' @param export Optional character string to enable PDF downloads. Set to "pdf" to download transcript PDFs. Defaults to NULL (no export).
-#' @param export_destination Character string specifying the directory path where PDFs will be saved. Defaults to "transcripts" (a folder in the current working directory). If the folder does not exist, the user will be prompted to create it in interactive meetings.
+#' @param export Set to `"pdf"` to download all available PDFs for the
+#'   matching meetings. The default (`NULL`) returns transcript links without
+#'   downloading files.
+#' @param export_destination Directory for PDF files. Defaults to
+#'   `"transcripts"` in the current working directory.
 #' @return A tibble containing transcript data with the following columns:
 #'   \describe{
 #'     \item{date}{Date of the meeting}
@@ -83,12 +86,18 @@
 #' instead of using the website's current-period default.
 #'
 #' ## PDF Export
-#' When `export = "pdf"`, the function additionaly downloads the PDF files of the transcripts.
-#' The default destination is the folder "transcripts", which will be created in the root of the
-#' project. In interactive meetings, users are prompted to create the destination
-#' folder if it doesn't exist, and if prefered, to provide an alternative destination name.
-#' PDF filenames follow the pattern: `YYYY-MM-DD_LegislativePeriod_MeetingType_MeetingNumber.pdf`.
-#' A summary of successful and failed downloads is printed at the conclusion of the download.
+#' Use `date_start` and `date_end` to limit the number of downloads.
+#' To check which PDFs are available first, leave `export` at its default
+#' and inspect `meeting_transcript_pdf`.
+#'
+#' If the destination directory is missing, an interactive R session asks
+#' whether to create it. In a non-interactive session, the function stops
+#' with an error. Create the directory in advance or use `tempdir()` for
+#' temporary downloads.
+#'
+#' Filenames follow the pattern
+#' `LegislativePeriod_YYYY-MM-DD_MeetingType_MeetingNumber.pdf`.
+#' The function reports how many downloads succeeded and how many failed.
 #' @export
 #' @details
 #' Top-level URL columns contain full URLs. URL values inside nested tables
@@ -112,14 +121,16 @@
 #'                  date_end = "30-06-2024",
 #'                  echo = TRUE)
 #'  dplyr::glimpse(result)
-#' }
-#' \dontrun{
-#'   # Retrieve all transcripts of National Council plenary meetings
-#'   # and download PDFs to default "transcripts" folder.
-#'   get_transcripts(
+#'
+#'   # Download the transcript of the first National Council meeting of
+#'   # legislative period 26 to R's temporary directory.
+#'   transcript <- get_transcripts(
 #'     meeting_type = "NRSITZ",
 #'     legis_period = 26,
-#'     export = "pdf"
+#'     date_start = "09-11-2017",
+#'     date_end = "09-11-2017",
+#'     export = "pdf",
+#'     export_destination = tempdir()
 #'   )
 #' }
 get_transcripts <- function(

@@ -95,10 +95,13 @@ examples, extended examples and vignette rebuild all passed.
   search for 34 education drafts. The old statement search hit the
   100,000-row limit. Filtering by topic and period in the consultation
   vignette returned 3,293 statements.
+- [x] **Transcript PDF example.** On 16 December the revised
+  `get_transcripts()` example downloaded one 59-page PDF for 9 November
+  2017 into `tempdir()` in 0.54 seconds. All three examples took 2.03 seconds
+  in a standalone live run. Extended checks now include the export example.
 - [ ] **Review runtime.** The last full extended example run took 130 seconds
   before the MP, consultation and participation example changes.
-  Narrow the transcript PDF example
-  to a single result in `tempdir()` before enabling it. Monitor archive size
+  Rerun the extended examples with the PDF export enabled. Monitor archive size
   and reduce large item and MP responses while preserving edge cases.
 - [ ] **Proofread.** A pre-fix spelling scan flagged 48 terms including
   German vocabulary, UK spellings and excluded files. Review shipped text
