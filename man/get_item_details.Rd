@@ -18,8 +18,8 @@ add it as the \code{stages} list-column. If \code{FALSE}, return only item-level
 metadata.}
 
 \item{votes}{Logical. If \code{TRUE} (default), add vote information from the
-item page as the \code{votes} list-column. *Returns only data for votes on items
-under consideration in the third reading ('dritte Lesung') in the National Council.
+item page as the \code{votes} list-column. Only votes at the third
+reading ('dritte Lesung') in the National Council are available.
 If \code{FALSE}, omits vote extraction and the \code{votes} column.}
 }
 \value{
@@ -27,8 +27,7 @@ A one-row tibble containing detailed information about the
 parliamentary item. The \code{stages} list-column is included only when
 \code{stages = TRUE}; it contains stage information, or \code{NULL} if the item has
 no stages yet. The \code{votes} list-column is included only when
-\code{votes = TRUE}; Emits a warning if the page structure is
-unrecognised.
+\code{votes = TRUE}. The function warns if it cannot recognize the page structure.
 
 \strong{Item-level columns:}
 \itemize{

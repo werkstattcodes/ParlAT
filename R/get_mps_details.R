@@ -71,7 +71,7 @@
 #' - Gesundheitsausschuss
 #' - Gleichbehandlungsausschuss
 #' - Hauptausschuss
-#' - Untersuchungsauschuss: Ibiza-Untersuchungsausschuss
+#' - Untersuchungsausschuss: Ibiza-Untersuchungsausschuss
 #' - Immunitätsausschuss
 #' - Justizausschuss
 #' - Kulturausschuss

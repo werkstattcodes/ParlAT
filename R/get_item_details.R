@@ -295,15 +295,14 @@
 #'   add it as the `stages` list-column. If `FALSE`, return only item-level
 #'   metadata.
 #' @param votes Logical. If `TRUE` (default), add vote information from the
-#'   item page as the `votes` list-column. *Returns only data for votes on items
-#'   under consideration in the third reading ('dritte Lesung') in the National Council.
+#'   item page as the `votes` list-column. Only votes at the third
+#'   reading ('dritte Lesung') in the National Council are available.
 #'   If `FALSE`, omits vote extraction and the `votes` column.
 #' @return A one-row tibble containing detailed information about the
 #'   parliamentary item. The `stages` list-column is included only when
 #'   `stages = TRUE`; it contains stage information, or `NULL` if the item has
 #'   no stages yet. The `votes` list-column is included only when
-#'   `votes = TRUE`; Emits a warning if the page structure is
-#'   unrecognised.
+#'   `votes = TRUE`. The function warns if it cannot recognize the page structure.
 #'
 #' **Item-level columns:**
 #' - `item_url` (character): The URL of the parliamentary item.

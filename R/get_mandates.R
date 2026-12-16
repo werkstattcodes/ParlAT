@@ -20,7 +20,7 @@
 #' Auxiliary function which retrieves mandates for a single person. Is used internally
 #' in get_mandates which allows for multiple `pad_intern` to be passed.
 #'
-#' @param pad_intern  Personal identfication number of person
+#' @param pad_intern  Personal identification number
 #' @noRd
 #' @return A dataframe.
 #'
@@ -79,7 +79,7 @@ get_mandates_single <- function(pad_intern) {
 #'
 #' The function partly mimics the behavior of the 'Personensuche' on the website
 #' of the Parliament (<a href="https://www.parlament.gv.at/recherchieren/personen/" target="_blank">here</a>).
-#' @param pad_intern Personal identfication number of person(s). Cannot be combined with `name`; one of the two must be provided.
+#' @param pad_intern Personal identification number(s). Cannot be combined with `name`; one of the two must be provided.
 #' @param name A character vector of name(s). First name followed by family name. Cannot be combined with `pad_intern`; one of the two must be provided.
 #' @param date Date to filter mandates (dmy format).
 #' @param institution Chamber of Parliament. "NR" (Nationalrat), "BR" (Bundesrat), "KN" (Konstituierende Nationalversammlung),
@@ -368,13 +368,13 @@ get_mandates <- function(
 }
 
 
-#' Get unique identificiaton number (pad_intern)
+#' Look up a person's unique identifier (pad_intern)
 #'
 #' @param name Character vector of length 1. Name of the person in the
 #' format first name last name, or only family name.
 #'
-#' @return A dataframe with the unique identification number (pad_intern) and
-#' person's current and previous names.
+#' @return A data frame with the unique identifier (`pad_intern`) and
+#'   the current and previous names of each matching person.
 #'
 #' @export
 #'

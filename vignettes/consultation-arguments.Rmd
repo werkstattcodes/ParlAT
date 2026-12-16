@@ -8,13 +8,11 @@ vignette: >
 ---
 
 `get_submission_arguments()` identifies arguments in each submission.
-`group_submission_arguments()` separately groups and counts them
-once complete submission text is available. It builds on the workflow in the
+`group_submission_arguments()` groups similar arguments into topics and
+counts how often each topic appears. This workflow builds on the
 [prosecutor consultation analysis](https://werk.statt.codes/posts/2026-09-17-Prosecutor-Submission/).
-This first draft uses [ellmer](https://ellmer.tidyverse.org/) for provider access
-and structured output. The optional dependency, explicit namespace calls,
-roxygen documentation and offline tests follow the development practices in
-[R Packages](https://r-pkgs.org/).
+It uses [ellmer](https://ellmer.tidyverse.org/) to send prepared text to
+your chosen model provider and receive structured results.
 
 ## Set up a model
 
@@ -27,7 +25,7 @@ install.packages("ellmer")
 
 Store the provider's key in your user or project `.Renviron`, then restart R.
 For example, the file can contain `OPENAI_API_KEY=your-key-here`. Anthropic uses
-`ANTHROPIC_API_KEY`; Google Gemini uses `GOOGLE_API_KEY`. Follow ellmer's
+`ANTHROPIC_API_KEY`; Google Gemini uses `GOOGLE_API_KEY`. See the ellmer
 documentation for other providers. Keep credential files out of version control.
 ParlAT does not read, modify or return those files or the key.
 

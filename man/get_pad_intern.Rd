@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_mandates.R
 \name{get_pad_intern}
 \alias{get_pad_intern}
-\title{Get unique identificiaton number (pad_intern)}
+\title{Look up a person's unique identifier (pad_intern)}
 \usage{
 get_pad_intern(name)
 }
@@ -11,11 +11,11 @@ get_pad_intern(name)
 format first name last name, or only family name.}
 }
 \value{
-A dataframe with the unique identification number (pad_intern) and
-person's current and previous names.
+A data frame with the unique identifier (\code{pad_intern}) and
+the current and previous names of each matching person.
 }
 \description{
-Get unique identificiaton number (pad_intern)
+Look up a person's unique identifier (pad_intern)
 }
 \examples{
 \donttest{

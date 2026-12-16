@@ -26,7 +26,7 @@ An ungrouped tibble with one row per submission and these columns:
 \item \code{date}: Submission date (\code{Date}).
 \item \code{submission_id}: Citation, e.g. \code{624/SN-44/ME} (character).
 \item \code{submission_code}: Submission type, e.g. \code{SNME} or \code{SN} (character).
-\item \code{author}: Published person or organisation name (character).
+\item \code{author}: Published name of the person or organization (character).
 \item \code{submission_url}: Full URL of the submission's detail page (character).
 \item \code{support_n}: Number of supports (numeric).
 \item \code{item_id}: Parent reference as returned by the API (character).
@@ -51,14 +51,14 @@ No results produce a zero-row tibble with the same columns and types.
 \description{
 Retrieve references to consultation submissions (Stellungnahmen im
 Begutachtungsverfahren), called "opinions" on Parliament's English website.
-These are written contributions by individuals or organisations concerning
+These are written contributions by individuals or organizations concerning
 one ministerial draft or parliamentary bill.
 }
 \details{
 The function queries the parent-specific consultation filter and retrieves
 all pages. By default it returns references and metadata only.
-Results follow the API's date order
-(newest first). Non-public submissions remain in the result, with unavailable
+Results appear in date order, newest first. The result includes non-public
+submissions, with unavailable
 authors and links recorded as \code{NA}. A submission URL is returned only when
 the API supplies a link; internal identifiers are not used to invent links.
 

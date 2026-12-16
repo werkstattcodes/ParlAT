@@ -29,7 +29,7 @@ live <- identical(Sys.getenv("PARLAT_LIVE_API"), "true")
 knitr::opts_chunk$set(eval = live, collapse = TRUE, comment = "#>")
 ```
 
-This guide shows how to retrieve and analyse open data from the Austrian
+This guide shows how to retrieve and analyze open data from the Austrian
 Parliament. Run the examples in order with an internet connection. The
 charts use data retrieved on 16 December 2026 from the
 [Austrian Parliament](https://www.parlament.gv.at/recherchieren/open-data/).
@@ -118,7 +118,7 @@ ggplot(party_counts, aes(x = members, y = reorder(party, members), fill = color)
 `get_mps()` returns one row per MP and legislative period. A member can
 change party or electoral list during a term, so expanding `mp_details`
 can yield several rows per person. The following example shows how to
-inspect Herbert Scheibner's mandate in legislative period 22.
+inspect the mandate of Herbert Scheibner in legislative period 22.
 
 ```{r}
 # Get all MPs from legislative period 22.
@@ -128,7 +128,7 @@ mps_legis22 <- get_mps(legis_period=22, institution="NR")
 mps_legis22 <- mps_legis22  %>%
     tidyr::unnest(mp_details)
 
-#Example Scheibner during the 22th legislative period
+#Example Scheibner during the 22nd legislative period
 mps_legis22 %>%
     dplyr::filter(stringr::str_detect(name, "Scheibner"))
 ```
@@ -136,13 +136,13 @@ mps_legis22 %>%
 ## Search the Federal Council
 ```{r, error=TRUE}
 #Search for all MPs who were members of the Federal Council during the 25th legislative period:
-#An error is returned since legis_period is no applicable filter for institution="BR".
+#An error is returned since legis_period is not a valid filter for institution="BR".
 df_mps_25_br <- get_mps(legis_period=25, institution="BR")
 
-#Get start and ending date of legislative period 25 with an auxilary function.
+#Find the start and end dates of legislative period 25.
 get_legis_periods(legis_period=25)
 
-#Get members of the Federal Council as of 30 September 2013.
+#Get members of the Federal Council as of 30 October 2013.
 df_mps_25_br_date <- get_mps(date="30.10.2013", institution="BR")
 nrow(df_mps_25_br_date)
 ```
@@ -151,8 +151,8 @@ nrow(df_mps_25_br_date)
 # Get mandates
 
 `get_mandates()` returns all current and previous mandates of one or more individuals.
-The function takes names as well as unique identifiers (`pad_intern`) as inputs, with the 
-latter being the more specific option. 
+You can search by name or use a unique identifier (`pad_intern`) to
+distinguish people with the same name.
 
 ```{r}
 #Example with MP names:
@@ -170,14 +170,14 @@ result <- get_mandates(pad_intern=1210)
 dplyr::glimpse(result)
 ```
 
-The function `get_mandates` also allows us to relatively easily calcualte the total number of days
-which the current MPs in the National Council have been serving as of now,
-and identify the longest serving MPs (top 5 are shown below).
+To find the five longest-serving current members of the National Council,
+sum the days each has served across all National Council mandates.
+Use today's date as the end date for active mandates.
+
 ```{r}
 df_mandates <- get_mandates(pad_intern=df_current$pad_intern, institution = "NR")
 
-#keep only MP mandates in the National Council (NR); `instituiton` refers only to the 
-#current position, not the preceding mandates.
+# Keep only National Council mandates, including previous terms.
 df_mandates <- df_mandates %>%
     filter(position_code == "NR") 
   
@@ -199,13 +199,12 @@ slice_head(., n=5)
 
 # Get MPs' details 
 
-If we are interested in the work of a specific MP, the fucntion `get_mps_details()`
-is the tool of choice. There are three detail types which can be quried:
-"plenary" (Plenum), "committee" (Ausschüsse), and "activities" (Aktivitäten). 
+Use `get_mps_details()` to retrieve plenary speeches (`"plenary"`),
+committee memberships (`"committees"`) or parliamentary activities
+(`"activities"`).
 
-For a start, let's get a list of all speeches held in the plenary by MP Karlheinz Kopf.
-To get his required pad_intern, we can resort to the auxilary function 'get_pad_intern()'
-which returns the MP's unique identifier.
+To count speeches by Karlheinz Kopf in each legislative period, first
+look up his unique identifier with `get_pad_intern()`.
 
 ```{r}
 #get pad_intern of Karlheinz Kopf
@@ -220,10 +219,9 @@ df_plenary_kopf %>%
   arrange(legis_period)
 ```
 
-Note that `get_mps_details` returns all activites, speeches even if the individual
-was member of the government bench or member of the houses presidency at this point in time.
-The column `position_name` is a list column containing all mandates the indiviudal held *in the
-relevant house* at the time of the plenary statement. 
+The results include speeches given as a member of the government or
+as a presiding officer. The `position_name` list-column records the
+positions the speaker held in the chamber on the day of the speech.
 
 ```{r, include=F, eval=F}
 #BUG
@@ -290,7 +288,7 @@ select(
 )
 
 #reveals that there were speeches made by Kurz where he was Abg as well as Kanzler or Minister?
-#probably speech was held on day when moving between madates; get_mandates returns overlapping intervals
+#probably speech was held on day when moving between mandates; get_mandates returns overlapping intervals
 #2017-12-20 positions: ABG and BK; but BK since 2017-12-18; in mandates: MP from 2017-11-09 to 2018-01-22;
 get_mandates(name="Sebastian Kurz")
 ```
@@ -428,11 +426,9 @@ df_items <- df_items %>%
 
 ## Count government bills by topic
 
-As another example to demonstrate the power of the `get_items()` function, let's
-get the number of government bills tabled from the 20th to the 27th
-legislative period and count them. Furthermore, making use of the `topic` column,
-which is returned by the API, one can easily differentiate between the bills' 
-various topical foci and obtain the pertaining subtotals.
+Count government bills in legislative periods 20 through 27. Expand the
+`topics` list-column to find the five most frequent topics in each period.
+A bill can contribute to several topics.
 
 ```{r, fig.width=10, fig.height=8, out.width="100%"}
 df_govBills <- get_items(item = "RV", legis_period = seq(20,27)) 
@@ -454,8 +450,8 @@ df_govBillsTopicsTop5 %>%
 filter(topics!="Other") %>%
 ggplot()+
 labs(
-  title="Austrian Parliament: Number of tabled government bills by topic",
-  subtitle="Top-5 topics per frequency and legilslative period. 20th to 27th legislative period. A bill with multiple topics is counted in \neach topic category.",
+  title="Government bills by topic in the Austrian Parliament",
+  subtitle="Five most frequent topics in each legislative period from 20 to 27. Bills count once per topic.",
   caption = "Data: https://www.parlament.gv.at/recherchieren/open-data; retrieved via ParlAT package."
 )+ 
 geom_bar(
@@ -495,9 +491,8 @@ knitr::include_graphics("parlat-bills.png")
 
 ## Find popular initiatives (Volksbegehren)
 
-Get the number of popular initiatives ("Volksbegehren") which were considered
-- in different stages - by the Austrian National Counil from the 20th to the 27th
-legislative period and count them per legislative period.
+Count the popular initiatives considered by the National Council in
+each legislative period from 20 through 27.
 
 ```{r}
 df_petition <- get_items(item = "VOLKBG", legis_period = seq(20, 27), institution = "NR", echo = TRUE)
@@ -506,8 +501,8 @@ df_petition %>% count(legis_period)
 
 # Get data on Plenary Meetings
 
-What to know how often the National Council had plenary meetings? The function `get_plenary_meetings` returns this and releated meta data
-starting from the 20th legislative period.
+How often did the National Council meet in each legislative period?
+Use `get_plenary_meetings()` to count meetings in periods 20 through 27.
 
 ```{r}
 
@@ -551,14 +546,16 @@ knitr::include_graphics("parlat-meetings.png")
 
 # Get data on committees
 
-Which committees of the National Council were active during the 27th legisative period:
+Which National Council committees were active in legislative period 27?
+
 ```{r}
-committesNR27 <- get_committees(legis_period=27, institution="NR")
-dplyr::glimpse(committesNR27)
+committeesNR27 <- get_committees(legis_period=27, institution="NR")
+dplyr::glimpse(committeesNR27)
 ```
 
-How many committees of inquiry (Untersuchungsausschüsse) have there been over the different legislative period (API returns data from 20 legisative
-period onward):
+How many committees of inquiry (Untersuchungsausschüsse) were active
+in each legislative period? Use `citation = "USA"` to select them.
+
 ```{r}
 result <- get_committees(legis_period="XXVIII", citation="USA", institution="NR")
 dplyr::glimpse(result)
@@ -569,18 +566,20 @@ committeeInquiry %>%
   dplyr::count(legis_period, .drop=F)
 ```
 
-Additional details on a committee can be retrieved by specifying the attribute `details_type`. As of now, `members` is the only available option. Member information is automatically unnested into the result.
+Set `details_type = "members"` to include committee members in the
+result. This example retrieves members of the Ibiza inquiry committee.
+
 ```{r}
 committeeIbiza <- get_committees(legis_period=27, search_string="Ibiza", institution="NR", details_type="members")
 dplyr::glimpse(committeeIbiza)
 ```
 
 
-# Get names & pad_interns
+# Look up current and previous names
 
-`get_names` is an auxiliary function to get an MP's different names (due
-to marriage, divorce, or other reasons). Below an example with
-MP Pia Pilippa Beck, ex Strache.
+An MP may have served under several names. Search for a surname with
+`get_pad_intern()`, then pass the identifier to `get_names()` to retrieve
+the names recorded for that person.
 
 ```{r}
 #get first the pad_intern of the MP
@@ -592,19 +591,16 @@ result <- get_names(pad_intern=44127)
 dplyr::glimpse(result)
 ``` 
 
-Providing a date, returns the applicable name at the specified date.
+Supply a date to retrieve the name in use on that day.
+
 ```{r}
 result <- get_names(44127, date = "01/01/2024")
 dplyr::glimpse(result)
 ``` 
 
 
-# Miscellaneous
+# Share a search
 
-The *echo argument*: Whenever relevant and feasible, ParlAT functions
-provide the option to echo the query to the API. The echo prints the 
-query's search arguments as well as the resulting URL to the console. The
-latter links to the same results on the website of the Austrian Parliament.
-The echo argument was included to double-check the results, facilitate
-convenient sharing of queries, and provide an additional avenue to explore
-the data.
+Where available, `echo = TRUE` prints a link to the corresponding search
+on Parliament's website. Open it to check the results or share the search
+with someone else.

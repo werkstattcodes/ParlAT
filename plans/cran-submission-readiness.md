@@ -23,7 +23,7 @@ also informed the editorial and reviewer recommendations below.
 | --- | --- | --- |
 | Default suite offline | 15 failed expectations and 7 errors | 1,618 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 9,531,650 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 9,526,695 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
 | URL checker | One redirect | All 19 URLs passed |
 | Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 2 NOTEs |
@@ -106,14 +106,19 @@ examples, extended examples and vignette rebuild all passed.
   vignette reuses its 1 January 2025 snapshot for the membership chart
   (183 members across five parties). All five additional item searches
   in the vignette returned results in a live run.
-- [ ] **Monitor archive size.** The new source archive grew by 5,758 bytes
-  from 9,525,892 bytes. The largest fixture groups are `get_items()` and
+- [ ] **Monitor archive size.** The source archive after proofreading was
+  9,526,695 bytes, down from 9,531,650 bytes at `9b83101`. The largest fixture groups are `get_items()` and
   `get_mps()` (about 5.33 MB and 2.16 MB respectively when files are
   gzip-compressed individually). Prioritize these when reducing recordings
   and preserve edge cases.
-- [ ] **Proofread.** A pre-fix spelling scan flagged 48 terms including
-  German vocabulary, UK spellings and excluded files. Review shipped text
-  against `Language: en-US`. Add verified names to `inst/WORDLIST` selectively.
+- [x] **Proofread.** On 16 December, `spelling::spell_check_package()`
+  found no spelling errors in the extracted source archive, including both
+  vignettes. The repository scan flagged 18 terms only in the excluded
+  `REVIEW-CHANGES.md`. Removed 27 obsolete or incorrect entries from
+  `inst/WORDLIST` and added 16 names, German words and technical terms.
+  Both vignettes built offline and `pkgdown::check_pkgdown()` passed.
+  The government bills chart was regenerated with the corrected subtitle
+  using 2,593 bills from legislative periods 20 through 27.
 
 ## 3. Verify and submit
 

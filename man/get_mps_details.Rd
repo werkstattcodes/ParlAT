@@ -154,7 +154,7 @@ Possible values for \code{committee} are:
 \item Gesundheitsausschuss
 \item Gleichbehandlungsausschuss
 \item Hauptausschuss
-\item Untersuchungsauschuss: Ibiza-Untersuchungsausschuss
+\item Untersuchungsausschuss: Ibiza-Untersuchungsausschuss
 \item Immunitätsausschuss
 \item Justizausschuss
 \item Kulturausschuss

@@ -13,7 +13,8 @@ get_persons(
 )
 }
 \arguments{
-\item{names}{A character vector of name(s) in the format "Surname Givenname". Defaults to \code{NULL}.}
+\item{names}{A character vector of names with the surname first, followed
+by the given name. Defaults to \code{NULL}.}
 
 \item{institution}{A character vector specifying one or more institutions to search within. Possible values are \code{"Bundespräsident"}, \code{"Bundesrat"}, \code{"Bundesregierung"}, \code{"Europäisches Parlament"}, \code{"Konstituierende Nationalversammlung"}, \code{"Landeshauptleute"}, \code{"Nationalrat"}, \code{"Politische Mandate"}, \code{"Provisorische Nationalversammlung"}, \code{"Rechnungshof"}, and \code{"Volksanwaltschaft"}. Defaults to all institutions.}
 

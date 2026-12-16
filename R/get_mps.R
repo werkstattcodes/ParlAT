@@ -49,24 +49,22 @@
 #' ## search_string
 #' Specifying `search_string` will filter the results across all columns, not only names.
 #' ## legis_period
-#' Filtering for a legislative period is only possible for the National Council (Nationalrat), the Constituent National Assembly (Konstituierende Nationalversammlung), and
-#' the Provisional National Assembly (Provisorische Nationalversammlung). Including a legislative
-#' period argument will exclude any results for the Federal Council (Bundesrat) since its composition #' follows different electoral cycles.
+#' Use `legis_period` for the National Council (Nationalrat), the Constituent
+#' National Assembly (Konstituierende Nationalversammlung) or the Provisional
+#' National Assembly (Provisorische Nationalversammlung). Use `date` for the
+#' Federal Council (Bundesrat), whose members follow different electoral cycles.
 #'
-#' Providing a 'legis_period' input will return one row per unique combination of MP and legislative period.
-#' The list-column 'mp_details' contains all mandate details for that MP during the specified legislative period.
-#' Since an MP can change within a single legislative period, for example, family name, party affiliation, parliamentary group, or the electoral district of her mandate,
-#' 'mp_details' may include multiple rows reflecting these changes.
+#' A search by legislative period returns one row per MP and period. The
+#' `mp_details` list-column can contain multiple rows for an MP who changed
+#' their name, party, parliamentary group or electoral district during a term.
 #'
 #' ## date
-#' When filtering by date, a mandate is considered active if the queried date falls within the interval
-#' \[`mandate_start`, `mandate_end`\] (both endpoints inclusive). On days when one MP's mandate ends and
-#' another's begins, both are counted as active. As a result, querying for such a handover date may return
-#' more members than the chamber formally holds — this applies to both the National Council
-#' (`institution = "NR"`, 183 seats) and the Federal Council (`institution = "BR"`, variable size).
-#' This is a known artefact of the inclusive date boundary used by the Parliament's API. A confirmed
-#' example for the National Council is `date = "02.09.2014"`, where Dr. Sabine Oberhauser's mandate
-#' ended and Doris Bures' began on the same day, yielding 184 results.
+#' A mandate is active on both its start and end dates. If one MP leaves
+#' office on the day another takes office, the result includes both MPs.
+#' The count can therefore exceed the number of seats in either chamber.
+#' For example, a National Council search with `date = "02.09.2014"` returns
+#' 184 members for 183 seats because Sabine Oberhauser left office and
+#' Doris Bures took office that day.
 #'
 #' ## parl_group
 #' Permissible values:

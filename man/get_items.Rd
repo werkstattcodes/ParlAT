@@ -139,8 +139,8 @@ the following values:
 Explicit numbered period filters are supported from the 5th legislative
 period (V. GP, 1945) onwards; \code{"PN"} and \code{"KN"} are also supported. If
 \code{legis_period = NULL}, no period restriction is applied. Broad searches can
-still omit periods from the returned data when the API's 100,000-row export
-limit is reached. When \code{echo = TRUE}, the website URL explicitly selects
+still omit periods from the returned data when results reach the API limit of
+100,000 rows. When \code{echo = TRUE}, the website URL explicitly selects
 every available period so it reproduces the unrestricted search instead of
 using the website's current-period default.
 }
@@ -155,7 +155,7 @@ Possible values for \code{item} include:
 \item "ANTR" (Anträge, Motions)
 \item "US" (Anträge/Verlangen auf Untersuchungsausschuss, Motions/Requests for Investigative Committee)
 \item "AUB" (Ausschussberichte, Committee Reports)
-\item "AUB-BR" (Ausschussberichte Bundesrat, Committee Reports Federl Council)
+\item "AUB-BR" (Ausschussberichte Bundesrat, Federal Council Committee Reports)
 \item "AB_ABPR_ABM" (Beantwortungen, Answers)
 \item "III" (Berichte an den Nationalrat, Reports to the National Council)
 \item "BNR" (Beschlüsse, Resolutions)
@@ -280,15 +280,15 @@ These codes can only be used when \code{item = "EU"} AND \code{institution = "BR
 \itemize{
 \item "AFEU-BR" (Ausschussfeststellungen, Committee Findings)
 \item "SBPL-BR" (Begründete Stellungnahmen des Bundesrates, Reasoned Opinions of the Federal Council)
-\item "SB-BR" (Begründete Stellungnahmen des EU-BR, Reasoned Opinions of the EU Federal Council). Note: Details on parlamentary procedures only available from 24th legis period onwards, see \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/begruendete-stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
+\item "SB-BR" (Begründete Stellungnahmen des EU-BR, Reasoned Opinions of the EU Federal Council). Note: Details on parliamentary procedures are available from legislative period 24 onward. See \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/begruendete-stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
 \item "BEU-BR" (Berichte der Bundesregierung zu EU-Themen, Federal Government Reports on EU Topics)
 \item "MEU-BR" (EU-Vorblätter und Dossiers BR, EU Cover Sheets and Dossiers BR)
 \item "ADEU-BR" (IV der Beilagen, Addendum/Supplement IV)
-\item "MT-BR" (Mitteilungen des EU-BR, Communications from EU Federal Council). Note: Details on parlamentary procedures only available from 24th legis period onwards, see \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
+\item "MT-BR" (Mitteilungen des EU-BR, Communications from EU Federal Council). Note: Details on parliamentary procedures are available from legislative period 24 onward. See \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
 \item "EUD-BR" (Politischer Dialog BR, Political Dialogue BR)
 \item "SINF-BR" (Schriftliche Informationen BR gem. § 6 EU-InfoG BR, Written Information Federal Council According to § 6 EU Information Act)
 \item "SLT-BR" (Stellungnahmen der Landtage, Opinions of State Parliaments)
-\item "S-BR" (Stellungnahmen des EU-Ausschusses, Opinions of the EU Committee). Note: Details on parlamentary procedures only available from 24th legis period onwards, see \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
+\item "S-BR" (Stellungnahmen des EU-Ausschusses, Opinions of the EU Committee). Note: Details on parliamentary procedures are available from legislative period 24 onward. See \if{html}{\out{<a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">}}here\if{html}{\out{</a>}}
 }
 }
 

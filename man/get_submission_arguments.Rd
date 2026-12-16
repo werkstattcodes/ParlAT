@@ -30,8 +30,8 @@ Direction refers to the proposal or provision addressed by each argument.}
 
 \item{on_error}{Stop on extraction errors or record them as \code{"failed"}.}
 
-\item{max_input_chars}{Maximum source characters per request. Oversized
-inputs cause an error; text is never silently truncated.}
+\item{max_input_chars}{Maximum number of source characters per request.
+The function stops with an error if the text exceeds this limit.}
 }
 \value{
 A \code{parlat_submission_arguments} list with \code{arguments} (one row per

@@ -83,8 +83,8 @@
 - `get_persons()`, `get_names()`, `get_plenary_meetings()`, and the
   `get_mps_details()` modes now return tibbles instead of plain data frames.
 - `get_mps()` no longer returns a grouped tibble.
-- All user-facing errors, warnings, and messages are now signalled via the
-  cli package; message wording may differ slightly.
+- All user-facing errors, warnings, and messages are now signaled by the
+  `cli` package. Message wording may differ slightly.
 
 ## Bug fixes
 
@@ -123,7 +123,7 @@
   `return()`.
 - `get_mps_current()`: no longer errors when a search returns no members
   (previously `NULL` was piped into `mutate()`). Empty National Council and
-  Federal Council searches now retain their respective result schemas.
+  Federal Council searches now retain the expected columns and types for each chamber.
 - `get_mps_details(detail_type = "activities")`: the `institution` filter
   silently matched nothing, and the `institution` column leaked the raw
   German names `"Nationalrat"`/`"Bundesrat"` instead of the documented
@@ -136,9 +136,8 @@
 - `get_names()`: no longer returns a bare `NA` when the person-detail fetch
   fails, which could break its own vectorized path. Empty results and people
   without previous-name records now retain the complete documented schema.
-- `get_participation()`: the graceful empty-result path was unreachable due
-  to an internal assertion that errored first; empty results now return a
-  typed zero-row tibble.
+- `get_participation()`: an internal check previously failed when a search
+  found no matches. The function now returns a typed zero-row tibble.
 - `get_persons()`: empty searches with `mandates = TRUE`, and matching people
   without mandates, now retain the complete typed `mandates_*` schema.
 - `get_plenary_meetings()`: when `legis_period = NULL`, the echoed Parliament
@@ -154,21 +153,21 @@
 
 - `aux_check_pad_intern_exists()` now uses `httr2::req_retry()` for its
   preliminary person-page check, allowing at most three total attempts for
-  retryable responses before an identifier is treated as unavailable.
+  responses that allow a retry before an identifier is treated as unavailable.
 - `echo = TRUE` no longer prints the raw JSON request body; it prints the
   URL to the corresponding search results on the Parliament website and the
   number of results. The URL carries the same filter information in a
   directly usable form, with reserved characters in query values safely
   encoded.
 - All Parliament HTTP requests now use the ParlAT package user agent and
-  allow at most three total attempts for retryable responses
+  allow at most three total attempts for responses that allow a retry
   (`httr2::req_retry(max_tries = 3)`).
-- Stale hardcoded browser cookies/session IDs, Chrome/Edge client hints,
+- Outdated browser cookies and session IDs, Chrome/Edge client hints,
   Fetch Metadata headers, and browser user-agent strings were removed from
   requests.
 - Person-detail JSON fetches (`get_mandates()`, `get_names()`,
-  `get_committees()` details) now go through httr2, so they are covered by
-  the httptest2 mock layer in tests.
+  `get_committees()` details) now go through `httr2`, so they are covered by
+  the `httptest2` mock layer in tests.
 - `get_pad_intern()` now removes academic titles from name searches before
   looking up matching Parliament person identifiers. Previously academic titles
   could cause searches to fail.
@@ -177,7 +176,7 @@
 
 - Reference pages gained Examples sections, and the `get_party_colors()`
   examples now render the actual color swatches.
-- Fixed dropdown styling in the pkgdown navbar on the package website.
+- Fixed the styling of drop-down menus in the website navigation bar.
 
 ## Internal changes
 
@@ -195,7 +194,7 @@
   `tools/check_api_index.sh` for a manual health check and a daily workflow
   that monitors index health.
 - Non-standard-evaluation pronouns declared via `globalVariables()`, resolving
-  the related code-analysis R CMD check NOTEs.
+  the related code analysis notes from `R CMD check`.
 
 # ParlAT 0.0.6
 

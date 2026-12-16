@@ -2,7 +2,7 @@
 #'
 #' Retrieve references to consultation submissions (Stellungnahmen im
 #' Begutachtungsverfahren), called "opinions" on Parliament's English website.
-#' These are written contributions by individuals or organisations concerning
+#' These are written contributions by individuals or organizations concerning
 #' one ministerial draft or parliamentary bill.
 #'
 #' @param item_url Character scalar. Full Parliament URL or relative path of
@@ -20,7 +20,7 @@
 #' * `date`: Submission date (`Date`).
 #' * `submission_id`: Citation, e.g. `624/SN-44/ME` (character).
 #' * `submission_code`: Submission type, e.g. `SNME` or `SN` (character).
-#' * `author`: Published person or organisation name (character).
+#' * `author`: Published name of the person or organization (character).
 #' * `submission_url`: Full URL of the submission's detail page (character).
 #' * `support_n`: Number of supports (numeric).
 #' * `item_id`: Parent reference as returned by the API (character).
@@ -42,8 +42,8 @@
 #' @details
 #' The function queries the parent-specific consultation filter and retrieves
 #' all pages. By default it returns references and metadata only.
-#' Results follow the API's date order
-#' (newest first). Non-public submissions remain in the result, with unavailable
+#' Results appear in date order, newest first. The result includes non-public
+#' submissions, with unavailable
 #' authors and links recorded as `NA`. A submission URL is returned only when
 #' the API supplies a link; internal identifiers are not used to invent links.
 #'

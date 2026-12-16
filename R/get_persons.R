@@ -161,7 +161,8 @@ get_persons_single <- function(
 #' not return a match. When `names` is `NULL`, the function returns all
 #' available persons for the supplied filters.
 #'
-#' @param names A character vector of name(s) in the format "Surname Givenname". Defaults to `NULL`.
+#' @param names A character vector of names with the surname first, followed
+#'   by the given name. Defaults to `NULL`.
 #' @param institution A character vector specifying one or more institutions to search within. Possible values are `"Bundespräsident"`, `"Bundesrat"`, `"Bundesregierung"`, `"Europäisches Parlament"`, `"Konstituierende Nationalversammlung"`, `"Landeshauptleute"`, `"Nationalrat"`, `"Politische Mandate"`, `"Provisorische Nationalversammlung"`, `"Rechnungshof"`, and `"Volksanwaltschaft"`. Defaults to all institutions.
 #' @param mandates Logical. If `TRUE`, mandates are retrieved for each person. Default is `FALSE`.
 #' @param gender A character string. Possible values are `"all"`, `"female"`, or `"male"`. Default is `"all"`.

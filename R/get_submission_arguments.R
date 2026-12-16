@@ -9,8 +9,8 @@
 #' @param text_column Name of the column containing prepared submission text.
 #' @param argument_focus Instructions defining which arguments to identify.
 #' @param on_error Stop on extraction errors or record them as `"failed"`.
-#' @param max_input_chars Maximum source characters per request. Oversized
-#'   inputs cause an error; text is never silently truncated.
+#' @param max_input_chars Maximum number of source characters per request.
+#'   The function stops with an error if the text exceeds this limit.
 #'
 #' @return A `parlat_submission_arguments` list with `arguments` (one row per
 #'   occurrence: `submission_id`, unique `argument_id`, `argument`, `direction`

@@ -153,8 +153,8 @@
 #' Explicit numbered period filters are supported from the 5th legislative
 #' period (V. GP, 1945) onwards; `"PN"` and `"KN"` are also supported. If
 #' `legis_period = NULL`, no period restriction is applied. Broad searches can
-#' still omit periods from the returned data when the API's 100,000-row export
-#' limit is reached. When `echo = TRUE`, the website URL explicitly selects
+#' still omit periods from the returned data when results reach the API limit of
+#' 100,000 rows. When `echo = TRUE`, the website URL explicitly selects
 #' every available period so it reproduces the unrestricted search instead of
 #' using the website's current-period default.
 #'
@@ -167,7 +167,7 @@
 #' * "ANTR" (Anträge, Motions)
 #' * "US" (Anträge/Verlangen auf Untersuchungsausschuss, Motions/Requests for Investigative Committee)
 #' * "AUB" (Ausschussberichte, Committee Reports)
-#' * "AUB-BR" (Ausschussberichte Bundesrat, Committee Reports Federl Council)
+#' * "AUB-BR" (Ausschussberichte Bundesrat, Federal Council Committee Reports)
 #' * "AB_ABPR_ABM" (Beantwortungen, Answers)
 #' * "III" (Berichte an den Nationalrat, Reports to the National Council)
 #' * "BNR" (Beschlüsse, Resolutions)
@@ -266,15 +266,15 @@
 #'
 #' * "AFEU-BR" (Ausschussfeststellungen, Committee Findings)
 #' * "SBPL-BR" (Begründete Stellungnahmen des Bundesrates, Reasoned Opinions of the Federal Council)
-#' * "SB-BR" (Begründete Stellungnahmen des EU-BR, Reasoned Opinions of the EU Federal Council). Note: Details on parlamentary procedures only available from 24th legis period onwards, see <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/begruendete-stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
+#' * "SB-BR" (Begründete Stellungnahmen des EU-BR, Reasoned Opinions of the EU Federal Council). Note: Details on parliamentary procedures are available from legislative period 24 onward. See <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/begruendete-stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
 #' * "BEU-BR" (Berichte der Bundesregierung zu EU-Themen, Federal Government Reports on EU Topics)
 #' * "MEU-BR" (EU-Vorblätter und Dossiers BR, EU Cover Sheets and Dossiers BR)
 #' * "ADEU-BR" (IV der Beilagen, Addendum/Supplement IV)
-#' * "MT-BR" (Mitteilungen des EU-BR, Communications from EU Federal Council). Note: Details on parlamentary procedures only available from 24th legis period onwards, see <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
+#' * "MT-BR" (Mitteilungen des EU-BR, Communications from EU Federal Council). Note: Details on parliamentary procedures are available from legislative period 24 onward. See <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
 #' * "EUD-BR" (Politischer Dialog BR, Political Dialogue BR)
 #' * "SINF-BR" (Schriftliche Informationen BR gem. § 6 EU-InfoG BR, Written Information Federal Council According to § 6 EU Information Act)
 #' * "SLT-BR" (Stellungnahmen der Landtage, Opinions of State Parliaments)
-#' * "S-BR" (Stellungnahmen des EU-Ausschusses, Opinions of the EU Committee). Note: Details on parlamentary procedures only available from 24th legis period onwards, see <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
+#' * "S-BR" (Stellungnahmen des EU-Ausschusses, Opinions of the EU Committee). Note: Details on parliamentary procedures are available from legislative period 24 onward. See <a href="https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/stellungnahmen-eu-ausschuss-br/index.html" target="_blank">here</a>
 #'
 #' ## eurovoc
 #' EuroVoc is an international thesaurus developed primarily for use within the EU. It enables searches
