@@ -7,6 +7,15 @@
 #   3. Recording (PARLAT_RECORD_FIXTURES=true): Makes real API calls AND saves
 #      responses as fixtures for future mocked testing
 
+# Validation tests only need a successful, empty search response.
+empty_filter_response <- function(req) {
+  httr2::response(
+    url = req$url,
+    headers = list(`content-type` = "application/json"),
+    body = charToRaw('{"header":[{"label":"Datum","rnr":1}],"rows":[]}')
+  )
+}
+
 # Determine test mode from environment variable
 # Set PARLAT_LIVE_API=true to run tests against the live API
 # Default (unset or "false") uses mocked responses from fixtures

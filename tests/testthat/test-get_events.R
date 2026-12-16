@@ -1,4 +1,21 @@
+local_event_validation <- function() {
+  env <- parent.frame()
+  local_mocked_bindings(
+    get_legis_periods = function(legis_period) {
+      tibble::tibble(
+        date_start = as.Date("2024-10-24"),
+        date_end = as.Date(NA),
+        legis_period_current = TRUE
+      )
+    },
+    .env = env
+  )
+  httr2::local_mocked_responses(empty_filter_response, env = env)
+}
+
 test_that("get_events parameter validation works", {
+  local_event_validation()
+
   # Test institution parameter validation
   expect_error(get_events(institution = "INVALID"))
   expect_no_error(get_events(institution = "NR"))
@@ -29,6 +46,8 @@ test_that("get_events parameter validation works", {
 })
 
 test_that("legis_period mutual exclusivity with dates works", {
+  local_event_validation()
+
   # Test mutual exclusivity with date parameters
   expect_error(get_events(
     legis_period = 28,

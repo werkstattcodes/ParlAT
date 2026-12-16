@@ -190,14 +190,11 @@ aux_convert_legis_periods <- function(legis_period, output = "character") {
 #'
 #' @return A logical value (TRUE/FALSE) for a single identifier, or a logical
 #'   vector for multiple identifiers, indicating whether the corresponding
-#'   person page exists (TRUE) or not / could not be reached (FALSE).
+#'   person page exists. A missing page (HTTP 404) returns FALSE.
 #'
-#' @details The function sends a HEAD request to
-#'   "https://www.parlament.gv.at/person/{pad_intern}" using httr2. If the HTTP
-#'   request is retried up to three times for transient failures. If all attempts
-#'   fail or the final response indicates an HTTP error, the function returns
-#'   FALSE for that identifier. For vector inputs the function maps the check
-#'   over all elements and returns a logical vector.
+#' @details The HEAD request allows up to three attempts for transient
+#'   failures. Transport errors and HTTP errors other than 404 propagate to
+#'   the caller so an unavailable service cannot invalidate an identifier.
 #'
 #' @note This function performs network I/O and may be slow for many identifiers.
 #'   Use sparingly or add your own caching/rate-limiting as needed. Because it
@@ -207,7 +204,7 @@ aux_convert_legis_periods <- function(legis_period, output = "character") {
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom httr2 request req_method req_perform resp_is_error
+#' @importFrom httr2 request req_method req_perform
 #' @importFrom glue glue
 #' @importFrom purrr map_lgl
 #'
@@ -253,13 +250,9 @@ aux_check_pad_intern_exists <- function(pad_intern) {
       httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") %>%
       httr2::req_retry(max_tries = 3) %>%
       httr2::req_perform(),
-    error = function(e) return(NULL)
+    httr2_http_404 = function(e) NULL
   )
 
-  # if request failed or gave an HTTP error, return FALSE
-  if (is.null(resp) || httr2::resp_is_error(resp)) {
-    # print(glue::glue("Pad intern {pad_intern} does not exist or is invalid."))
-    return(FALSE)
-  }
-  TRUE
+  # Only a confirmed missing page means that the ID is unknown.
+  !is.null(resp)
 }

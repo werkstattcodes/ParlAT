@@ -102,17 +102,7 @@ record_fixtures(
 # --- get_events ---
 record_fixtures(
   "get_events",
-  get_events(institution = "NR"),
-  get_events(institution = "BR"),
-  get_events(institution = "ParlDir/Klub"),
-  get_events(institution = NULL),
-  get_events(institution = c("NR", "BR")),
-  get_events(event_type = "Plenarsitzung"),
-  get_events(location = "Nationalratssaal"),
-  get_events(location = "virtuell"),
-  get_events(legis_period = 28),
-  get_events(legis_period = "28"),
-  get_events(legis_period = NULL),
+  # Parameter validation uses synthetic responses. Only record integration cases.
   get_events(legis_period = 27, institution = "NR"),
   get_events(
     date_start = "01-01-2099",
@@ -144,12 +134,7 @@ record_fixtures(
   get_mps(legis_period = c("26", "XXVII"), institution = "NR"),
   get_mps(legis_period = character(0), institution = "NR"),
   get_mps(institution = "NR", legis_period = "5", party = "KPÖ"),
-  get_mps(legis_period = 26, institution = "NR"),
-  # For name changes test - multiple periods
-  get_mps(
-    institution = "NR",
-    legis_period = c(12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28)
-  )
+  get_mps(legis_period = 26, institution = "NR")
 )
 
 # --- get_items ---

@@ -141,7 +141,10 @@ test_that("aux_check_pad_intern_exists is vectorized", {
 
   # Test with vector containing invalid input - should error on first invalid element
   expect_error(
-    aux_check_pad_intern_exists(c("145", "abc")),
+    run_api_call(
+      aux_check_pad_intern_exists(c("145", "abc")),
+      "aux_check_pad_intern_exists"
+    ),
     "`pad_intern` can only contain numeric characters"
   )
 })
@@ -159,7 +162,10 @@ test_that("aux_check_pad_intern_exists handles multiple inputs with validation e
 
   # Test with vector containing validation errors - should error
   expect_error(
-    aux_check_pad_intern_exists(c("999999", "abc")),
+    run_api_call(
+      aux_check_pad_intern_exists(c("999999", "abc")),
+      "aux_check_pad_intern_exists"
+    ),
     "`pad_intern` can only contain numeric characters"
   )
   expect_error(
@@ -218,6 +224,21 @@ test_that("aux_check_pad_intern_exists handles empty and whitespace strings", {
 
 # Test network error handling --------------------------------------------
 
+test_that("person lookups distinguish a missing page from an outage", {
+  httr2::local_mocked_responses(list(httr2::response(status_code = 404)))
+  expect_identical(aux_check_pad_intern_exists("145"), FALSE)
+
+  httr2::local_mocked_responses(list(httr2::response(status_code = 500)))
+  expect_error(aux_check_pad_intern_exists("145"), class = "httr2_http_500")
+
+  local_mocked_bindings(
+    req_perform = function(req) rlang::abort("Offline", class = "httr2_failure"),
+    .package = "httr2"
+  )
+  expect_error(get_names("145"), class = "httr2_failure")
+  expect_error(get_mps_details(145, "plenary"), class = "httr2_failure")
+})
+
 test_that("aux_check_pad_intern_exists configures httr2 retries", {
   performed_request <- NULL
 
@@ -239,7 +260,6 @@ test_that("aux_check_pad_intern_exists configures httr2 retries", {
       performed_request <<- req
       structure(list(status_code = 200L), class = "httr2_response")
     },
-    resp_is_error = function(resp) FALSE,
     .package = "httr2"
   )
 

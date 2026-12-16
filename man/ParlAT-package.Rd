@@ -4,11 +4,11 @@
 \name{ParlAT-package}
 \alias{ParlAT}
 \alias{ParlAT-package}
-\title{ParlAT: A wrapper for the API of the Austrian Parliament}
+\title{ParlAT: Access Open Data from the Austrian Parliament}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-The ParlAT package wraps the API of the Austrian Parliament and seeks to provide an easy way for R users to access the available Open Data. This includes, but is not limited to, data on past and current MPs, plenary meetings, or protocols.
+Retrieve open data on members, committees, legislative proposals and plenary meetings from the Austrian Parliament. Filter records by date, legislative period or parliamentary group. Link proposals to debates and votes to study parliamentary activity over time.
 }
 \seealso{
 Useful links:
@@ -21,6 +21,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Roland Schmidt \email{rs2903@gmail.com}
+
+Authors:
+\itemize{
+  \item Roland Schmidt \email{rs2903@gmail.com}
+}
 
 }
 \keyword{internal}

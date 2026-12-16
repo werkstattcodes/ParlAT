@@ -65,6 +65,14 @@ Save this result to regroup without repeating extraction requests.
 }
 \examples{
 \dontrun{
+# This example requires provider credentials and may incur charges.
+submissions <- data.frame(
+  submission_id = c("1", "2"),
+  submission_text = c(
+    "I support the proposal because it makes public records easier to find.",
+    "I oppose the proposal because it increases administrative costs."
+  )
+)
 arguments <- get_submission_arguments(submissions, model = "openai/gpt-4.1-mini")
 grouped <- group_submission_arguments(arguments, model = "openai/gpt-4.1-mini")
 }

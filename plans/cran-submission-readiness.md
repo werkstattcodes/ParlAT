@@ -1,0 +1,163 @@
+# ParlAT first CRAN submission
+
+**16 December 2026 — release preparation in progress.** Offline tests and
+vignette builds pass. Before submission, confirm the release version, rights
+to redistribute recordings and figures, licence wording and cross-platform
+checks. See sections 2 and 3 for the remaining work.
+
+The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
+on `dev-0.2.0`. Results below include subsequent local fixes tested on
+Ubuntu with R 4.6.2. DESCRIPTION still declares `0.1.1.9000`. The branch
+name suggests `0.2.0`, but no release version has been chosen.
+
+This is the single readiness checklist and known-issues log. Record new
+findings with the date, reproduction, status and a link to the relevant
+GitHub issue when available. Mark completed work with the verifying commit
+and check result. The [CRAN policy](https://cran.r-project.org/web/packages/policies.html)
+governs submission. [Posit's CRAN Extra Checks v1.1](https://github.com/posit-dev/skills/blob/main/r-lib/r-cran-extrachecks/SKILL.md)
+also informed the editorial and reviewer recommendations below.
+
+## 1. Verified changes
+
+| Check | Baseline | Updated development build |
+| --- | --- | --- |
+| Default suite offline | 15 failed expectations and 7 errors | 1,618 passed, 14 skipped, no failures or warnings |
+| Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
+| Standard gzip archive | 13,297,854 bytes | 9,525,892 bytes, below CRAN's preferred 10 MB |
+| Archive paths over 100 bytes | 12 files and one directory | None |
+| URL checker | One redirect | All 19 URLs passed |
+| Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 2 NOTEs |
+
+The packaged suite passed 1,599 expectations and skipped 20, with no
+warnings or failures. The test phase took 157 seconds, down from 407.
+The two NOTEs cover incoming feasibility (first submission, development
+version and licence declaration) and missing HTML Tidy. The PDF manual,
+examples, extended examples and vignette rebuild all passed.
+
+- [x] **Offline tests.** Validation now uses synthetic responses for events
+  and items, and recorded legislative periods for MP queries. The previous
+  run fetched 23,665 events three times. Keep integration requests behind
+  `PARLAT_LIVE_API=true` or recording mode.
+- [x] **Person lookup.** [The HEAD helper](../R/aux_check_legis_period.R)
+  distinguishes a missing page (404) from a failed request. The public
+  wrappers propagate outages. MP detail type, item and period validation
+  precede the lookup. Tests cover 404, 500 and connection failures.
+- [x] **Vignette.** [ParlAT.Rmd](../vignettes/ParlAT.Rmd) displays the
+  runnable code and three graphs saved from the 16 December online build.
+  Set `PARLAT_LIVE_API=true` when rendering to run the examples against
+  Parliament again. Update the three saved PNGs and retrieval date together
+  when refreshing the published graphs. Reference links now use public URLs.
+- [x] **Fixture portability and size.** The [redactor](../inst/httptest2/redact.R)
+  shortens detail URLs for capture and playback without replacing links
+  in JSON. All 21 moved recordings match their originals byte for byte.
+  [#43](https://github.com/werkstattcodes/ParlAT/issues/43) remains open
+  pending integration. The source archive omits eight unused event responses,
+  one live-only MP response and ten legacy HTML pages. The files remain in
+  Git. All 434 distinct recordings read by the offline suite are among the
+  454 packaged files. Recheck the exclusions after recording new fixtures.
+- [x] **Package and README.** Corrected title case, rewrote DESCRIPTION,
+  updated the development installation command and added future CRAN
+  instructions. Fixed the Codecov target, missing References anchor and
+  incomplete example calls in [README.Rmd](../README.Rmd). Regenerated
+  the README and Rd files. `pkgdown::check_pkgdown()` passed.
+- [x] **Examples.** All 20 exports have Rd value and example sections.
+  Both argument-analysis examples now define synthetic input. Keep the
+  provider calls guarded because they require credentials and can incur
+  charges. The events example now queries one month of plenary meetings.
+
+## 2. Prepare the release candidate
+
+- [ ] **Confirm redistribution rights.** Review retained JSON, HTML and
+  vignette output against [Parliament's dataset-specific terms](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html).
+  Document attribution and modifications, remove unnecessary personal data
+  and substitute synthetic examples wherever permissions are unclear.
+- [ ] **Confirm ownership and licensing.** `Authors@R` lists Roland Schmidt
+  as author and maintainer. Confirm the holder before adding the `cph` role
+  recommended by Posit. The one-line `LICENSE` repeats `GPL-3`. If no extra
+  terms apply, declare `GPL-3` alone and remove the redundant licence file.
+- [ ] **Choose the release version.** Match DESCRIPTION and NEWS. The
+  development NEWS covers the list-column fix and person lookup change.
+  Prepare `cran-comments.md` using `usethis::use_cran_comments()`, exclude it
+  from the build and record first-submission status, tested platforms, NOTE
+  explanations and any relevant method references.
+- [ ] **Review runtime.** Extended examples took 130 seconds, down from 173.
+  The events example returned three rows in 0.18 seconds. Current MPs,
+  participation and consultation submissions still took roughly 27, 24
+  and 26 seconds respectively. Prefer smaller queries. Narrow the transcript PDF example
+  to a single result in `tempdir()` before enabling it. Monitor archive size
+  and reduce large item and MP responses while preserving edge cases.
+- [ ] **Proofread.** A pre-fix spelling scan flagged 48 terms including
+  German vocabulary, UK spellings and excluded files. Review shipped text
+  against `Language: en-US`. Add verified names to `inst/WORDLIST` selectively.
+
+## 3. Verify and submit
+
+Run from a clean checkout with the declared dependencies installed. Keep
+fixture recording and live mode off for the default tests. Repeat the build
+and tests with the network disabled, then enable networking for incoming
+checks and URL validation.
+
+```sh
+set -e
+unset PARLAT_LIVE_API PARLAT_RECORD_FIXTURES
+Rscript --vanilla -e 'devtools::test(stop_on_failure = TRUE)'
+Rscript --vanilla -e 'urlchecker::url_check()'
+Rscript --vanilla -e 'pkgdown::check_pkgdown()'
+R CMD build .
+version=$(Rscript --vanilla -e 'cat(read.dcf("DESCRIPTION")[1, "Version"])')
+archive="ParlAT_${version}.tar.gz"
+wc -c "$archive"
+tar -tzf "$archive" | LC_ALL=C awk 'length($0) > 100'
+R CMD check --as-cran "$archive"
+```
+
+- [ ] Repeat the HTML manual check with [HTML Tidy](https://www.html-tidy.org/)
+  on PATH. The local machine lacked `tidy`, so R skipped HTML validation.
+  This NOTE leaves the generated HTML unverified.
+- [ ] Check the same candidate on current R-devel and R-release. Review
+  the [CI matrix](../.github/workflows/R-CMD-check.yaml) including Linux,
+  Windows and macOS. Run Windows builder checks as appropriate. Record
+  versions, elapsed times, errors, warnings, skips and all NOTEs here.
+- [ ] Resolve errors and warnings. Fix actionable NOTEs and explain any
+  that remain, including first-submission checks. Inspect the built manual
+  and installed vignettes. Run live integration tests separately and review
+  examples with `--run-donttest` in a controlled environment.
+- [ ] Confirm the maintainer address, package name availability, rights and
+  approval for release. Upload the tested tarball via the
+  [CRAN submission form](https://cran.r-project.org/submit.html), confirm
+  by email and retain reviewer correspondence. After acceptance, tag the
+  released commit, publish the GitHub release and refresh pkgdown.
+
+## 4. Known issues and release follow-up
+
+The following items need separate triage. An open GitHub issue alone does
+not determine CRAN readiness. Issue states were reviewed on 16 December 2026.
+
+| Status | Evidence and next step |
+| --- | --- |
+| Fixed on this branch | [#49](https://github.com/werkstattcodes/ParlAT/issues/49) and [#50](https://github.com/werkstattcodes/ParlAT/issues/50) remain open on GitHub. Commit `e5bf9ca` preserves embedded commas and parses EuroVoc arrays. The [regression test](../tests/testthat/test-get_items.R#L538) passed. Confirm the fix reaches the release branch before closing. |
+| Verify retries | [#36](https://github.com/werkstattcodes/ParlAT/issues/36) predates `6e24c71`. Request builders now use retries, including the shared request for subsequent plenary pages. Simulate a transient 5xx and an exhausted retry budget before closing. |
+| Live test failure, 16 December | Local live run on the development branch with recording disabled. 1,684 passed, one failed, two committee warnings and one intentional skip. The index check returned 2,529. [The item detail test](../tests/testthat/test-get_item_details.R#L330) assumes [XXVIII/BI/24](https://www.parlament.gv.at/gegenstand/XXVIII/BI/24) has no speeches. A second live lookup found 15 speeches at stage 22 of 23. Keep the missing-field assertion for the recorded response and validate the optional column's structure on live data. [#44](https://github.com/werkstattcodes/ParlAT/issues/44) tracks the separate scheduled run on `master`. |
+| Open data loss risk | [#41](https://github.com/werkstattcodes/ParlAT/issues/41) records exactly 100,000 rows for `get_participation(item = "SN")` despite more records upstream. Warn at the limit and test partitioning before claiming completeness. |
+| Open date issues | [#25](https://github.com/werkstattcodes/ParlAT/issues/25) covers overlapping GP5–14 boundaries. `get_mps(institution = "NR", date = "08.11.1949")` can return 330 MPs across two periods. Query the next day for the incoming period. [#32](https://github.com/werkstattcodes/ParlAT/issues/32) requests ISO dates. The documented format remains DD.MM.YYYY. |
+| Open legacy parser issue | On 8 December the live committee test could not extract members from Word-generated [XXIII](https://www.parlament.gv.at/dokument/XXIII/A-USA/3/00235/MIT_00235.html) and [XXIV](https://www.parlament.gv.at/dokument/XXIV/A-USA/3/00314/MITUA_00314.html) pages. Add representative fixtures before changing the parser. |
+| Verify README coverage | On 16 December the unbounded README calls returned 8,563 rows for `BNR`, 28 for `MTEU`, 75 for `MT-BR` and 18 for `S-BR`. Only `SBPL-BR` returned zero. Check the dataset mapping against `SB-BR` before changing it. These counts are observations, not test expectations. |
+| Deferred | The title-removal heuristic in `aux_clean_person_name()` can damage McDonald and McGrath. Add regression cases before changing it. Keep the experimental inquiry/response helper internal pending header and empty-result review. |
+
+### Check environment and historical decisions
+
+- The transcript export test in [test-url-outputs.R](../tests/testthat/test-url-outputs.R#L177)
+  replaces the PDF downloader locally. Its “Downloading 149 PDFs” message
+  counts attempted exports. The test passed with networking
+  disabled. Keep the mock in place.
+- Use a clean export for reproducible checks. On Windows this also avoids
+  deep OneDrive and Git paths. Exclude the development `.Rprofile` from
+  staging if it activates an unavailable renv library. Use a working UTF-8
+  locale and add Quarto's bundled Pandoc to PATH when necessary.
+- Inspect consultation snapshot diffs after tests. Line endings and final
+  blank lines have changed on Windows. Do not mix incidental snapshot
+  rewrites into release commits.
+- The [0.1.0 GitHub release](https://github.com/werkstattcodes/ParlAT/releases/tag/v0.1.0)
+  resolved earlier empty-schema, committee parsing, retry, event tibble and
+  echo-URL issues. Preserve typed zero-row results and list-columns when
+  reducing fixtures. Historical decisions remain in Git at `e5bf9ca`.

@@ -130,30 +130,12 @@
 #'
 #' @examples
 #' \donttest{
-#'   # Basic example: Get all National Council events
-#'   events <- get_events(institution = "NR")
-#'   dplyr::glimpse(events)
-#'
-#'   # Get events with specific date range
-#'   events <- get_events(
-#'     institution = "NR",
-#'     date_start = "01-01-2024",
-#'     date_end = "31-01-2024"
-#'   )
-#'   dplyr::glimpse(events)
-#'
-#'   # Get plenary meetings in the National Council chamber
+#'   # National Council plenary meetings in January 2024
 #'   events <- get_events(
 #'     institution = "NR",
 #'     event_type = "Plenarsitzung",
-#'     location = "Nationalratssaal"
-#'   )
-#'   dplyr::glimpse(events)
-#'
-#'   # Get events for a specific legislative period
-#'   events <- get_events(
-#'     institution = "NR",
-#'     legis_period = 28
+#'     date_start = "01-01-2024",
+#'     date_end = "31-01-2024"
 #'   )
 #'   dplyr::glimpse(events)
 #' }

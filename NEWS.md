@@ -1,5 +1,8 @@
 # ParlAT (development version)
 
+- `get_mps_details()` and `get_names()` now report connection and server
+  errors during person lookups instead of treating them as unknown IDs.
+
 - `get_submission_arguments()` identifies quoted pro/contra arguments within
   submissions using an optional ellmer model. `group_submission_arguments()`
   groups those arguments into shared topics with a user-defined maximum and

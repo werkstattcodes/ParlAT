@@ -221,12 +221,6 @@ get_mps_details <- function(
         .var.name = "`pad_intern` must be a vector of length 1. Only one single value accepted."
     )
 
-    if (aux_check_pad_intern_exists(pad_intern) == FALSE) {
-        cli::cli_abort(
-            "`pad_intern` value is invalid. No entry found under this id."
-        )
-    }
-
     checkmate::assert_choice(
         detail_type,
         choices = c("plenary", "activities", "committees")
@@ -259,6 +253,21 @@ get_mps_details <- function(
                 "PET"
             ),
             null.ok = TRUE
+        )
+    }
+
+    if (!is.null(legis_period)) {
+        earliest <- min(as.numeric(as.roman(legis_period)))
+        if (earliest < 20) {
+            cli::cli_abort(
+                "Only data from the 20th legislative period onwards can be queried. You provided legis_period = {earliest}."
+            )
+        }
+    }
+
+    if (aux_check_pad_intern_exists(pad_intern) == FALSE) {
+        cli::cli_abort(
+            "`pad_intern` value is invalid. No entry found under this id."
         )
     }
 
@@ -326,12 +335,6 @@ get_mps_details_plenary <- function(
     # legis_period
     if (!is.null(legis_period)) {
         legis_period <- as.roman(legis_period)
-
-        if (min(as.numeric(legis_period)) < 20) {
-            cli::cli_abort(
-                "Only data from the 20th legislative period onwards can be queried. You provided legis_period = {min(as.numeric(legis_period))}."
-            )
-        }
     }
 
     # BODY PARAMS
@@ -595,12 +598,6 @@ get_mps_details_activities <- function(
     # legis_period
     if (!is.null(legis_period)) {
         legis_period <- as.roman(legis_period)
-
-        if (min(as.numeric(legis_period)) < 20) {
-            cli::cli_abort(
-                "Only data from the 20th legislative period onwards can be queried. You provided legis_period = {min(as.numeric(legis_period))}."
-            )
-        }
     }
 
     # BODY PARAMS
@@ -844,14 +841,6 @@ get_mps_details_committees <- function(
     # legis_period
     legis_period_input <- NULL
     if (!is.null(legis_period)) {
-        legis_period_roman <- as.roman(legis_period)
-
-        if (min(as.numeric(legis_period_roman)) < 20) {
-            cli::cli_abort(
-                "Only data from the 20th legislative period onwards can be queried. You provided legis_period = {min(as.numeric(legis_period_roman))}."
-            )
-        }
-
         df_legis_period_input <- get_legis_periods(
             legis_period
         )

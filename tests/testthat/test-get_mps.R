@@ -273,7 +273,7 @@ test_that("get_mps rejects legis_period for Bundesrat", {
 
 test_that("get_mps validates legis_period input", {
   expect_error(
-    get_mps(legis_period = 999, institution = "NR"),
+    run_api_call(get_mps(legis_period = 999, institution = "NR"), "get_mps"),
     "Must be a subset of"
   )
 })
@@ -311,14 +311,14 @@ test_that("get_mps with legis_period requires institution to be NR or NULL", {
 
 test_that("get_mps validates PN institution requires PN legis_period", {
   expect_error(
-    get_mps(institution = "PN", legis_period = 27),
+    run_api_call(get_mps(institution = "PN", legis_period = 27), "get_mps"),
     "When institution is 'PN'"
   )
 })
 
 test_that("get_mps validates PN legis_period requires PN institution", {
   expect_error(
-    get_mps(legis_period = "PN", institution = "NR"),
+    run_api_call(get_mps(legis_period = "PN", institution = "NR"), "get_mps"),
     "When legis_period is 'PN'"
   )
 })

@@ -24,26 +24,22 @@ pre code {
 ```
 
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-# options(tibble.print_min = 4L, tibble_print_max=Inf, tibble.width = Inf)
-options(width = 10000)
+```{r setup, include=FALSE}
+live <- identical(Sys.getenv("PARLAT_LIVE_API"), "true")
+knitr::opts_chunk$set(eval = live, collapse = TRUE, comment = "#>")
 ```
 
-```{r, setup, include=FALSE}
-suggested_pkgs <- c("ggplot2", "forcats", "scales", "tidytext", "ggtext")
-if (!all(vapply(suggested_pkgs, requireNamespace, logical(1), quietly = TRUE))) {
-  knitr::opts_chunk$set(eval = FALSE)
-}
+This guide shows how to retrieve and analyse open data from the Austrian
+Parliament. Run the examples in order with an internet connection. The
+charts use data retrieved on 16 December 2026 from the
+[Austrian Parliament](https://www.parlament.gv.at/recherchieren/open-data/).
+To refresh the examples when knitting this vignette, set
+`PARLAT_LIVE_API=true` before rendering. Package builds use the saved charts
+by default. See the [function reference](https://werkstattcodes.github.io/ParlAT/reference/index.html)
+for all available filters.
 
-if (!requireNamespace("ParlAT", quietly = TRUE)) {
-  devtools::load_all()
-} else {
-  library(ParlAT)
-}
+```{r}
+library(ParlAT)
 library(dplyr)
 library(tidyr)
 library(purrr)
@@ -56,17 +52,10 @@ library(tidytext)
 library(ggtext)
 ```
 
-This vignette provides an introduction on how to use the {ParlAT} package 
-to access and subseqently analyze open data provided by
-the Austrian Parliament. Below are some examples which are meant to give
-a general overview of the package's functionality.
-For details, please consult the [reference section](../reference/index.html).
-
 # Get current MPs in the National Council (Nationalrat)
 
-Let's start with retrieving the compostion of the National Council (Nationalrat) 
-at the time of writing (`r format(Sys.Date(), "%d %B %Y")`). This is done 
-by the function `get_mps_current()`. 
+Use `get_mps_current()` to count current members of the National Council by
+parliamentary group. The result reflects the date you run the query.
 
 ```{r}
 df_current <- get_mps_current(institution = "NR", echo=TRUE)
@@ -276,12 +265,12 @@ get_mandates(name="Sebastian Kurz")
 The ability to search for different items under consideration is probably
 one of the most encompassing features offered by the Open Data repository of the
 Austrian Parliament (see <a href="https://www.parlament.gv.at/recherchieren/gegenstaende/index.html?FP_001NRBR=NR" target="_blank" rel="noopener">here</a>).
-The items which can be queried comprise a wide range including Topical Debates (*Aktuelle Stunden*), Inquiries (*Anfragen*), Government Bills (*Regierungsvorlagen*) etc. All items can be accessed via the general `get_items()` function. For a full list of available items see [here](../reference/get_items.html#item-gegenstand-). 
+The items which can be queried comprise a wide range including Topical Debates (*Aktuelle Stunden*), Inquiries (*Anfragen*), Government Bills (*Regierungsvorlagen*) etc. All items can be accessed via the general `get_items()` function. For a full list of available items see [here](https://werkstattcodes.github.io/ParlAT/reference/get_items.html).
 
 For some of these items, additional parameter(s) are available to further
 specifiy the query. E.g. the item "ANTR" (Anträge, Motions) allows for 
 the specification of the type of motion via the `type_doc` attribute. For 
-details see the reference section [here](../reference/get_items.html#doc-type-art-des-antrages-). 
+details see the reference section [here](https://werkstattcodes.github.io/ParlAT/reference/get_items.html).
 
 
 *Example: Inquiries (Anfragen)*
@@ -289,7 +278,7 @@ details see the reference section [here](../reference/get_items.html#doc-type-ar
 Below, as an example, let's query all written and oral questions (*Anfragen*) from the
 20 to the 27 legislative period (for the relevant item abbreviations see the function reference), and subsequently visualise the count by party and legislative period. 
  
-```{r, include=T, eval=T, cache=FALSE, name="get_questions"}
+```{r get_questions}
 #get items
 df_items <- get_items(item = "J_JPR_M", legis_period = seq(20,27), echo=TRUE)
 
@@ -297,10 +286,11 @@ df_items <- get_items(item = "J_JPR_M", legis_period = seq(20,27), echo=TRUE)
 dplyr::glimpse(df_items %>% head())
 ```
 
-There were in total `r nrow(df_items) %>% scales::number()` questions submitted in writing and asked orally by the
-members of the National Council from the 20th to 27th legislative period. With a few additional steps, we can easily visualise the results.
+Use `nrow(df_items)` for the total number of questions. To count questions by
+party, expand the list of parliamentary groups first. A question with several
+sponsors contributes once to each sponsoring group.
 
-```{r, fig.width=10, fig.height=8, out.width="100%", cache=FALSE, dependson="get_questions"}
+```{r, fig.width=10, fig.height=8, out.width="100%"}
 #aggregate result; account for changing ÖVP party colors
 df_plot <- df_items %>%
   unnest_longer(parl_group) %>%
@@ -337,6 +327,10 @@ df_plot %>%
     plot.title.position = "plot",
     plot.title = element_text(face = "bold")
   )
+```
+
+```{r questions-snapshot, echo=FALSE, eval=!live, fig.alt="Questions by party and legislative period", out.width="100%"}
+knitr::include_graphics("parlat-questions.png")
 ```
 
 ```{r, eval=F, include=F}
@@ -380,7 +374,7 @@ legislative period and count them. Furthermore, making use of the `topic` column
 which is returned by the API, one can easily differentiate between the bills' 
 various topical foci and obtain the pertaining subtotals.
 
-```{r, fig.width=10, fig.height=8, out.width="100%", cache=TRUE}
+```{r, fig.width=10, fig.height=8, out.width="100%"}
 df_govBills <- get_items(item = "RV", legis_period = seq(20,27)) 
 
 glimpse(df_govBills %>% head())
@@ -435,13 +429,17 @@ theme(
   )
 ```
 
+```{r bills-snapshot, echo=FALSE, eval=!live, fig.alt="Five most frequent government bill topics per period", out.width="100%"}
+knitr::include_graphics("parlat-bills.png")
+```
+
 *Example: Popular Initiatives ("Volksbegehren")*
 
 Get the number of popular initiatives ("Volksbegehren") which were considered
 - in different stages - by the Austrian National Counil from the 20th to the 27th
 legislative period and count them per legislative period.
 
-```{r, cache=TRUE}
+```{r}
 df_petition <- get_items(item = "VOLKBG", legis_period = seq(20, 27), institution = "NR", echo = TRUE)
 df_petition %>% count(legis_period)
 ```
@@ -451,7 +449,7 @@ df_petition %>% count(legis_period)
 What to know how often the National Council had plenary meetings? The function `get_plenary_meetings` returns this and releated meta data
 starting from the 20th legislative period.
 
-```{r, cache=TRUE}
+```{r}
 
 df_meetings_20_27 <- get_plenary_meetings(institution = "NR", legis_period = seq(20,27), meeting_and_activities = "meetings", echo=TRUE)
 
@@ -487,17 +485,21 @@ df_meetings_20_27 %>%
   )
 ```
 
+```{r meetings-snapshot, echo=FALSE, eval=!live, fig.alt="National Council plenary meetings per period", out.width="100%"}
+knitr::include_graphics("parlat-meetings.png")
+```
+
 # Get data on committees
 
 Which committees of the National Council were active during the 27th legisative period:
-```{r, cache=TRUE}
+```{r}
 committesNR27 <- get_committees(legis_period=27, institution="NR")
 dplyr::glimpse(committesNR27)
 ```
 
 How many committees of inquiry (Untersuchungsausschüsse) have there been over the different legislative period (API returns data from 20 legisative
 period onward):
-```{r, cache=TRUE}
+```{r}
 result <- get_committees(legis_period="XXVIII", citation="USA", institution="NR")
 dplyr::glimpse(result)
 
@@ -508,7 +510,7 @@ committeeInquiry %>%
 ```
 
 Additional details on a committee can be retrieved by specifying the attribute `details_type`. As of now, `members` is the only available option. Member information is automatically unnested into the result.
-```{r, cache=TRUE}
+```{r}
 committeeIbiza <- get_committees(legis_period=27, search_string="Ibiza", institution="NR", details_type="members")
 dplyr::glimpse(committeeIbiza)
 ```
@@ -546,5 +548,3 @@ latter links to the same results on the website of the Austrian Parliament.
 The echo argument was included to double-check the results, facilitate
 convenient sharing of queries, and provide an additional avenue to explore
 the data.
-
-```

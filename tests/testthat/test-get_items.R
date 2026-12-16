@@ -62,7 +62,8 @@ test_that("get_items validates date_start must be <= date_end", {
     "date_start must be before or equal to date_end"
   )
 
-  # Equal dates should work
+  # Equal dates should reach the search endpoint.
+  httr2::local_mocked_responses(empty_filter_response)
   expect_no_error(
     get_items(date_start = "01-01-2024", date_end = "01-01-2024")
   )

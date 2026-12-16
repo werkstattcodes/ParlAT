@@ -34,3 +34,6 @@ vignettes/ParlAT_cache/
 ^codecov\.yml$
 ^plans$
 ^notes$
+^tests/testthat/fixtures/get_events/api/data/600-d0df7f-(38c41e|65429e|89fc9a|8cc2b5|b05855|bbbc33|cd388f|f24362)-POST\.json$
+^tests/testthat/fixtures/get_(item|plenary_meeting)_details/api/item/.*\.html$
+^tests/testthat/fixtures/get_mps/api/data/409-498fbe-cd474b-POST\.json$
