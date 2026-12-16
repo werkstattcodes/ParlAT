@@ -1,5 +1,9 @@
 # ParlAT (development version)
 
+- `get_committees(details_type = "members")` now retrieves members and
+  officers from historical inquiry committee lists in legislative periods
+  XXIII and XXIV.
+
 - `get_mps_details()` and `get_names()` now report connection and server
   errors during person lookups instead of treating them as unknown IDs.
 

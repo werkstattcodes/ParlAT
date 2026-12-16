@@ -804,6 +804,72 @@ safe_get_committee_members <- function(url) {
   length(person_links) > 0
 }
 
+# Word exports put party groups side by side and officers in a separate table.
+# Read individual anchors because adjacent names can lack any text separator.
+.parlat_legacy_committee_people <- function(cell) {
+  links <- rvest::html_elements(cell, "a[href]")
+  ids <- stringr::str_match(
+    rvest::html_attr(links, "href"),
+    "^(?:https?://www[.]parlament[.]gv[.]at)?/WWER/PAD_0*([1-9][0-9]*)/index[.]shtml$"
+  )[, 2]
+  keep <- !is.na(ids)
+  if (!any(keep)) {
+    return(NULL)
+  }
+  tibble::tibble(
+    name = stringr::str_squish(rvest::html_text2(links[keep])),
+    member_url = paste0("/person/", ids[keep])
+  )
+}
+
+.parlat_extract_legacy_committee <- function(table_nodes) {
+  cells <- rvest::html_elements(
+    table_nodes,
+    xpath = ".//tr[count(td) = 2]/td[.//b and .//a[@href]]"
+  )
+  members <- purrr::map(cells, function(cell) {
+    label <- rvest::html_element(cell, "b") |>
+      rvest::html_text2() |>
+      stringr::str_squish()
+    # Other tables can link to people too. Party headings are uppercase.
+    if (!stringr::str_detect(label, "^\\p{Lu}[\\p{Lu}0-9 -]*:$")) {
+      return(NULL)
+    }
+    people <- .parlat_legacy_committee_people(cell)
+    if (is.null(people)) {
+      return(NULL)
+    }
+    people$party <- stringr::str_remove(label, "\\s*:$")
+    people$member_type <- "member"
+    people
+  }) |> dplyr::bind_rows()
+
+  if (nrow(members) == 0L) {
+    cli::cli_abort("No supported committee membership table was found.")
+  }
+
+  rows <- rvest::html_elements(
+    table_nodes,
+    xpath = ".//tr[count(td) = 3 and td[3]//a[@href]]"
+  )
+  officers <- purrr::map(rows, function(row) {
+    cells <- rvest::html_elements(row, xpath = "./td")
+    role <- stringr::str_squish(rvest::html_text2(cells[[2]]))
+    if (!stringr::str_detect(role, "^(Obmann|Obfrau|Vorsitz|Schriftf).*:$")) {
+      return(NULL)
+    }
+    people <- .parlat_legacy_committee_people(cells[[3]])
+    if (is.null(people)) {
+      return(NULL)
+    }
+    people$member_type <- stringr::str_remove(role, "\\s*:$")
+    people$party <- members$party[match(people$member_url, members$member_url)]
+    people
+  })
+
+  dplyr::bind_rows(members, officers)
+}
+
 get_committee_members <- function(url) {
   url <- .parlat_absolute_url(url)
 
@@ -848,15 +914,11 @@ get_committee_members <- function(url) {
             .parlat_is_hauptausschuss_table
           ))
 
-          if (length(haupt_indices) == 0) {
-            cli::cli_abort(
-              "No supported committee membership table was found."
-            )
+          if (length(haupt_indices) > 0) {
+            members <- fn_extract_hauptausschuss(table_nodes[haupt_indices])
+          } else {
+            members <- .parlat_extract_legacy_committee(table_nodes)
           }
-
-          members <- fn_extract_hauptausschuss(
-            table_nodes[haupt_indices]
-          )
         }
       }
 

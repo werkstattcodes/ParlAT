@@ -512,6 +512,66 @@ test_that("committee members preserve the two-column Hauptausschuss layout", {
   expect_identical(result$member_url, "/person/1")
 })
 
+test_that("legacy inquiry committees keep parties and separate officer roles", {
+  # Compact version of the two tables in XXIII/A-USA/3.
+  html <- paste0(
+    "<table><tr><td>NR-Kanzlei</td><td>Stand: 2008</td></tr></table>",
+    "<table><tr><td><b>Kontakt:</b><a href='/WWER/PAD_00099/index.shtml'>",
+    "Other Person</a></td><td></td></tr></table>",
+    "<table class='MsoNormalTable'><tr>",
+    "<td><p><b><span>SPÖ:</span></b></p><p><span>",
+    "<a href='/WWER/PAD_00238/index.shtml'><span>Anna Beispiel</span></a><br>",
+    "<a href='/WWER/PAD_00357/index.shtml'>Berta Beispiel, Mag.</a>",
+    "</span></p></td>",
+    "<td><p><b>ÖVP:</b></p><a href='/WWER/PAD_14836/index.shtml'>Clara Test</a>",
+    "<a href='/dokument/1'>Report</a></td></tr></table>",
+    "<table><tr><td></td><td><span>Obmann:</span></td>",
+    "<td><a href='/WWER/PAD_14836/index.shtml'>Clara Test</a></td></tr>",
+    "<tr><td></td><td>Schriftführer/in:</td>",
+    "<td><a href='/WWER/PAD_00357/index.shtml'>Berta Beispiel, Mag.</a>",
+    "<a href='/WWER/PAD_00238/index.shtml'>Anna Beispiel</a></td></tr></table>"
+  )
+  local_mocked_bindings(.parlat_fetch_html = function(url) rvest::read_html(html))
+
+  result <- get_committee_members("/dokument/XXIII/A-USA/3/00235/MIT_00235.html")
+  expect_identical(names(result), c("name", "member_type", "party", "member_url"))
+  expect_identical(
+    result$member_type,
+    c(rep("member", 3), "Obmann", rep("Schriftführer/in", 2))
+  )
+  expect_identical(result$party, c("SPÖ", "SPÖ", "ÖVP", "ÖVP", "SPÖ", "SPÖ"))
+  expect_identical(
+    result$member_url,
+    paste0("/person/", c(238, 357, 14836, 14836, 357, 238))
+  )
+  expect_identical(
+    result$name[1:3],
+    c("Anna Beispiel", "Berta Beispiel, Mag.", "Clara Test")
+  )
+})
+
+test_that("legacy Word markup preserves wrapped names and ignores dotted leaders", {
+  # XXIV/A-USA/3 uses nested spans, line breaks and dotted separators.
+  html <- paste0(
+    "<table><tr><td><b>GRÜNE :</b><p>",
+    "<a href='/WWER/PAD_00060/index.shtml'><span>Anna&nbsp;\n Beispiel</span></a>",
+    "</p></td><td></td></tr><tr><td></td><td></td></tr></table>",
+    "<table><tr><td></td><td>Obmannstellvertreter/in:</td><td>",
+    "<a href='/WWER/PAD_00060/index.shtml'>Anna Beispiel</a>..........",
+    "<a href='/WWER/PAD_12345/index.shtml'>Berta Test</a></td></tr></table>"
+  )
+  local_mocked_bindings(.parlat_fetch_html = function(url) rvest::read_html(html))
+
+  result <- get_committee_members("/dokument/XXIV/A-USA/3/00314/MITUA_00314.html")
+  expect_identical(result$name, c("Anna Beispiel", "Anna Beispiel", "Berta Test"))
+  expect_identical(result$party, c("GRÜNE", "GRÜNE", NA_character_))
+  expect_identical(
+    result$member_type,
+    c("member", rep("Obmannstellvertreter/in", 2))
+  )
+  expect_identical(result$member_url, c("/person/60", "/person/60", "/person/12345"))
+})
+
 test_that("SA-P9 tables are paired with content markers, not positions", {
   html <- paste0(
     "<html><body>",
