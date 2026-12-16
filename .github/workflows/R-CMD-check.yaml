@@ -71,7 +71,8 @@ jobs:
 
       - name: Check samples and run offline tests with full recordings
         if: matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release'
+        # Let the project .Rprofile activate the renv library populated during setup.
         run: |
-          Rscript --vanilla tools/sample_item_fixtures.R
+          Rscript tools/sample_item_fixtures.R
           git diff --exit-code -- tests/testthat/fixtures/get_items_sample
-          Rscript --vanilla -e 'testthat::test_local(stop_on_failure = TRUE)'
+          Rscript -e 'testthat::test_local(stop_on_failure = TRUE)'
