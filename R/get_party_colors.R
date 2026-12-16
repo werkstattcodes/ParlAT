@@ -3,7 +3,14 @@
 #' `get_party_colors()` returns a named vector or tibble of colors for Austrian
 #' political parties and parliamentary groups. It accepts common party codes,
 #' short parliamentary abbreviations, and full party or parliamentary group
-#' names.
+#' names. The palette is stored in the package, so looking up colors
+#' works offline.
+#'
+#' To color a plot of parliamentary data, pass the party column to
+#' `get_party_colors()` and map the returned colors to `fill` with
+#' `ggplot2::scale_fill_identity()`. For a historical comparison, supply
+#' the legislative period for each row. See `vignette("ParlAT")` for a
+#' National Council example.
 #'
 #' @param parties Character vector of party or parliamentary group names,
 #'   abbreviations, or codes. If `NULL`, returns the default plotting palette.
@@ -92,39 +99,6 @@
 #'     )
 #' }
 #'
-#' \donttest{
-#' # Combine ParlAT data with party colors in a ggplot.
-#' party_counts <- get_mps(
-#'   institution = "NR",
-#'   date = "01.01.2024",
-#'   echo = FALSE
-#' ) |>
-#'   tidyr::unnest(cols = "mp_details") |>
-#'   dplyr::count(party, name = "members") |>
-#'   dplyr::mutate(color = get_party_colors(party))
-#'
-#' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   ggplot2::ggplot(
-#'     party_counts,
-#'     ggplot2::aes(
-#'       x = stats::reorder(party, members),
-#'       y = members,
-#'       fill = color
-#'     )
-#'   ) +
-#'     ggplot2::geom_col() +
-#'     ggplot2::scale_fill_identity() +
-#'     ggplot2::coord_flip() +
-#'     ggplot2::labs(
-#'       title = "National Council members by party",
-#'       subtitle = "Snapshot on 1 January 2024",
-#'       x = NULL,
-#'       y = "Members"
-#'     ) +
-#'     ggplot2::theme_minimal() +
-#'     ggplot2::theme(panel.grid = ggplot2::element_blank())
-#' }
-#' }
 get_party_colors <- function(parties = NULL,
                              legis_period = NULL,
                              output = c("vector", "tibble"),

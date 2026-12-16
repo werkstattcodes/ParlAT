@@ -81,9 +81,15 @@
 #' Get items under negotiation ('Verhandlungsgegenstände')
 #' @encoding UTF-8
 #' @description
-#' `get_items` searches for items ('Verhandlungsgegenstände') that are or were subject to negotiations
-#' in the Austrian National Council ('Nationalrat') or the Federal Council ('Bundesrat'). The function
-#' mirrors the search functionality offered on the Austrian Parliament's website (see <a href="https://www.parlament.gv.at/recherchieren/gegenstaende" target="_blank">here</a>).
+#' Search the Austrian Parliament's
+#' [register of parliamentary items](https://www.parlament.gv.at/recherchieren/gegenstaende)
+#' for matters considered by the National Council or Federal Council.
+#'
+#' Combine `item` with a legislative period or date range to limit the
+#' results. Use `topic` to search across item types. For a specific kind of
+#' EU submission, use `item = "EU"` with `type_eu_submission` and the
+#' relevant chamber. See `vignette("ParlAT")` for searches by parliamentary
+#' group, keyword and person.
 #'
 #' @param topic (Thema) Character vector or `NULL`. Specifies the topic(s) to search for. See 'Details' for possible values. Default is `NULL`.
 #' @param institution Character string. Either `"NR"` or `"Nationalrat"`
@@ -586,72 +592,28 @@
 #' existing absolute URLs (including external links) are preserved. Missing or
 #' blank URLs in top-level columns are returned as `NA_character_`.
 #'
-#' @examples \donttest{
-#' # Search for EU-related items in the 28th legislative period
-#' result <- get_items(topic = "Europäische Union", legis_period = 28)
-#' dplyr::glimpse(result)
-#'
-#' # Search for motions (Antraege) in National Council from February 2024
-#' result <- get_items(
-#'   institution = "NR",
-#'   item = "ANTR",
-#'   date_start = "01-02-2024",
-#'   date_end = "29-02-2024"
+#' @examples
+#' \donttest{
+#' # National Council motions from February 2024.
+#' motions <- get_items(
+#'   institution = "NR", item = "ANTR",
+#'   date_start = "01-02-2024", date_end = "29-02-2024"
 #' )
-#' dplyr::glimpse(result)
+#' dplyr::glimpse(motions)
 #'
-#' # Search for items by specific parliamentary groups
-#' result <- get_items(
-#'   parl_group = c("SPÖ", "ÖVP"),
-#'   legis_period = 27,
-#'   topic = "Bildung"
+#' # Government bills on health and nutrition in legislative period 27.
+#' bills <- get_items(
+#'   institution = "NR", item = "RV", legis_period = 27,
+#'   topic = "Gesundheit und Ernährung"
 #' )
-#' dplyr::glimpse(result)
+#' dplyr::select(bills, date, subject, item_url)
 #'
-#' # Search for written questions with keyword
-#' result <- get_items(
-#'   item = "J_JPR_M",
-#'   keyword = "Flüchtlinge",
-#'   institution = "NR"
+#' # Opinions of the National Council's Main Committee on EU matters.
+#' opinions <- get_items(
+#'   institution = "NR", item = "EU", legis_period = 27,
+#'   type_eu_submission = "S"
 #' )
-#' dplyr::glimpse(result)
-#'
-#' # Search by person (minister or MP)
-#' result <- get_items(
-#'   person = "Kurz Sebastian",
-#'   institution = "Nationalrat", # "NR" is equivalent
-#'   legis_period = 27
-#' )
-#' dplyr::glimpse(result)
-#'
-#' # Combine multiple search criteria
-#' result <- get_items(
-#'   topic = "Gesundheit und Ernährung",
-#'   item = "RV",  # Government bills
-#'   legis_period = 27,
-#'   institution = "NR"
-#' )
-#' dplyr::glimpse(result)
-#'
-#' # Get all positions of the Hauptausschuss on EU related matters
-#' result <- get_items(
-#'   legis_period = 27,
-#'   item = "EU",
-#'   type_eu_submission = "S",
-#'   institution = "NR"
-#' )
-#' dplyr::glimpse(result)
-#'
-#' # Get communications from the sub-committee on EU affairs
-#' # (EU-Unterausschuss) during the 25th legislative period.
-#' result <- get_items(
-#'   item = "EU",
-#'   type_eu_submission = "MTEU",
-#'   legis_period = 25,
-#'   institution = "NR"
-#' )
-#' dplyr::glimpse(result)
-#'
+#' dplyr::select(opinions, date, subject, item_url)
 #' }
 get_items <- function(
   topic = NULL, #Themen - Themen

@@ -23,13 +23,14 @@ also informed the editorial and reviewer recommendations below.
 | --- | --- | --- |
 | Default suite offline | 15 failed expectations and 7 errors | 1,618 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 9,525,892 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 9,531,650 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
 | URL checker | One redirect | All 19 URLs passed |
 | Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 2 NOTEs |
 
-The packaged suite passed 1,599 expectations and skipped 20, with no
-warnings or failures. The test phase took 157 seconds, down from 407.
+At `9b83101`, the packaged suite passed 1,612 expectations in 160 seconds
+with no warnings or failures. It skipped 20 tests under CRAN conditions
+and one that requires live API echo output.
 The two NOTEs cover incoming feasibility (first submission, development
 version and licence declaration) and missing HTML Tidy. The PDF manual,
 examples, extended examples and vignette rebuild all passed.
@@ -80,29 +81,36 @@ examples, extended examples and vignette rebuild all passed.
   Prepare `cran-comments.md` using `usethis::use_cran_comments()`, exclude it
   from the build and record first-submission status, tested platforms, NOTE
   explanations and any relevant method references.
-- [x] **Current MP examples.** On 16 December the two revised
-  `get_mps_current()` help examples took 1.35 seconds in a standalone live
-  run. The previous examples took 26.6 seconds during the package check.
-  The vignette reuses the full chamber result for party analysis.
-- [x] **Consultation submission examples.** On 16 December the revised
-  `get_consultation_submissions()` example took 1.25 seconds in a standalone
-  live run. The previous examples took 25.5 seconds during the package check.
-  Bill 2710 (XXVII) has one submission with inline text and an attachment.
-  The consultation vignette now covers comparisons across initiatives.
-- [x] **Participation examples.** On 16 December the revised
-  `get_participation()` examples took 1.30 seconds in a standalone live run,
-  down from 23.6 seconds in the previous package check. They reuse one
-  search for 34 education drafts. The old statement search hit the
-  100,000-row limit. Filtering by topic and period in the consultation
-  vignette returned 3,293 statements.
-- [x] **Transcript PDF example.** On 16 December the revised
-  `get_transcripts()` example downloaded one 59-page PDF for 9 November
-  2017 into `tempdir()` in 0.54 seconds. All three examples took 2.03 seconds
-  in a standalone live run. Extended checks now include the export example.
-- [ ] **Review runtime.** The last full extended example run took 130 seconds
-  before the MP, consultation and participation example changes.
-  Rerun the extended examples with the PDF export enabled. Monitor archive size
-  and reduce large item and MP responses while preserving edge cases.
+- [x] **Review runtime.** On 16 December, the online extended examples
+  passed in 49 seconds at `9b83101`, down from 130 seconds in the previous
+  full check (62% less elapsed time). The PDF export downloaded one
+  transcript into `tempdir()`. The slowest remaining topics were
+  `get_party_colors()` (11.79 s, including a live MP query and plots) and
+  `get_items()` (8.89 s, multiple searches). Live response times vary.
+
+  | Help topic | Previous check | New check | Change |
+  | --- | ---: | ---: | --- |
+  | `get_mps_current()` | 26.58 s | 0.78 s | `85c3dcf` reuses chamber data in the vignette |
+  | `get_consultation_submissions()` | 25.51 s | 0.97 s | `986ca9b` uses one published submission with text and an attachment |
+  | `get_participation()` | 23.59 s | 1.07 s | `6f26483` reuses one education draft search |
+  | `get_transcripts()` | 0.61 s | 1.00 s | `9b83101` enables the 9 November 2017 PDF example |
+
+  The previous statement search hit the 100,000-row API limit. The revised
+  consultation vignette returned 3,293 statements in a separate live run
+  with topic and period filters. The standalone transcript check verified
+  a 59-page PDF.
+- [x] **Party colors and item searches.** On 16 December, standalone runs
+  of the regenerated help examples took 1.04 seconds for `get_party_colors()`
+  and 2.53 seconds for `get_items()`. These changes came after the 49-second
+  full check above. The party plots in the help now work offline. The
+  vignette reuses its 1 January 2025 snapshot for the membership chart
+  (183 members across five parties). All five additional item searches
+  in the vignette returned results in a live run.
+- [ ] **Monitor archive size.** The new source archive grew by 5,758 bytes
+  from 9,525,892 bytes. The largest fixture groups are `get_items()` and
+  `get_mps()` (about 5.33 MB and 2.16 MB respectively when files are
+  gzip-compressed individually). Prioritize these when reducing recordings
+  and preserve edge cases.
 - [ ] **Proofread.** A pre-fix spelling scan flagged 48 terms including
   German vocabulary, UK spellings and excluded files. Review shipped text
   against `Language: en-US`. Add verified names to `inst/WORDLIST` selectively.
@@ -169,8 +177,12 @@ not determine CRAN readiness. Issue states were reviewed on 16 December 2026.
   disabled. Keep the mock in place.
 - Use a clean export for reproducible checks. On Windows this also avoids
   deep OneDrive and Git paths. Exclude the development `.Rprofile` from
-  staging if it activates an unavailable renv library. Use a working UTF-8
-  locale and add Quarto's bundled Pandoc to PATH when necessary.
+  staging if it activates an unavailable renv library. On 16 December the
+  clean export tried to download renv during installation for the vignette
+  build. Setting `R_PROFILE_USER=/dev/null` and
+  `RENV_CONFIG_AUTOLOADER_ENABLED=FALSE` allowed the offline build to pass.
+  Use a working UTF-8 locale and add Quarto's bundled Pandoc to PATH
+  when necessary.
 - Inspect consultation snapshot diffs after tests. Line endings and final
   blank lines have changed on Windows. Do not mix incidental snapshot
   rewrites into release commits.
