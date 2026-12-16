@@ -315,7 +315,7 @@ test_that("get_item_details handles speeches without video links", {
   expect_true(grepl("^https://www.parlament.gv.at", speeches$protocol_url[[1]]))
 })
 
-test_that("get_item_details handles items with missing optional debate fields", {
+test_that("get_item_details handles optional speeches as an item progresses", {
   result <- run_api_call(
     get_item_details("/gegenstand/XXVIII/BI/24"),
     fixture_subdir = "get_item_details"
@@ -327,5 +327,17 @@ test_that("get_item_details handles items with missing optional debate fields", 
   expect_equal(nrow(result), 1)
   expect_true(all(c("date_introduced", "legis_period", "stages") %in% names(result)))
   expect_s3_class(stage_tbl, "data.frame")
-  expect_false("speeches" %in% names(stage_tbl))
+  expect_true(all(c("phase", "stage_name", "stage_date") %in% names(stage_tbl)))
+
+  # The fixture predates the debate. Live and recording runs can include it.
+  if (!.parlat_live_api()) {
+    expect_false("speeches" %in% names(stage_tbl))
+  } else if ("speeches" %in% names(stage_tbl)) {
+    expect_type(stage_tbl$speeches, "list")
+    expect_length(stage_tbl$speeches, nrow(stage_tbl))
+    for (speeches in Filter(Negate(is.null), stage_tbl$speeches)) {
+      expect_s3_class(speeches, "data.frame")
+      expect_true(all(c("speaker", "protocol_url") %in% names(speeches)))
+    }
+  }
 })
