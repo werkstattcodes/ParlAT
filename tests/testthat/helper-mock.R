@@ -72,9 +72,18 @@ run_api_call <- function(expr, fixture_subdir = NULL) {
     # double-nesting when devtools::test() sets WD to tests/testthat.
     if (!is.null(fixture_subdir)) {
       fixture_path <- file.path(.httptest2_fixtures(), fixture_subdir)
+      # Full recordings take precedence in a checkout. Source archives
+      # omit five large responses and use their smaller samples instead.
+      if (identical(fixture_subdir, "get_items")) {
+        fixture_path <- c(fixture_path, file.path(.httptest2_fixtures(), "get_items_sample"))
+      }
       old_paths <- httptest2::.mockPaths()
       httptest2::.mockPaths(fixture_path)
-      on.exit(httptest2::.mockPaths(old_paths))
+      on.exit({
+        # .mockPaths() prepends paths, so clear the temporary search list first.
+        httptest2::.mockPaths(NULL)
+        httptest2::.mockPaths(old_paths)
+      })
       httptest2::with_mock_api(expr)
     } else {
       httptest2::with_mock_api(expr)

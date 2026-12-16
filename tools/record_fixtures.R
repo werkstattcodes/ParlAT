@@ -285,6 +285,11 @@ record_fixtures(
   )
 )
 
+# Refresh the packaged samples only after capture has finished.
+if (!length(record_targets) || "get_items" %in% record_targets) {
+  source("tools/sample_item_fixtures.R", local = TRUE)
+}
+
 # --- get_item_details ---
 record_fixtures(
   "get_item_details",

@@ -21,9 +21,9 @@ also informed the editorial and reviewer recommendations below.
 
 | Check | Baseline | Updated development build |
 | --- | --- | --- |
-| Default suite offline | 15 failed expectations and 7 errors | 1,618 passed, 14 skipped, no failures or warnings |
+| Default suite offline | 15 failed expectations and 7 errors | 1,635 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 9,526,695 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 5,550,202 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
 | URL checker | One redirect | All 19 URLs passed |
 | Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 2 NOTEs |
@@ -54,8 +54,9 @@ examples, extended examples and vignette rebuild all passed.
   [#43](https://github.com/werkstattcodes/ParlAT/issues/43) remains open
   pending integration. The source archive omits eight unused event responses,
   one live-only MP response and ten legacy HTML pages. The files remain in
-  Git. All 434 distinct recordings read by the offline suite are among the
-  454 packaged files. Recheck the exclusions after recording new fixtures.
+  Git. The source archive also substitutes smaller samples for five item
+  responses as described in section 2. Recheck the exclusions after
+  recording new fixtures.
 - [x] **Package and README.** Corrected title case, rewrote DESCRIPTION,
   updated the development installation command and added future CRAN
   instructions. Fixed the Codecov target, missing References anchor and
@@ -106,11 +107,21 @@ examples, extended examples and vignette rebuild all passed.
   vignette reuses its 1 January 2025 snapshot for the membership chart
   (183 members across five parties). All five additional item searches
   in the vignette returned results in a live run.
-- [ ] **Monitor archive size.** The source archive after proofreading was
-  9,526,695 bytes, down from 9,531,650 bytes at `9b83101`. The largest fixture groups are `get_items()` and
-  `get_mps()` (about 5.33 MB and 2.16 MB respectively when files are
-  gzip-compressed individually). Prioritize these when reducing recordings
-  and preserve edge cases.
+- [x] **Reduce archive size.** On 16 December the source archive shrank
+  from 9,526,695 to 5,550,202 bytes (42%). The checkout uses all five
+  original `get_items()` recordings. The archive uses 33–109 rows per
+  recording for six tests of filters and output structure. All tests,
+  exact-count recordings and MP data remain unchanged. Separate offline
+  runs of `testthat::test_local()` in the checkout and extracted archive
+  each passed 1,635 expectations with 14 skips and no warnings or failures.
+  The per-test traces differed only in the five recording paths.
+  [The sampling script](../tools/sample_item_fixtures.R) keeps the original
+  headers, row order and at least one example of every document type,
+  status, chamber and parliamentary group combination in each response.
+  Run `Rscript --vanilla tools/sample_item_fixtures.R` after manual updates.
+  The recording helper does this automatically when refreshing `get_items()`.
+  The Ubuntu R-release workflow checks for stale samples and runs the
+  full offline suite from the checkout in addition to the package check.
 - [x] **Proofread.** On 16 December, `spelling::spell_check_package()`
   found no spelling errors in the extracted source archive, including both
   vignettes. The repository scan flagged 18 terms only in the excluded
