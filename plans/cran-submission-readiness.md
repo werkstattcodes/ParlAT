@@ -80,10 +80,14 @@ examples, extended examples and vignette rebuild all passed.
   Prepare `cran-comments.md` using `usethis::use_cran_comments()`, exclude it
   from the build and record first-submission status, tested platforms, NOTE
   explanations and any relevant method references.
-- [ ] **Review runtime.** Extended examples took 130 seconds, down from 173.
-  The events example returned three rows in 0.18 seconds. Current MPs,
-  participation and consultation submissions still took roughly 27, 24
-  and 26 seconds respectively. Prefer smaller queries. Narrow the transcript PDF example
+- [x] **Current MP examples.** On 16 December the two revised
+  `get_mps_current()` help examples took 1.35 seconds in a standalone live
+  run. The previous examples took 26.6 seconds during the package check.
+  The vignette reuses the full chamber result for party analysis.
+- [ ] **Review runtime.** The last full extended example run took 130 seconds
+  before the current MP changes. Participation and consultation submissions
+  took roughly 24 and 26 seconds respectively. Prefer smaller queries.
+  Narrow the transcript PDF example
   to a single result in `tempdir()` before enabling it. Monitor archive size
   and reduce large item and MP responses while preserving edge cases.
 - [ ] **Proofread.** A pre-fix spelling scan flagged 48 terms including

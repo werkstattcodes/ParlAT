@@ -54,23 +54,34 @@ library(ggtext)
 
 # Get current MPs in the National Council (Nationalrat)
 
-Use `get_mps_current()` to count current members of the National Council by
-parliamentary group. The result reflects the date you run the query.
+How many members of the National Council were elected for each party?
+Use `get_mps_current(institution = "NR")` to retrieve the full chamber
+on the day you run the query. Count by `party` for the electoral party
+or by `parl_group` for the current parliamentary group.
+
+The function looks up each member's name separately, so a full chamber
+can take a little time to retrieve. We reuse the result below to look up
+mandates and to select members of one party.
 
 ```{r}
-df_current <- get_mps_current(institution = "NR", echo=TRUE)
+df_current <- get_mps_current(institution = "NR")
 nrow(df_current)
-
-df_current %>%
-count(party, sort=T)
+count(df_current, party, sort = TRUE)
 ```
 
-If we want to get the composition of a chamber in the past,
-the function `get_mps()` comes into play. It either returns all MPs of the
-requested chamber, who formed part of it in the course of the entire legislative period (`legis_period` argument), or at a specific date (`date` argument). The latter is a convenient way
-to get the composition of the NR at a specifc date. 
+If you already have the full result, select the SPÖ members locally.
+If you only need those members, pass `party = "SPÖ"` directly to
+`get_mps_current()` to avoid looking up names for other parties.
 
-Note that the `legis_period` filter is not applicable when searching MPs of the Federal Council (Bundesrat). This limitation includes also searches for MPs across all chambers.
+```{r}
+spo_nr <- filter(df_current, party == "SPÖ")
+glimpse(spo_nr)
+```
+
+For a historical snapshot, pass a `date` to `get_mps()`. To find everyone
+who served in the National Council at any point during a legislative period,
+use `legis_period` instead. For the Federal Council or a search across both
+chambers, use the date filter.
 
 ```{r}
 #Search for all MPs in the National Council as of 1 January 2025

@@ -16,9 +16,9 @@ get_mps_current(
 )
 }
 \arguments{
-\item{institution}{Character. The parliamentary institution, accepted values are "NR" (Nationalrat, National
-Council) or "BR" (Bundesrat, Federal Council). Note that "NR" and "BR" return all positions in the respective chamber,
-including presidents, secretaries etc.}
+\item{institution}{Use \code{"NR"} for the National Council (Nationalrat) or
+\code{"BR"} for the Federal Council (Bundesrat). With no other filters,
+the search includes all current members of the selected chamber.}
 
 \item{gender}{Character. Gender filter to apply; options are "all", "female", or "male". Default is "all".}
 
@@ -181,10 +181,18 @@ zero-row tibble with the columns and column types for the requested
 institution is returned.
 }
 \description{
-Fetches current members of parliament based on provided search criteria. Depending on the
-chamber of interest, different search parameters are applicable.
+Find current members of Austria's National Council or Federal Council.
+Choose a chamber with \code{institution}, then narrow the search by office,
+party, parliamentary group, gender or federal state. For membership on
+a specific date in the past, use \code{\link[=get_mps]{get_mps()}}.
 }
 \details{
+The function looks up each member's name separately to keep the name
+format consistent across chambers. For faster searches, apply filters
+in the call. For example, \code{position = "1PNR"} selects the President of
+the National Council. In the Federal Council, combine \code{state = "W"}
+with \code{gender = "female"} to find women representing Vienna.
+
 Top-level URL columns contain full URLs. URL values inside nested tables
 and lists retain their previous format. Relative
 Parliament paths are resolved against \verb{https://www.parlament.gv.at/};
@@ -193,24 +201,17 @@ blank URLs in top-level columns are returned as \code{NA_character_}.
 }
 \examples{
 \donttest{
-  # Get all current National Council members
-  nr_members <- get_mps_current(institution = "NR")
-  dplyr::glimpse(nr_members)
+  # Who is the President of the National Council?
+  president <- get_mps_current(institution = "NR", position = "1PNR")
+  dplyr::glimpse(president)
 
-  # Get female Federal Council members from Vienna
+  # Which women represent Vienna in the Federal Council?
   br_female_vienna <- get_mps_current(
     institution = "BR",
     gender = "female",
     state = "W"
   )
   dplyr::glimpse(br_female_vienna)
-
-  # Get SPÖ members from National Council
-  spo_nr <- get_mps_current(
-    institution = "NR",
-    party = "SPÖ"
-  )
-  dplyr::glimpse(spo_nr)
 }
 
 }
