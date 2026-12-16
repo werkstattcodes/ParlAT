@@ -38,14 +38,32 @@ If you already use a `.env` file, explicitly load it into the R process first:
 dotenv::load_dot_env(".env")
 ```
 
-## Prepare full text
+## Compare consultations
+
+To compare several initiatives, start with submission metadata. The default
+call retrieves all pages for each initiative without opening individual
+submissions. Keep `item_url` so you can trace each row back to its initiative.
 
 ```{r, eval=FALSE}
 library(ParlAT)
 
-submissions <- get_consultation_submissions(
-  "/gegenstand/XXVIII/ME/44", include_text = TRUE
-)
+items <- c("/gegenstand/XXVIII/ME/44", "/gegenstand/XXVIII/I/405")
+references <- items |>
+  purrr::map(\(url) get_consultation_submissions(url, echo = FALSE)) |>
+  purrr::list_rbind()
+
+dplyr::count(references, item_url, name = "submissions_n")
+```
+
+## Prepare full text
+
+Choose one consultation for argument analysis. Setting `include_text = TRUE`
+makes one additional request per distinct published submission URL, so a
+large consultation can require hundreds of requests. This example uses the
+ministerial draft from the comparison above.
+
+```{r, eval=FALSE}
+submissions <- get_consultation_submissions(items[[1]], include_text = TRUE)
 ```
 
 `submission_text` contains inline text only. Review the `documents` list-column:

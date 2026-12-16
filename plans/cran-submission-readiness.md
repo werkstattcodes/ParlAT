@@ -84,9 +84,14 @@ examples, extended examples and vignette rebuild all passed.
   `get_mps_current()` help examples took 1.35 seconds in a standalone live
   run. The previous examples took 26.6 seconds during the package check.
   The vignette reuses the full chamber result for party analysis.
+- [x] **Consultation submission examples.** On 16 December the revised
+  `get_consultation_submissions()` example took 1.25 seconds in a standalone
+  live run. The previous examples took 25.5 seconds during the package check.
+  Bill 2710 (XXVII) has one submission with inline text and an attachment.
+  The consultation vignette now covers comparisons across initiatives.
 - [ ] **Review runtime.** The last full extended example run took 130 seconds
-  before the current MP changes. Participation and consultation submissions
-  took roughly 24 and 26 seconds respectively. Prefer smaller queries.
+  before the MP and consultation example changes. The `get_participation()`
+  examples took roughly 24 seconds. Prefer smaller queries.
   Narrow the transcript PDF example
   to a single result in `tempdir()` before enabling it. Monitor archive size
   and reduce large item and MP responses while preserving edge cases.

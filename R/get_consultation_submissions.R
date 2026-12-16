@@ -47,8 +47,11 @@
 #' authors and links recorded as `NA`. A submission URL is returned only when
 #' the API supplies a link; internal identifiers are not used to invent links.
 #'
-#' Setting `include_text = TRUE` adds one detail fetch per distinct published
-#' submission URL, sequentially, and can substantially increase runtime.
+#' With `include_text = TRUE`, the function requests each distinct published
+#' submission URL in turn. For large consultations, check `submissions_n`
+#' in [get_participation()] first. Leave `include_text` at its default
+#' (`FALSE`) if you only need dates, authors or submission links.
+#'
 #' Rows without a published URL are retained with missing text and empty
 #' document tibbles. Documents themselves are not downloaded. Inline text is
 #' a written consultation submission, not a speech in a parliamentary debate.
@@ -64,23 +67,14 @@
 #'   submission counts; [get_item_details()] for a public submission's details.
 #' @examples
 #' \donttest{
-#' submissions <- get_consultation_submissions("/gegenstand/XXVIII/ME/44")
+#' # This closed consultation has one submission with text and an attachment.
+#' submissions <- get_consultation_submissions(
+#'   "/gegenstand/XXVII/I/2710", include_text = TRUE
+#' )
 #' submissions |>
 #'   dplyr::select(submission_id, author, submission_url)
-#'
-#' get_consultation_submissions("/gegenstand/XXVIII/I/405", echo = FALSE)
-#'
-#' # Retrieve inline text and links to attached documents.
-#' detailed <- get_consultation_submissions(
-#'   "/gegenstand/XXVIII/I/405", include_text = TRUE
-#' )
-#' detailed$submission_text
-#' detailed$documents[[1]]$link
-#'
-#' # Combine submissions for several parent items in one flat table.
-#' c("/gegenstand/XXVIII/ME/44", "/gegenstand/XXVIII/I/405") |>
-#'   purrr::map(\(url) get_consultation_submissions(url, echo = FALSE)) |>
-#'   purrr::list_rbind()
+#' submissions$submission_text
+#' lapply(submissions$documents, function(docs) docs$link)
 #' }
 #' @export
 get_consultation_submissions <- function(item_url, echo = TRUE, include_text = FALSE) {
