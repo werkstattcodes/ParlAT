@@ -37,17 +37,18 @@ inputs cause an error; text is never silently truncated.}
 A \code{parlat_submission_arguments} list with \code{arguments} (one row per
 occurrence: \code{submission_id}, unique \code{argument_id}, \code{argument}, \code{direction}
 and a \code{quotes} list-column), \code{submissions} (\code{submission_id}, \code{status} and
-\code{n_arguments}) and \code{metadata} (model, settings and analysed denominator).
+\code{n_arguments}) and \code{metadata} (model, settings and \code{n_analyzed}).
 Failed submissions include a short \code{failure_reason}; other rows have \code{NA}.
-Status is \code{"analysed"}, \code{"missing_text"} or \code{"failed"}. Unanalysed
-submissions have \code{NA} argument counts.
+\code{n_analyzed} counts submissions with status \code{"analyzed"}, including
+those with zero arguments. Submissions with status \code{"missing_text"}
+or \code{"failed"} have \code{NA} argument counts.
 }
 \description{
 Identify arguments within individual submissions using an LLM
 }
 \details{
 Accepts one or several submissions from a single consultation. Each is
-analysed separately in a fresh conversation. The optional package ellmer
+analyzed separately in a fresh conversation. The optional package ellmer
 sends text to the chosen provider and may incur charges. Configure its API
 key in the environment, for example via \code{.Renviron}; load \code{.env} yourself
 if needed. Credentials and chat objects are never returned.

@@ -15,14 +15,15 @@
 #' @return A `parlat_submission_arguments` list with `arguments` (one row per
 #'   occurrence: `submission_id`, unique `argument_id`, `argument`, `direction`
 #'   and a `quotes` list-column), `submissions` (`submission_id`, `status` and
-#'   `n_arguments`) and `metadata` (model, settings and analysed denominator).
+#'   `n_arguments`) and `metadata` (model, settings and `n_analyzed`).
 #'   Failed submissions include a short `failure_reason`; other rows have `NA`.
-#'   Status is `"analysed"`, `"missing_text"` or `"failed"`. Unanalysed
-#'   submissions have `NA` argument counts.
+#'   `n_analyzed` counts submissions with status `"analyzed"`, including
+#'   those with zero arguments. Submissions with status `"missing_text"`
+#'   or `"failed"` have `NA` argument counts.
 #'
 #' @details
 #' Accepts one or several submissions from a single consultation. Each is
-#' analysed separately in a fresh conversation. The optional package ellmer
+#' analyzed separately in a fresh conversation. The optional package ellmer
 #' sends text to the chosen provider and may incur charges. Configure its API
 #' key in the environment, for example via `.Renviron`; load `.env` yourself
 #' if needed. Credentials and chat objects are never returned.
@@ -84,7 +85,7 @@ get_submission_arguments <- function(
     cli::cli_abort("Submission text exceeds {.arg max_input_chars}; prepare smaller inputs or raise the limit.")
   }
   if (any(available)) {
-    rlang::check_installed("ellmer", version = "0.4.0", reason = "to analyse consultation arguments")
+    rlang::check_installed("ellmer", version = "0.4.0", reason = "to analyze consultation arguments")
   }
   submissions <- tibble::tibble(
     submission_id = data$submission_id,
@@ -92,7 +93,7 @@ get_submission_arguments <- function(
     n_arguments = NA_integer_,
     failure_reason = NA_character_
   )
-  submissions$status[available] <- "analysed"
+  submissions$status[available] <- "analyzed"
   extraction_prompt <- paste(
     argument_focus,
     "Classify each argument as pro or contra relative to the proposal or",
@@ -160,7 +161,7 @@ get_submission_arguments <- function(
     metadata = list(
       model = model, direction = direction,
       argument_focus = argument_focus, prompt_version = "2",
-      n_analysed = sum(submissions$status == "analysed"),
+      n_analyzed = sum(submissions$status == "analyzed"),
       text_column = text_column, on_error = on_error,
       max_input_chars = max_input_chars
     )
@@ -218,7 +219,7 @@ get_submission_arguments <- function(
 }
 
 .parlat_argument_request <- function(model, prompt, input, stage) {
-  rlang::check_installed("ellmer", version = "0.4.0", reason = "to analyse consultation arguments")
+  rlang::check_installed("ellmer", version = "0.4.0", reason = "to analyze consultation arguments")
   schema <- switch(stage,
     extract = ellmer::type_array(ellmer::type_object(
       argument = ellmer::type_string(),

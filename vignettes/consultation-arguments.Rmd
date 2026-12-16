@@ -104,7 +104,7 @@ before analysis. Restrict each run to one consultation.
 
 The first draft does not download PDFs, run OCR, or decide whether an attachment
 duplicates inline text. Missing text remains visible as `missing_text` and is
-excluded from the analysed denominator.
+excluded from the denominator for submission frequencies.
 
 ## Extract, group and count
 
@@ -158,15 +158,17 @@ raises both pro and contra arguments.
 
 ## Interpret the frequencies
 
-For each group:
+Both functions report the number of submissions with status `"analyzed"`
+in `metadata$n_analyzed`. This count is the denominator for each group's
+proportion.
 
 - `n_arguments` counts extracted argument occurrences across submissions.
 - `n_submissions` counts distinct submissions raising at least one argument in
   the group. Several arguments in one submission count once here.
-- `proportion` divides `n_submissions` by all successfully analysed submissions,
+- `proportion` divides `n_submissions` by all successfully analyzed submissions,
   including those returning zero arguments.
 
-For example, if three submissions are analysed and two raise a cost argument,
+For example, if three submissions are analyzed and two raise a cost argument,
 the cost group's proportion is `2 / 3`, even if the third submission contains
 no relevant argument. A fourth submission with missing text is excluded from
 that denominator. A submission can raise arguments in several groups, so group

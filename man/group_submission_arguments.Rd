@@ -42,8 +42,9 @@ across directions. Each argument retains its source submission and quotes.
 Identical descriptions and directions share an assignment request, but
 occurrence IDs remain distinct. Each submission counts once per topic,
 and once per topic and direction. A submission can appear on both sides;
-topic totals count it once. The denominator includes successfully analysed
-submissions with no arguments, excluding failed and missing-text cases.
+topic totals count it once. The denominator, \code{metadata$n_analyzed},
+counts all submissions with status \code{"analyzed"}, including those with
+zero arguments. It excludes failed submissions and those with missing text.
 Proportions across topics can exceed one.
 
 Grouping uses one corpus-wide codebook and assigns arguments in batches.

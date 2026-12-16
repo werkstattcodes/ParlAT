@@ -21,8 +21,9 @@
 #' Identical descriptions and directions share an assignment request, but
 #' occurrence IDs remain distinct. Each submission counts once per topic,
 #' and once per topic and direction. A submission can appear on both sides;
-#' topic totals count it once. The denominator includes successfully analysed
-#' submissions with no arguments, excluding failed and missing-text cases.
+#' topic totals count it once. The denominator, `metadata$n_analyzed`,
+#' counts all submissions with status `"analyzed"`, including those with
+#' zero arguments. It excludes failed submissions and those with missing text.
 #' Proportions across topics can exceed one.
 #'
 #' Grouping uses one corpus-wide codebook and assigns arguments in batches.
@@ -78,11 +79,11 @@ group_submission_arguments <- function(
   checkmate::assert_subset(c("submission_id", "status", "n_arguments"), names(submissions))
   checkmate::assert_character(submissions$submission_id, any.missing = FALSE, unique = TRUE)
   checkmate::assert_character(submissions$status, any.missing = FALSE)
-  checkmate::assert_subset(submissions$status, c("analysed", "missing_text", "failed"))
+  checkmate::assert_subset(submissions$status, c("analyzed", "missing_text", "failed"))
   checkmate::assert_character(extracted$submission_id, any.missing = FALSE)
   checkmate::assert_subset(
     extracted$submission_id,
-    submissions$submission_id[submissions$status == "analysed"]
+    submissions$submission_id[submissions$status == "analyzed"]
   )
   arguments <- extracted
   arguments$group_id <- character(nrow(arguments))
@@ -133,7 +134,7 @@ group_submission_arguments <- function(
       dplyr::left_join(assignments, by = "registry_id") |>
       dplyr::select("submission_id", "argument_id", "argument", "direction", "quotes", "group_id")
   }
-  denominator <- sum(submissions$status == "analysed")
+  denominator <- sum(submissions$status == "analyzed")
   frequencies <- .parlat_argument_frequencies(groups, arguments, denominator)
   direction_frequencies <- dplyr::bind_rows(lapply(sides, function(side) {
     counts <- .parlat_argument_frequencies(
@@ -147,7 +148,7 @@ group_submission_arguments <- function(
     frequencies = frequencies, direction_frequencies = direction_frequencies,
     metadata = list(
       model = model, n_groups = n_groups,
-      prompt_version = "3", n_analysed = denominator, batch_size = batch_size,
+      prompt_version = "3", n_analyzed = denominator, batch_size = batch_size,
       max_input_chars = max_input_chars, extraction = data$metadata
     )
   )

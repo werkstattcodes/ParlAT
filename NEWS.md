@@ -14,8 +14,9 @@
   submissions using an optional ellmer model. `group_submission_arguments()`
   groups those arguments into shared topics with a user-defined maximum and
   returns total and direction-specific occurrence and submission frequencies.
-  Direction counts cover the sides requested at extraction. Failed submissions
-  include a short reason when using `on_error = "continue"`.
+  Direction counts cover the sides requested at extraction. Both functions
+  count submissions with status `"analyzed"` in `metadata$n_analyzed`.
+  Failed submissions include a short reason when using `on_error = "continue"`.
 
 - `get_consultation_submissions()` gains `include_text = TRUE` to retrieve
   inline submission text, original HTML and absolute document links. This
