@@ -1,8 +1,8 @@
 # ParlAT first CRAN submission
 
-**17 December 2026 — release preparation in progress.** Offline tests and
-vignette builds pass. Local and cross-platform checks passed for 0.2.0.
-The separate live API run and final submission review remain open. See sections 2 and 3 for the remaining work.
+**17 December 2026 — final submission review pending.** Offline tests,
+vignette builds, local and cross-platform checks and the live API suite
+passed for 0.2.0. See section 3 for the remaining steps.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
 on `dev-0.2.0`. Results below include subsequent local fixes tested on
@@ -204,9 +204,22 @@ R CMD check --as-cran "$archive"
 - [x] **Review local results.** Both manuals, installed vignettes and
   extended examples passed review. The draft `cran-comments.md` records
   the platform results and explains the sole local NOTE.
-- [ ] Run the live API integration suite separately on the release candidate.
-- [ ] Confirm the maintainer address, package name availability, rights and
-  approval for release. Upload the tested tarball via the
+- [x] **Live API integration (17 December).** At `b060e6c`, the full suite
+  with `PARLAT_LIVE_API=true` and recording disabled passed 1,705
+  expectations in 459 seconds with no failures or warnings. The only skip
+  was the duplicate-row assertion for the `get_items()` education search
+  across multiple periods. The live test verified a nonempty data frame.
+  The offline suite checks uniqueness because live results can vary.
+- [x] **Package name (17 December).** A case-insensitive search for
+  `ParlAT` found no match in the current CRAN index, the CRAN archive
+  or Bioconductor 3.24 and 3.25 software, annotation, experiment and
+  workflow indexes. Recheck if submission is delayed.
+- [x] **Tested archive.** `ParlAT_0.2.0.tar.gz` lists Roland Schmidt
+  as maintainer and GPL-3 as the licence. Its SHA-256 digest is
+  `9d11bad338c31da8f9c5d26cb93f897b374d6eda84fc7e32934382af4701b494`.
+- [ ] Confirm that the maintainer can receive CRAN mail at the address
+  in DESCRIPTION and approves release under the reviewed terms.
+- [ ] Upload the tested tarball via the
   [CRAN submission form](https://cran.r-project.org/submit.html), confirm
   by email and retain reviewer correspondence. After acceptance, tag the
   released commit, publish the GitHub release and refresh pkgdown.
