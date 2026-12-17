@@ -38,3 +38,4 @@ vignettes/ParlAT_cache/
 ^tests/testthat/fixtures/get_(item|plenary_meeting)_details/api/item/.*\.html$
 ^tests/testthat/fixtures/get_mps/api/data/409-498fbe-cd474b-POST\.json$
 ^tests/testthat/fixtures/get_items/api/data/101-0389bc-(955324|06166d|8c2bdd|5eb1f0|e4e0d1)-POST\.json$
+^cran-comments\.md$

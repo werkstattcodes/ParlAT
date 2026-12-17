@@ -1,49 +1,54 @@
-# ParlAT (development version)
+# ParlAT 0.2.0
+
+## Breaking changes
+
+- Top-level Parliament URL columns now contain full URLs. Remove any
+  `https://www.parlament.gv.at` prefix that your code adds to these values.
+  Blank or missing links become `NA_character_`. Links in nested tables and
+  lists keep their previous format. Detail functions still accept both
+  relative paths and full URLs.
+
+- `get_items()` now returns `eurovoc` as a list-column of character vectors.
+  It also preserves commas within topic names and other list-column values
+  (#49, #50).
+
+- `get_participation()` renames `statements` to `submissions_n`. This column
+  counts consultation submissions and is numeric even for empty results.
+  If you used the development version, replace `statements_n` as well.
+
+## New functions
+
+- `get_consultation_submissions()` retrieves all pages of submissions for a
+  ministerial draft, government bill or motion. Each row includes a date,
+  submission and parent references, and a support count. Non-public
+  submissions have missing authors and links. Set `include_text = TRUE` to
+  retrieve inline text, HTML and document links with one additional request
+  per distinct published submission URL.
+
+- `get_submission_arguments()` identifies arguments for and against a
+  proposal and returns supporting quotations. With `on_error = "continue"`,
+  failed submissions include a short explanation.
+
+- `group_submission_arguments()` groups arguments into shared topics and
+  counts occurrences and distinct submissions, both overall and by direction.
+  Proportions include all successfully analyzed submissions, even those with
+  no arguments. Both analysis functions use the optional ellmer package
+  and send data to the model provider you select. Charges may apply.
+
+## Improvements and fixes
 
 - `get_committees(details_type = "members")` now retrieves members and
   officers from historical inquiry committee lists in legislative periods
   XXIII and XXIV.
+
+- `get_events()` now extracts livestream URLs and retains the documented
+  secondary link column, `link2`.
 
 - `get_mps_details()` and `get_names()` now report connection and server
   errors during person lookups instead of treating them as unknown IDs.
 
 - `get_participation()` warns when a query reaches the API limit of 100,000
   rows and results may be incomplete (#41).
-
-- `get_submission_arguments()` identifies quoted pro/contra arguments within
-  submissions using an optional ellmer model. `group_submission_arguments()`
-  groups those arguments into shared topics with a user-defined maximum and
-  returns total and direction-specific occurrence and submission frequencies.
-  Direction counts cover the sides requested at extraction. Both functions
-  count submissions with status `"analyzed"` in `metadata$n_analyzed`.
-  Failed submissions include a short reason when using `on_error = "continue"`.
-
-- `get_consultation_submissions()` gains `include_text = TRUE` to retrieve
-  inline submission text, original HTML and absolute document links. This
-  adds a detail request for each distinct published submission URL.
-
-- New `get_consultation_submissions(item_url)` retrieves references to all
-  consultation submissions (Stellungnahmen) for one ministerial draft or bill.
-  It returns a flat tibble with submission and parent references, dates,
-  published authors, full links and numeric support counts. All result pages
-  are fetched; non-public submissions retain missing authors and links.
-
-- Top-level Parliament URL columns now return full URLs. URLs inside nested
-  tables and lists retain their previous format. Existing column names are unchanged;
-  remove manual `https://www.parlament.gv.at` prefixes from downstream code.
-  Detail functions continue accepting both relative paths and full URLs.
-  `get_events()` now extracts livestream URLs and retains the documented
-  secondary `link2` column. Missing or blank URL values in top-level columns
-  are returned as `NA_character_`.
-
-- `get_items()` preserves commas in topic names and other list-column values
-  and returns `eurovoc` as a list-column of character vectors (#49, #50).
-
-- `get_participation()` renames `statements` to `submissions_n` to clarify
-  that the column counts consultation submissions (Stellungnahmen), rather
-  than containing their text. It returns numeric values, including for empty
-  results. Update code using `statements` or the earlier development name
-  `statements_n`.
 
 # ParlAT 0.1.1
 

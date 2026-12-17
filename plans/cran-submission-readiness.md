@@ -1,13 +1,12 @@
 # ParlAT first CRAN submission
 
 **17 December 2026 — release preparation in progress.** Offline tests and
-vignette builds pass. Before submission, confirm the release version and
-repeat cross-platform checks. See sections 2 and 3 for the remaining work.
+vignette builds pass. Repeat local and cross-platform checks for the
+0.2.0 release candidate. See sections 2 and 3 for the remaining work.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
 on `dev-0.2.0`. Results below include subsequent local fixes tested on
-Ubuntu with R 4.6.2. DESCRIPTION still declares `0.1.1.9000`. The branch
-name suggests `0.2.0`, but no release version has been chosen.
+Ubuntu with R 4.6.2. The first CRAN release candidate is `0.2.0`.
 
 This is the single readiness checklist and known-issues log. Record new
 findings with the date, reproduction, status and a link to the relevant
@@ -104,11 +103,12 @@ Extended examples took 31 seconds, including 0.99 seconds for
   declares `GPL-3` directly. Removed the redundant one-line `LICENSE` and
   retained the full licence in `LICENSE.md` and data attribution in
   `inst/COPYRIGHTS`.
-- [ ] **Choose the release version.** Match DESCRIPTION and NEWS. The
-  development NEWS covers the list-column fix and person lookup change.
-  Prepare `cran-comments.md` using `usethis::use_cran_comments()`, exclude it
-  from the build and record first-submission status, tested platforms, NOTE
-  explanations and any relevant method references.
+- [x] **Prepare version 0.2.0 (17 December).** DESCRIPTION and NEWS agree.
+  NEWS highlights changes to URLs, `eurovoc` and `submissions_n`. The
+  4,906,008-byte source archive built offline with both vignettes and
+  passed metadata and spelling checks. The draft
+  [CRAN comments](../cran-comments.md) identify this as the first submission
+  and are excluded from the archive.
 - [x] **Review runtime.** On 16 December, the online extended examples
   passed in 49 seconds at `9b83101`, down from 130 seconds in the previous
   full check (62% less elapsed time). The PDF export downloaded one
@@ -194,6 +194,8 @@ R CMD check --as-cran "$archive"
 - [ ] Repeat the [CI matrix](../.github/workflows/R-CMD-check.yaml) for
   the final release candidate. Run Windows builder checks as appropriate.
   Record versions, elapsed times, errors, warnings, skips and all NOTEs here.
+  Replace the development-build results in `cran-comments.md` with the
+  release candidate results and explain any remaining NOTEs.
 - [ ] Resolve errors and warnings. Fix actionable NOTEs and explain any
   that remain, including first-submission checks. Inspect the built manual
   and installed vignettes. Run live integration tests separately and review
