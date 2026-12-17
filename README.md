@@ -5,24 +5,23 @@
 
 <!-- badges: start -->
 
-[![Project Status: WIP – Initial development is in progress, but there
-has not yet been a stable, usable release suitable for the
-public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html)
+[![Project Status:
+Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/werkstattcodes/ParlAT/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/werkstattcodes/ParlAT/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/werkstattcodes/ParlAT/graph/badge.svg)](https://app.codecov.io/gh/werkstattcodes/ParlAT)
 <!-- badges: end -->
 
-ParlAT gives R users access to open data from the Austrian Parliament.
-Use it to find legislative proposals, committee reports, parliamentary
-meetings, and information about MPs and their mandates. See the “Get
-started” guide for examples and the function reference for available
-filters.
+[ParlAT](https://werkstattcodes.github.io/ParlAT/) gives R users access
+to open data from the Austrian Parliament. Use it to find legislative
+proposals, committee reports, parliamentary meetings, and information
+about MPs and their mandates.
 
-ParlAT is **under development**. Updates may break existing code. Please
-[report bugs on
+ParlAT is actively maintained. Version 0.2.0 introduces changes to URL
+columns and participation counts. See the release notes in `NEWS.md`
+before updating existing code.
+
+Please [report bugs on
 GitHub](https://github.com/werkstattcodes/ParlAT/issues). Neither ParlAT
 nor its author is affiliated with the Austrian Parliament.
 

@@ -139,7 +139,7 @@ expect_row_count <- function(actual, expected, tolerance = 0.1) {
           '{"DATUM_VON":["2024-01-01T00:00:00.000Z","2024-03-01T00:00:00.000Z"]}',
           "application/json"
         ) |>
-        httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") |>
+        httr2::req_user_agent(.parlat_user_agent) |>
         httr2::req_perform()
       httr2::resp_body_json(resp)$count
     },

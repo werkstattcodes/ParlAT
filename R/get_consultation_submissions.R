@@ -112,7 +112,7 @@ get_consultation_submissions <- function(item_url, echo = TRUE, include_text = F
       BEZUG_INR = list(parent$number)
     )) |>
     # Identify this client and allow up to three attempts for retryable errors.
-    httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") |>
+    httr2::req_user_agent(.parlat_user_agent) |>
     httr2::req_retry(max_tries = 3)
 
   if (echo) {

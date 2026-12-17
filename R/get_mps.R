@@ -718,7 +718,7 @@ get_mps <- function(
       `accept-language` = "en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7",
       origin = "https://www.parlament.gv.at"
     ) %>%
-    httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") %>%
+    httr2::req_user_agent(.parlat_user_agent) %>%
     httr2::req_retry(max_tries = 3) %>%
     httr2::req_body_raw(
       body_params,

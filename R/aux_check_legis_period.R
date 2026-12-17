@@ -247,7 +247,7 @@ aux_check_pad_intern_exists <- function(pad_intern) {
   resp <- tryCatch(
     httr2::request(url_check) %>%
       httr2::req_method("HEAD") %>%
-      httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") %>%
+      httr2::req_user_agent(.parlat_user_agent) %>%
       httr2::req_retry(max_tries = 3) %>%
       httr2::req_perform(),
     httr2_http_404 = function(e) NULL

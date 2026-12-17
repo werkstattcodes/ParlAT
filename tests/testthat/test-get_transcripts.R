@@ -96,7 +96,7 @@ test_that("transcript PDF downloads use the shared request policy", {
   )
   expect_identical(
     performed_request$user_agent,
-    "ParlAT R package (http://werk.statt.codes)"
+    "ParlAT R package (https://werkstattcodes.github.io/ParlAT/)"
   )
   expect_identical(performed_request$max_tries, 3)
   expect_identical(performed_request$path, "example.pdf")

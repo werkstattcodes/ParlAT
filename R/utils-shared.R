@@ -1,5 +1,7 @@
 # Shared internal utilities used across the get_*() functions.
 
+.parlat_user_agent <- "ParlAT R package (https://werkstattcodes.github.io/ParlAT/)"
+
 #' Rename columns according to a renaming map
 #'
 #' Applies `renaming_map` (a named character vector of `old_name = new_name`

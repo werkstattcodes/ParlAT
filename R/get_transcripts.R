@@ -24,9 +24,7 @@
     tryCatch(
         {
             httr2::request(.parlat_absolute_url(url)) |>
-                httr2::req_user_agent(
-                    "ParlAT R package (http://werk.statt.codes)"
-                ) |>
+                httr2::req_user_agent(.parlat_user_agent) |>
                 httr2::req_retry(max_tries = 3) |>
                 httr2::req_perform(path = dest_file)
             TRUE
@@ -245,9 +243,7 @@ get_transcripts <- function(
                 body_params,
                 type = "application/json"
             ) %>%
-            httr2::req_user_agent(
-                "ParlAT R package (http://werk.statt.codes)"
-            ) %>%
+            httr2::req_user_agent(.parlat_user_agent) %>%
             httr2::req_retry(max_tries = 3) %>%
             httr2::req_perform()
 
@@ -279,9 +275,7 @@ get_transcripts <- function(
                 body_params,
                 type = "application/json"
             ) %>%
-            httr2::req_user_agent(
-                "ParlAT R package (http://werk.statt.codes)"
-            ) %>%
+            httr2::req_user_agent(.parlat_user_agent) %>%
             httr2::req_retry(max_tries = 3) %>%
             httr2::req_perform()
 

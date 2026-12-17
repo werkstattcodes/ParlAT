@@ -278,7 +278,7 @@ test_that("get_items request excludes browser fingerprint headers", {
 
   expect_identical(
     captured_request$options$useragent,
-    "ParlAT R package (http://werk.statt.codes)"
+    "ParlAT R package (https://werkstattcodes.github.io/ParlAT/)"
   )
   expect_identical(captured_request$policies$retry_max_tries, 3)
   expect_length(

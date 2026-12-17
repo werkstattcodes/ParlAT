@@ -1,8 +1,8 @@
 # ParlAT first CRAN submission
 
-**17 December 2026 — final submission review pending.** Offline tests,
-vignette builds, local and cross-platform checks and the live API suite
-passed for 0.2.0. See section 3 for the remaining steps.
+**17 December 2026 — final submission review pending.** The updated
+0.2.0 archive passed local checks. The cross-platform and full live API
+results predate the user agent change. See section 3.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
 on `dev-0.2.0`. Results below include subsequent local fixes tested on
@@ -21,18 +21,18 @@ also informed the editorial and reviewer recommendations below.
 | --- | --- | --- |
 | Default suite offline | 15 failed expectations and 7 errors | 1,635 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 4,906,008 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 4,905,704 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
-| URL checker | One redirect | All 18 URLs passed |
+| URL checker | One redirect | All 17 URLs passed |
 | Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 1 NOTE |
 
-On 17 December, the local `R CMD check --as-cran` for `0.2.0` at
-`a7d71e9` on Ubuntu 26.04 with R 4.6.2 passed 1,615 expectations in
-133 seconds without warnings or failures. The suite skipped 20 tests
+On 17 December, the local `R CMD check --as-cran` for the updated
+`0.2.0` archive on Ubuntu 26.04 with R 4.6.2 passed 1,615 expectations in
+135 seconds without warnings or failures. The suite skipped 20 tests
 under CRAN conditions and one requiring live API echo output. The only
 NOTE was “New submission” during incoming feasibility. The earlier
 version and licence messages have cleared. Extended examples passed in
-33 seconds. Both manuals, the vignette rebuilds, the fixture screening
+41 seconds. Both manuals, the vignette rebuilds, the fixture screening
 checks and `pkgdown::check_pkgdown()` passed. The installed introductory
 vignette contains all three charts. Some lines in the 69-page PDF manual
 extend into the margin, but no extracted text ran off the page.
@@ -214,9 +214,15 @@ R CMD check --as-cran "$archive"
   `ParlAT` found no match in the current CRAN index, the CRAN archive
   or Bioconductor 3.24 and 3.25 software, annotation, experiment and
   workflow indexes. Recheck if submission is delayed.
+- [x] **Posit follow-up (17 December).** The README now identifies ParlAT
+  as active. All 21 request sites use the package website in a shared
+  user agent. The live index probe returned 2,529 items. The submission
+  comments point to the consultation vignette and its worked example.
+- [ ] Repeat the CI matrix and full live suite after the user agent change.
+  Update the platform results in `cran-comments.md` before submission.
 - [x] **Tested archive.** `ParlAT_0.2.0.tar.gz` lists Roland Schmidt
   as maintainer and GPL-3 as the licence. Its SHA-256 digest is
-  `9d11bad338c31da8f9c5d26cb93f897b374d6eda84fc7e32934382af4701b494`.
+  `b28042ac604b0b7646dafeef9776eda1ce2644819dbfb30f975d38aa7ee1c367`.
 - [ ] Confirm that the maintainer can receive CRAN mail at the address
   in DESCRIPTION and approves release under the reviewed terms.
 - [ ] Upload the tested tarball via the

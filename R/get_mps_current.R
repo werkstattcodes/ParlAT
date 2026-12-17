@@ -938,7 +938,7 @@ get_mps_NR_current_api_request <- function(body_params) {
             origin = "https://www.parlament.gv.at"
         ) %>%
         httr2::req_body_raw(body_params, type = "application/json") %>%
-        httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") %>%
+        httr2::req_user_agent(.parlat_user_agent) %>%
         httr2::req_retry(max_tries = 3) %>%
                 httr2::req_perform()
 }
@@ -1221,7 +1221,7 @@ get_mps_BR_current_api_request <- function(body_params) {
             type = "application/json"
         ) %>%
         httr2::req_body_raw(body_params, type = "application/json") %>%
-        httr2::req_user_agent("ParlAT R package (http://werk.statt.codes)") %>%
+        httr2::req_user_agent(.parlat_user_agent) %>%
         httr2::req_retry(max_tries = 3) %>%
                 httr2::req_perform()
 }

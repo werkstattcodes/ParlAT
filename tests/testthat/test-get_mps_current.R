@@ -54,7 +54,7 @@ test_that("current MP requests exclude browser fingerprint headers", {
   purrr::walk(requests, \(req) {
     expect_identical(
       req$options$useragent,
-      "ParlAT R package (http://werk.statt.codes)"
+      "ParlAT R package (https://werkstattcodes.github.io/ParlAT/)"
     )
     expect_identical(req$policies$retry_max_tries, 3)
     expect_length(
