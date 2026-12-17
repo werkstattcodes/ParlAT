@@ -1,8 +1,8 @@
 # ParlAT first CRAN submission
 
 **17 December 2026 — release preparation in progress.** Offline tests and
-vignette builds pass. Repeat local and cross-platform checks for the
-0.2.0 release candidate. See sections 2 and 3 for the remaining work.
+vignette builds pass. Local and cross-platform checks passed for 0.2.0.
+The separate live API run and final submission review remain open. See sections 2 and 3 for the remaining work.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
 on `dev-0.2.0`. Results below include subsequent local fixes tested on
@@ -17,23 +17,25 @@ also informed the editorial and reviewer recommendations below.
 
 ## 1. Verified changes
 
-| Check | Baseline | Updated development build |
+| Check | Baseline | 0.2.0 release candidate |
 | --- | --- | --- |
 | Default suite offline | 15 failed expectations and 7 errors | 1,635 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 5,550,728 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 4,906,008 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
-| URL checker | One redirect | All 19 URLs passed |
+| URL checker | One redirect | All 18 URLs passed |
 | Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 1 NOTE |
 
-On 17 December, the local `R CMD check --as-cran` at `97ad4f7` passed
-1,615 expectations in 138 seconds with no failures or warnings. The suite
-skipped 20 tests under CRAN conditions and one requiring live API echo
-output. The only NOTE covers incoming feasibility for a first submission,
-the development version (`0.1.1.9000`) and the `GPL-3 + file LICENSE`
-declaration. Both manuals, examples and vignette rebuilds passed.
-Extended examples took 31 seconds, including 0.99 seconds for
-`get_party_colors()` and 2.11 seconds for `get_items()`.
+On 17 December, the local `R CMD check --as-cran` for `0.2.0` at
+`a7d71e9` on Ubuntu 26.04 with R 4.6.2 passed 1,615 expectations in
+133 seconds without warnings or failures. The suite skipped 20 tests
+under CRAN conditions and one requiring live API echo output. The only
+NOTE was “New submission” during incoming feasibility. The earlier
+version and licence messages have cleared. Extended examples passed in
+33 seconds. Both manuals, the vignette rebuilds, the fixture screening
+checks and `pkgdown::check_pkgdown()` passed. The installed introductory
+vignette contains all three charts. Some lines in the 69-page PDF manual
+extend into the margin, but no extracted text ran off the page.
 
 - [x] **Offline tests.** Validation now uses synthetic responses for events
   and items, and recorded legislative periods for MP queries. The previous
@@ -191,15 +193,18 @@ R CMD check --as-cran "$archive"
   R-release step verified the five samples and ran the full recordings
   with 1,635 expectations passed and 14 skipped. The workflow skips manual
   validation, which is covered by the local check.
-- [ ] Repeat the [CI matrix](../.github/workflows/R-CMD-check.yaml) for
-  the final release candidate. Run Windows builder checks as appropriate.
-  Record versions, elapsed times, errors, warnings, skips and all NOTEs here.
-  Replace the development-build results in `cran-comments.md` with the
-  release candidate results and explain any remaining NOTEs.
-- [ ] Resolve errors and warnings. Fix actionable NOTEs and explain any
-  that remain, including first-submission checks. Inspect the built manual
-  and installed vignettes. Run live integration tests separately and review
-  examples with `--run-donttest` in a controlled environment.
+- [x] **Release candidate checks (17 December).** All five jobs in
+  [GitHub Actions](https://github.com/werkstattcodes/ParlAT/actions/runs/49957489844)
+  passed at `a7d71e9`. Each package check reported `Status: OK` with
+  1,635 expectations passed, 14 skips and no errors, warnings or NOTEs.
+  The test suite took 83 seconds on Windows, 79 on macOS and 82 on Ubuntu
+  with R 4.6.2. On Ubuntu it took 64 seconds with R 4.5.3 and 80 seconds
+  with R-devel r91103. The additional Ubuntu R-release run with full
+  fixtures also passed 1,635 expectations with 14 skips.
+- [x] **Review local results.** Both manuals, installed vignettes and
+  extended examples passed review. The draft `cran-comments.md` records
+  the platform results and explains the sole local NOTE.
+- [ ] Run the live API integration suite separately on the release candidate.
 - [ ] Confirm the maintainer address, package name availability, rights and
   approval for release. Upload the tested tarball via the
   [CRAN submission form](https://cran.r-project.org/submit.html), confirm

@@ -4,20 +4,18 @@ ParlAT 0.2.0 is the first submission of this package to CRAN. Earlier
 versions were released on GitHub. ParlAT retrieves and organizes data
 from the Austrian Parliament.
 
-## Checks
+## R CMD check results
 
-The 0.2.0 source package and both vignettes built offline on Ubuntu
-with R 4.6.2.
+On Ubuntu 26.04 with R 4.6.2, `R CMD check --as-cran` reported
+0 errors, 0 warnings and 1 NOTE. The only NOTE was “New submission”
+during the incoming feasibility check.
 
-For the earlier development build (0.1.1.9000, commit 97ad4f7),
-R CMD check --as-cran on Ubuntu with R 4.6.2 reported 0 errors,
-0 warnings and 1 NOTE. The incoming
-feasibility NOTE identified a new submission, the development version
-and a redundant licence file. Version 0.2.0 declares GPL-3 directly and
-removes that file.
+GitHub Actions reported `Status: OK` for all five package checks on
+R 4.6.2 (Windows, macOS and Ubuntu), R 4.5.3 (Ubuntu) and R-devel
+(r91103, Ubuntu). Each passed 1,635 expectations with 14 skips.
 
-The development build also passed checks on Windows and macOS with
-R 4.6.2 and on Ubuntu with R 4.5.3, R 4.6.2 and R-devel (r91103).
+Both vignettes built offline. The PDF and HTML manuals passed, as did
+the extended examples with `--run-donttest`.
 
 ## External services and data
 
