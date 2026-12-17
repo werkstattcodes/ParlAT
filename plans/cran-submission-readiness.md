@@ -1,6 +1,6 @@
 # ParlAT first CRAN submission
 
-**16 December 2026 — release preparation in progress.** Offline tests and
+**17 December 2026 — release preparation in progress.** Offline tests and
 vignette builds pass. Before submission, confirm the release version, rights
 to redistribute recordings and figures, licence wording and cross-platform
 checks. See sections 2 and 3 for the remaining work.
@@ -23,17 +23,19 @@ also informed the editorial and reviewer recommendations below.
 | --- | --- | --- |
 | Default suite offline | 15 failed expectations and 7 errors | 1,635 passed, 14 skipped, no failures or warnings |
 | Source build offline | Failed at the first current-MP request | Both vignettes built, all three charts embedded |
-| Standard gzip archive | 13,297,854 bytes | 5,550,202 bytes, below CRAN's preferred 10 MB |
+| Standard gzip archive | 13,297,854 bytes | 5,550,728 bytes, below CRAN's preferred 10 MB |
 | Archive paths over 100 bytes | 12 files and one directory | None |
 | URL checker | One redirect | All 19 URLs passed |
-| Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 2 NOTEs |
+| Online `R CMD check --as-cran` | 0 errors, 0 warnings, 4 NOTEs | 0 errors, 0 warnings, 1 NOTE |
 
-At `9b83101`, the packaged suite passed 1,612 expectations in 160 seconds
-with no warnings or failures. It skipped 20 tests under CRAN conditions
-and one that requires live API echo output.
-The two NOTEs cover incoming feasibility (first submission, development
-version and licence declaration) and missing HTML Tidy. The PDF manual,
-examples, extended examples and vignette rebuild all passed.
+On 17 December, the local `R CMD check --as-cran` at `97ad4f7` passed
+1,615 expectations in 138 seconds with no failures or warnings. The suite
+skipped 20 tests under CRAN conditions and one requiring live API echo
+output. The only NOTE covers incoming feasibility for a first submission,
+the development version (`0.1.1.9000`) and the `GPL-3 + file LICENSE`
+declaration. Both manuals, examples and vignette rebuilds passed.
+Extended examples took 31 seconds, including 0.99 seconds for
+`get_party_colors()` and 2.11 seconds for `get_items()`.
 
 - [x] **Offline tests.** Validation now uses synthetic responses for events
   and items, and recorded legislative periods for MP queries. The previous
@@ -152,13 +154,21 @@ tar -tzf "$archive" | LC_ALL=C awk 'length($0) > 100'
 R CMD check --as-cran "$archive"
 ```
 
-- [ ] Repeat the HTML manual check with [HTML Tidy](https://www.html-tidy.org/)
-  on PATH. The local machine lacked `tidy`, so R skipped HTML validation.
-  This NOTE leaves the generated HTML unverified.
-- [ ] Check the same candidate on current R-devel and R-release. Review
-  the [CI matrix](../.github/workflows/R-CMD-check.yaml) including Linux,
-  Windows and macOS. Run Windows builder checks as appropriate. Record
-  versions, elapsed times, errors, warnings, skips and all NOTEs here.
+- [x] **HTML manual validation.** On 17 December, [HTML Tidy](https://www.html-tidy.org/)
+  5.8.0 found no issues in the 22 help topics at `97ad4f7`. The full local
+  check reported `checking HTML version of manual ... OK`. Tidy was
+  installed in a temporary directory for this run. Ensure `tidy -v` works
+  in the release environment before repeating the check.
+- [x] [GitHub Actions run 121](https://github.com/werkstattcodes/ParlAT/actions/runs/49933371438)
+  passed all five jobs at `97ad4f7` on 17 December. R 4.6.2 passed on
+  Ubuntu, Windows and macOS. Ubuntu also passed on R 4.5.3 and R-devel
+  r91103. Each package check reported `Status: OK`. The additional Ubuntu
+  R-release step verified the five samples and ran the full recordings
+  with 1,635 expectations passed and 14 skipped. The workflow skips manual
+  validation, which is covered by the local check.
+- [ ] Repeat the [CI matrix](../.github/workflows/R-CMD-check.yaml) for
+  the final release candidate. Run Windows builder checks as appropriate.
+  Record versions, elapsed times, errors, warnings, skips and all NOTEs here.
 - [ ] Resolve errors and warnings. Fix actionable NOTEs and explain any
   that remain, including first-submission checks. Inspect the built manual
   and installed vignettes. Run live integration tests separately and review
