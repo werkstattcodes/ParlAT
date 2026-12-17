@@ -2,12 +2,12 @@ Package: ParlAT
 Type: Package
 Title: Access Open Data from the Austrian Parliament
 Version: 0.1.1.9000
-Authors@R: person("Roland", "Schmidt", email = "rs2903@gmail.com", role = c("aut", "cre"))
+Authors@R: person("Roland", "Schmidt", email = "rs2903@gmail.com", role = c("aut", "cre", "cph"))
 Description: Retrieve open data on members, committees, legislative proposals
     and plenary meetings from the Austrian Parliament. Filter records by date,
     legislative period or parliamentary group. Link proposals to debates and
     votes to study parliamentary activity over time.
-License: GPL-3 + file LICENSE
+License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Imports:

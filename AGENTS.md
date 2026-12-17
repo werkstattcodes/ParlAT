@@ -16,7 +16,7 @@ shapes can change, so parsing code should be defensive and covered by fixtures.
 Current package metadata lives in `DESCRIPTION`:
 
 - Minimum R version: R >= 4.1.0
-- License: GPL-3 + file LICENSE
+- License: GPL-3
 - Main docs: <https://werkstattcodes.github.io/ParlAT/>
 - Source: <https://github.com/werkstattcodes/ParlAT>
 

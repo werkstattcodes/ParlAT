@@ -1,9 +1,8 @@
 # ParlAT first CRAN submission
 
 **17 December 2026 — release preparation in progress.** Offline tests and
-vignette builds pass. Before submission, confirm the release version,
-licence wording and cross-platform
-checks. See sections 2 and 3 for the remaining work.
+vignette builds pass. Before submission, confirm the release version and
+repeat cross-platform checks. See sections 2 and 3 for the remaining work.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
 on `dev-0.2.0`. Results below include subsequent local fixes tested on
@@ -99,10 +98,12 @@ Extended examples took 31 seconds, including 0.99 seconds for
   before adding a new example. Run `python3 tools/sanitize_fixtures.py --check`
   and regenerate item samples after manual changes. The automated checks
   cover known fields and cannot determine the rights to new content.
-- [ ] **Confirm ownership and licensing.** `Authors@R` lists Roland Schmidt
-  as author and maintainer. Confirm the holder before adding the `cph` role
-  recommended by Posit. The one-line `LICENSE` repeats `GPL-3`. If no extra
-  terms apply, declare `GPL-3` alone and remove the redundant licence file.
+- [x] **Confirm ownership and licensing (17 December).** Roland Schmidt
+  confirmed sole copyright ownership of the package code. `Authors@R`
+  lists him as author, maintainer and copyright holder. DESCRIPTION now
+  declares `GPL-3` directly. Removed the redundant one-line `LICENSE` and
+  retained the full licence in `LICENSE.md` and data attribution in
+  `inst/COPYRIGHTS`.
 - [ ] **Choose the release version.** Match DESCRIPTION and NEWS. The
   development NEWS covers the list-column fix and person lookup change.
   Prepare `cran-comments.md` using `usethis::use_cran_comments()`, exclude it
