@@ -1,4 +1,4 @@
-# Exercise public outputs against the unmodified recorded API responses.
+# Exercise public outputs against the offline fixtures or live API responses.
 expect_full_url_columns <- function(result, columns) {
   expect_true(all(columns %in% names(result)))
   for (column in columns) {

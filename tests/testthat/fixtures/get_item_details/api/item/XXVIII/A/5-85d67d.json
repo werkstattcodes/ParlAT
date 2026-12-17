@@ -1,47 +1,6 @@
 {
-    "pagetype": "geschichtsseite",
-    "meta": {
-        "description": "Versagen des Vertrauens gegenüber der Bundesregierung (5/A(E))",
-        "generationTime": "Thu Apr 02 23:21:17 UTC 2026",
-        "keywords": "\"Bundesregierung III. Sonstiges\", \"Misstrauensanträge\"",
-        "lang": "de",
-        "title": "Versagen des Vertrauens gegenüber der Bundesregierung (5/A(E)) | Parlament Österreich",
-        "openGraph": {
-            "image": "https://www.parlament.gv.at/static/img/og.png",
-            "title": "Versagen des Vertrauens gegenüber der Bundesregierung | Parlament Österreich",
-            "description": "5/A(E)"
-        },
-        "scripts": [
-
-        ],
-        "styles": [
-
-        ]
-    },
     "content": {
-        "breadcrumbs": [
-            {
-                "title": "Start",
-                "url": "/"
-            },
-            {
-                "title": "Gegenstände",
-                "url": "/recherchieren/gegenstaende/"
-            },
-            {
-                "title": "Nationalrat - XXVIII. GP",
-                "url": "/recherchieren/gegenstaende/?NRBR=NR&GP_CODE=XXVIII"
-            },
-            {
-                "title": "Selbständiger Entschließungsantrag",
-                "url": "/recherchieren/gegenstaende/?NRBR=NR&GP_CODE=XXVIII&VHG=ANTR&VHG3=AE&DOKTYP=A(E)"
-            },
-            {
-                "title": "5/A(E)"
-            }
-        ],
         "type": "Selbständiger Entschließungsantrag",
-        "sntype": "Selbständiger Entschließungsantrag",
         "title": "Versagen des Vertrauens gegenüber der Bundesregierung",
         "zitation": "5/A(E)",
         "description": "Antrag der Abgeordneten Christian Hafenecker, MA, Kolleginnen und Kollegen betreffend Versagen des Vertrauens gegenüber der Bundesregierung",
@@ -49,21 +8,10 @@
         "ityp": "A",
         "inr": 5,
         "doktyp": "A(E)",
-        "update": "2026-04-03T01:21:09",
-        "nr_gp_code": "XXVIII",
-        "intranet": "N",
-        "group": "1",
-        "deleted": false,
         "einlangen": "2024-10-24T00:00:00",
-        "history_ind": 2,
-        "vhg_fertig": "J",
-        "vhg_fertig_docs": "J",
-        "process": "J",
-        "statementsstate": "9 Keine Begutachtung bei dem Doktyp \"A(E)\" möglich",
-        "approvalstate": "9 Keine Zustimmung bei dem Doktyp \"A(E)\" möglich",
         "status": {
             "number": 5,
-            "description": "Entschließungsantrag abgelehnt (<a href=\"/gegenstand/XXVIII/I/8\">8 d.B.<\/a>)",
+            "description": "Entschließungsantrag abgelehnt (<a href=\"/gegenstand/XXVIII/I/8\">8 d.B.</a>)",
             "documents": [
                 {
                     "title": "Berichterstattung",
@@ -80,23 +28,6 @@
                 }
             ]
         },
-        "progress": [
-            {
-                "name": "Einbringung NR",
-                "id": 1,
-                "empty": false
-            },
-            {
-                "name": "Ausschussberatungen NR",
-                "id": 3,
-                "empty": false
-            },
-            {
-                "name": "Plenarberatungen NR",
-                "id": 4,
-                "empty": false
-            }
-        ],
         "phase": [
             {
                 "name": "Einbringung NR",
@@ -109,7 +40,7 @@
                     },
                     {
                         "date": "24.10.2024",
-                        "text": "Vorgesehen für den <a href=\"/ausschuss/XXVIII/A-BU/1/00907\">Budgetausschuss<\/a>"
+                        "text": "Vorgesehen für den <a href=\"/ausschuss/XXVIII/A-BU/1/00907\">Budgetausschuss</a>"
                     },
                     {
                         "date": "24.10.2024",
@@ -117,7 +48,7 @@
                     },
                     {
                         "date": "24.10.2024",
-                        "text": "<a href=\"/gegenstand/XXVIII/NRSITZ/1\">1. Sitzung des Nationalrates<\/a>: Mitteilung der Einbringung",
+                        "text": "<a href=\"/gegenstand/XXVIII/NRSITZ/1\">1. Sitzung des Nationalrates</a>: Mitteilung der Einbringung",
                         "fsth": [
                             {
                                 "gp_code": "XXVIII",
@@ -131,9 +62,7 @@
                         ]
                     }
                 ],
-                "documents": [
-
-                ]
+                "documents": []
             },
             {
                 "name": "Ausschussberatungen NR",
@@ -141,7 +70,7 @@
                 "stages": [
                     {
                         "date": "24.10.2024",
-                        "text": "<a href=\"/gegenstand/XXVIII/NRSITZ/2\">2. Sitzung des Nationalrates<\/a>: Zuweisung an den <a href=\"/ausschuss/XXVIII/A-BU/1/00907\">Budgetausschuss<\/a>",
+                        "text": "<a href=\"/gegenstand/XXVIII/NRSITZ/2\">2. Sitzung des Nationalrates</a>: Zuweisung an den <a href=\"/ausschuss/XXVIII/A-BU/1/00907\">Budgetausschuss</a>",
                         "fsth": [
                             {
                                 "gp_code": "XXVIII",
@@ -156,12 +85,12 @@
                     },
                     {
                         "date": "14.11.2024",
-                        "text": "Budgetausschuss: Bericht <a href=\"/gegenstand/XXVIII/I/8\">8 d.B.<\/a>",
+                        "text": "Budgetausschuss: Bericht <a href=\"/gegenstand/XXVIII/I/8\">8 d.B.</a>",
                         "priority": 1
                     },
                     {
                         "date": "14.11.2024",
-                        "text": "Budgetausschuss: auf <a href=\"/dokument/XXVIII/A-BU/1/00907/TO_16438060.html\">Tagesordnung<\/a> in der <a href=\"/ausschuss/XXVIII/A-BU/1/00907?selectedStage=105&selectedSession=2&selectedDate=14112024\">2. Sitzung des Ausschusses<\/a>"
+                        "text": "Budgetausschuss: auf <a href=\"/dokument/XXVIII/A-BU/1/00907/TO_16438060.html\">Tagesordnung</a> in der <a href=\"/ausschuss/XXVIII/A-BU/1/00907?selectedStage=105&selectedSession=2&selectedDate=14112024\">2. Sitzung des Ausschusses</a>"
                     }
                 ],
                 "documents": [
@@ -194,7 +123,7 @@
                 "stages": [
                     {
                         "date": "20.11.2024",
-                        "text": "Auf der <a href=\"/dokument/XXVIII/NRSITZ/3/TO_16432630.html\">Tagesordnung<\/a> der <a href=\"/gegenstand/XXVIII/NRSITZ/3\">3. Sitzung des Nationalrates<\/a>"
+                        "text": "Auf der <a href=\"/dokument/XXVIII/NRSITZ/3/TO_16432630.html\">Tagesordnung</a> der <a href=\"/gegenstand/XXVIII/NRSITZ/3\">3. Sitzung des Nationalrates</a>"
                     },
                     {
                         "date": "20.11.2024",
@@ -238,7 +167,7 @@
                                 ],
                                 "rows": [
                                     [
-                                        "<a href=\"/person/78586\" target=\"_blank\">Christian Hafenecker, MA (F)<\/a>",
+                                        "<a href=\"/person/78586\" target=\"_blank\">Christian Hafenecker, MA (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -265,7 +194,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/5439\" target=\"_blank\">Dr. Christian Stocker (V)<\/a>",
+                                        "<a href=\"/person/5439\" target=\"_blank\">Dr. Christian Stocker (V)</a>",
                                         "Pro",
                                         [
                                             {
@@ -283,7 +212,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/3717\" target=\"_blank\">Ing. Mag. Volker Reifenberger (F)<\/a>",
+                                        "<a href=\"/person/3717\" target=\"_blank\">Ing. Mag. Volker Reifenberger (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -301,7 +230,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/5639\" target=\"_blank\">Julia Elisabeth Herr (S)<\/a>",
+                                        "<a href=\"/person/5639\" target=\"_blank\">Julia Elisabeth Herr (S)</a>",
                                         "Pro",
                                         [
                                             {
@@ -319,7 +248,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/30650\" target=\"_blank\">Elisabeth Heiß (F)<\/a>",
+                                        "<a href=\"/person/30650\" target=\"_blank\">Elisabeth Heiß (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -337,7 +266,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/83125\" target=\"_blank\">Dr. Nikolaus Scherak, MA (N)<\/a>",
+                                        "<a href=\"/person/83125\" target=\"_blank\">Dr. Nikolaus Scherak, MA (N)</a>",
                                         "Pro",
                                         [
                                             {
@@ -355,7 +284,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/83101\" target=\"_blank\">Sigrid Maurer, BA (G)<\/a>",
+                                        "<a href=\"/person/83101\" target=\"_blank\">Sigrid Maurer, BA (G)</a>",
                                         "Pro",
                                         [
                                             {
@@ -373,7 +302,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/55227\" target=\"_blank\">Mag. Michael Hammer (V)<\/a>",
+                                        "<a href=\"/person/55227\" target=\"_blank\">Mag. Michael Hammer (V)</a>",
                                         "Pro",
                                         [
                                             {
@@ -391,7 +320,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/22694\" target=\"_blank\">Mag. Jörg Leichtfried (S)<\/a>",
+                                        "<a href=\"/person/22694\" target=\"_blank\">Mag. Jörg Leichtfried (S)</a>",
                                         "Pro",
                                         [
                                             {
@@ -409,7 +338,7 @@
                                         }
                                     ],
                                     [
-                                        "<a href=\"/person/30720\" target=\"_blank\">Mag. Dr. Wolfgang Hattmannsdorfer (V)<\/a>",
+                                        "<a href=\"/person/30720\" target=\"_blank\">Mag. Dr. Wolfgang Hattmannsdorfer (V)</a>",
                                         "Pro",
                                         [
                                             {
@@ -432,7 +361,7 @@
                     },
                     {
                         "date": "20.11.2024",
-                        "text": "3. Sitzung des Nationalrates: Abstimmung: Antrag, den ablehnenden Ausschussbericht zur Kenntnis zu nehmen: <b>angenommen<\/b><br>Dafür: ÖVP, SPÖ, NEOS, GRÜNE, dagegen: FPÖ",
+                        "text": "3. Sitzung des Nationalrates: Abstimmung: Antrag, den ablehnenden Ausschussbericht zur Kenntnis zu nehmen: <b>angenommen</b><br>Dafür: ÖVP, SPÖ, NEOS, GRÜNE, dagegen: FPÖ",
                         "priority": 1,
                         "fsth": [
                             {
@@ -447,9 +376,7 @@
                         ]
                     }
                 ],
-                "documents": [
-
-                ],
+                "documents": [],
                 "correspondence": [
                     {
                         "additional": false,
@@ -501,26 +428,6 @@
                 }
             }
         ],
-        "correspondence": [
-            {
-                "additional": false,
-                "title": "Neu im Budgetausschuss",
-                "date": "28.10.2024",
-                "url": "/aktuelles/pk/jahr_2024/pk1012#XXVIII_A_00005"
-            },
-            {
-                "additional": false,
-                "title": "Nationalrat: FPÖ dürfte mit Misstrauensantrag gegen die Regierung allein bleiben",
-                "date": "14.11.2024",
-                "url": "/aktuelles/pk/jahr_2024/pk1043#XXVIII_A_00005"
-            },
-            {
-                "additional": false,
-                "title": "Nationalrat versagt Übergangsregierung nicht das Vertrauen",
-                "date": "20.11.2024",
-                "url": "/aktuelles/pk/jahr_2024/pk1055#XXVIII_A_00005"
-            }
-        ],
         "topics": {
             "rendertype": "bubbles",
             "data": {
@@ -568,6 +475,8 @@
                     }
                 ]
             }
-        }
+        },
+        "statementsstate": "",
+        "approvalstate": ""
     }
 }

@@ -1,0 +1,21 @@
+ParlAT data sources and attribution
+
+Source: Austrian Parliament (Parlamentsdirektion), Open Data
+https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html
+Licence for the open data: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The tests use selected 2026 API responses concerning parliamentary business,
+sittings, transcripts, events, committees, members and mandates. ParlAT
+shortens request paths, selects fields, replaces text and samples some large
+responses. Examples of consultation submissions, participation, person
+searches and Federal Assembly sittings use synthetic records. Test fixtures
+are for software testing and should not be used for research.
+
+The three saved charts in the introductory vignette use data retrieved on
+16 December 2026. ParlAT groups and counts plenary meetings, legislative
+initiatives and questions and plots the results.
+
+The package licence covers ParlAT code. Parliament's dataset-specific
+terms apply to the underlying data. Check those terms before reusing data
+returned by live requests, especially third-party submissions and documents.

@@ -47,7 +47,14 @@ install.packages("ParlAT")
 ParlAT queries the same API that powers Parliament’s search interface.
 Check Parliament’s [dataset descriptions and licensing
 terms](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html)
-before reusing the data. Most datasets are available under CC BY 4.0.
+before reusing the data. Terms vary by dataset and field.
+
+The test fixtures and vignette charts use open data from the Austrian
+Parliament (Parlamentsdirektion) under [CC BY
+4.0](https://creativecommons.org/licenses/by/4.0/). ParlAT samples and
+edits responses, substitutes synthetic examples and aggregates data for
+charts. See `system.file("COPYRIGHTS", package = "ParlAT")` for the data
+sources and changes.
 
 ### Datasets and functions
 

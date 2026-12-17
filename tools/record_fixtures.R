@@ -3,7 +3,7 @@
 #
 # This script captures real API responses and saves them as fixtures for
 # mocked testing. Run this script to:
-# - Initially populate fixtures for all test scenarios
+# - Exercise test scenarios against the live API
 # - Refresh fixtures when the API changes
 #
 # Usage:
@@ -15,6 +15,11 @@
 # to the Austrian Parliament API.
 
 library(httptest2)
+
+# Recording requires Python 3 (standard library only). Only reviewed paths
+# are refreshed. Synthetic examples keep their fixed counts and identifiers.
+tools_dir <- "tools"
+source(file.path(tools_dir, "capture_fixtures.R"), local = TRUE)
 
 # Load package functions
 devtools::load_all()
@@ -38,46 +43,25 @@ record_fixtures <- function(func_name, ...) {
     return(invisible(NULL))
   }
 
-  fixture_dir <- file.path(fixture_base, func_name)
-
-  # Clear existing fixtures for clean recording
-  if (dir.exists(fixture_dir)) {
-    unlink(fixture_dir, recursive = TRUE)
-  }
-  dir.create(fixture_dir, recursive = TRUE)
-
-  message("\n========================================")
   message("Recording fixtures for: ", func_name)
-  message("========================================")
-
-  # Set the mock path to the fixture directory, then start capturing
-  # Note: start_capturing() takes simplify, NOT a directory path
-  httptest2::.mockPaths(fixture_dir)
-  httptest2::start_capturing()
-  on.exit(
-    {
-      httptest2::stop_capturing()
-      httptest2::.mockPaths(NULL)
-    },
-    add = TRUE
-  )
-
   exprs <- rlang::enquos(...)
-  for (i in seq_along(exprs)) {
-    expr <- exprs[[i]]
-    expr_text <- rlang::quo_text(expr)
-    message(sprintf("  [%d/%d] %s", i, length(exprs), substr(expr_text, 1, 60)))
+  capture_fixtures(func_name, {
+    for (i in seq_along(exprs)) {
+      expr <- exprs[[i]]
+      expr_text <- rlang::quo_text(expr)
+      message(sprintf("  [%d/%d] %s", i, length(exprs), substr(expr_text, 1, 60)))
 
-    tryCatch(
-      {
-        result <- rlang::eval_tidy(expr)
-        message("        -> OK")
-      },
-      error = function(e) {
-        message("        -> ERROR: ", e$message)
-      }
-    )
-  }
+      tryCatch(
+        {
+          result <- rlang::eval_tidy(expr)
+          message("        -> OK")
+        },
+        error = function(e) {
+          message("        -> ERROR: ", e$message)
+        }
+      )
+    }
+  })
 }
 
 # ============================================================================

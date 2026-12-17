@@ -1,47 +1,6 @@
 {
-    "pagetype": "geschichtsseite",
-    "meta": {
-        "description": "Gefahrgutbeförderungsgesetz, Änderung (1833 d.B.)",
-        "generationTime": "Fri Apr 24 19:01:57 UTC 2026",
-        "keywords": "\"Verkehr V. Sonstiges\"",
-        "lang": "de",
-        "title": "Gefahrgutbeförderungsgesetz, Änderung (1833 d.B.) | Parlament Österreich",
-        "openGraph": {
-            "image": "https://www.parlament.gv.at/static/img/og.png",
-            "title": "Gefahrgutbeförderungsgesetz, Änderung | Parlament Österreich",
-            "description": "1833 d.B."
-        },
-        "scripts": [
-
-        ],
-        "styles": [
-
-        ]
-    },
     "content": {
-        "breadcrumbs": [
-            {
-                "title": "Start",
-                "url": "/"
-            },
-            {
-                "title": "Gesetzesinitiativen",
-                "url": "/recherchieren/gegenstaende/gesetzesinitiativen/"
-            },
-            {
-                "title": "Nationalrat - XX. GP",
-                "url": "/recherchieren/gegenstaende/gesetzesinitiativen/?GP=XX"
-            },
-            {
-                "title": "Regierungsvorlage: Bundes(verfassungs)gesetz",
-                "url": "/recherchieren/gegenstaende/gesetzesinitiativen/?GP=XX&RGES=RV"
-            },
-            {
-                "title": "1833 d.B."
-            }
-        ],
         "type": "Regierungsvorlage: Bundes(verfassungs)gesetz",
-        "sntype": "Regierungsvorlage: Bundes(verfassungs)gesetz",
         "title": "Gefahrgutbeförderungsgesetz, Änderung",
         "zitation": "1833 d.B.",
         "description": "Bundesgesetz, mit dem das Gefahrgutbeförderungsgesetz, BGBl. I Nr. 145/1998, geändert wird (GGBG-Novelle 1999)",
@@ -49,75 +8,10 @@
         "ityp": "I",
         "inr": 1833,
         "doktyp": "RV",
-        "update": "2026-04-24T21:01:44",
-        "nr_gp_code": "XX",
-        "intranet": "N",
-        "group": "1",
-        "deleted": false,
         "einlangen": "1999-05-17T00:00:00",
-        "history_ind": 2,
-        "vhg_fertig": "J",
-        "vhg_fertig_docs": "J",
-        "process": "J",
-        "statementsstate": "0",
-        "approvalstate": "9 Keine Zustimmung bei dem Doktyp \"RV\" möglich",
-        "statements": {
-            "new": 0,
-            "documents": [
-
-            ],
-            "filter": {
-                "rendertype": "filter",
-                "data": {
-                    "type": "FILTER",
-                    "resultLayout": "TABLE",
-                    "hasForm": true,
-                    "hasList": true,
-                    "label": "Stellungnahmen",
-                    "pagesize": 20,
-                    "definition": {
-                        "bez": "FP_142_vhg",
-                        "listeId": 142,
-                        "params": {
-                            "BEZUG_GP_CODE": [
-                                "XX"
-                            ],
-                            "BEZUG_ITYP": [
-                                "I"
-                            ],
-                            "BEZUG_INR": [
-                                1833
-                            ]
-                        },
-                        "fixedParams": {
-                            "BEZUG_GP_CODE": [
-                                "XX"
-                            ],
-                            "BEZUG_ITYP": [
-                                "I"
-                            ],
-                            "BEZUG_INR": [
-                                1833
-                            ]
-                        },
-                        "hideDimensions": [
-                            "BEZUG_GP_CODE",
-                            "BEZUG_ITYP",
-                            "BEZUG_INR"
-                        ],
-                        "hideColumns": [
-                            "16",
-                            "17"
-                        ],
-                        "sortrnr": 5,
-                        "ascDesc": "DESC"
-                    }
-                }
-            }
-        },
         "status": {
             "number": 5,
-            "description": "Kein Einspruch<br>174. Sitzung des Nationalrates: Gesetzesvorschlag in dritter Lesung <b>angenommen<\/b>, Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE",
+            "description": "Kein Einspruch<br>174. Sitzung des Nationalrates: Gesetzesvorschlag in dritter Lesung <b>angenommen</b>, Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE",
             "bgbllinks": [
                 {
                     "title": "Bundesgesetzblatt I Nr. 108/1999",
@@ -131,38 +25,6 @@
                 }
             ]
         },
-        "progress": [
-            {
-                "name": "Einlangen NR",
-                "id": 1,
-                "empty": false
-            },
-            {
-                "name": "Ausschussberatungen NR",
-                "id": 3,
-                "empty": false
-            },
-            {
-                "name": "Plenarberatungen NR",
-                "id": 4,
-                "empty": false
-            },
-            {
-                "name": "Einlangen BR",
-                "id": 5,
-                "empty": false
-            },
-            {
-                "name": "Ausschussberatungen BR",
-                "id": 6,
-                "empty": false
-            },
-            {
-                "name": "Plenarberatungen BR",
-                "id": 7,
-                "empty": false
-            }
-        ],
         "phase": [
             {
                 "name": "Einlangen NR",
@@ -175,11 +37,11 @@
                     },
                     {
                         "date": "17.05.1999",
-                        "text": "Vorgesehen für den <a href=\"/ausschuss/XX/A-VE/1/00201\">Verkehrsausschuß<\/a>"
+                        "text": "Vorgesehen für den <a href=\"/ausschuss/XX/A-VE/1/00201\">Verkehrsausschuß</a>"
                     },
                     {
                         "date": "19.05.1999",
-                        "text": "<a href=\"/gegenstand/XX/NRSITZ/169\">169. Sitzung des Nationalrates<\/a>: Mitteilung des Einlangens",
+                        "text": "<a href=\"/gegenstand/XX/NRSITZ/169\">169. Sitzung des Nationalrates</a>: Mitteilung des Einlangens",
                         "fsth": [
                             {
                                 "gp_code": "XX",
@@ -192,9 +54,7 @@
                         ]
                     }
                 ],
-                "documents": [
-
-                ]
+                "documents": []
             },
             {
                 "name": "Ausschussberatungen NR",
@@ -202,7 +62,7 @@
                 "stages": [
                     {
                         "date": "20.05.1999",
-                        "text": "<a href=\"/gegenstand/XX/NRSITZ/170\">170. Sitzung des Nationalrates<\/a>: Zuweisung an den <a href=\"/ausschuss/XX/A-VE/1/00201\">Verkehrsausschuß<\/a>",
+                        "text": "<a href=\"/gegenstand/XX/NRSITZ/170\">170. Sitzung des Nationalrates</a>: Zuweisung an den <a href=\"/ausschuss/XX/A-VE/1/00201\">Verkehrsausschuß</a>",
                         "fsth": [
                             {
                                 "gp_code": "XX",
@@ -216,11 +76,11 @@
                     },
                     {
                         "date": "09.06.1999",
-                        "text": "Verkehrsausschuß: auf <a href=\"/dokument/XX/A-VE/1/00201/TO_00607444.html\">Tagesordnung<\/a> in der <a href=\"/ausschuss/XX/A-VE/1/00201?selectedStage=105&selectedSession=18&selectedDate=09061999\">18. Sitzung des Ausschusses<\/a>"
+                        "text": "Verkehrsausschuß: auf <a href=\"/dokument/XX/A-VE/1/00201/TO_00607444.html\">Tagesordnung</a> in der <a href=\"/ausschuss/XX/A-VE/1/00201?selectedStage=105&selectedSession=18&selectedDate=09061999\">18. Sitzung des Ausschusses</a>"
                     },
                     {
                         "date": "09.06.1999",
-                        "text": "Verkehrsausschuß: Bericht <a href=\"/gegenstand/XX/I/1932\">1932 d.B.<\/a>",
+                        "text": "Verkehrsausschuß: Bericht <a href=\"/gegenstand/XX/I/1932\">1932 d.B.</a>",
                         "priority": 1
                     }
                 ],
@@ -246,7 +106,7 @@
                 "stages": [
                     {
                         "date": "16.06.1999",
-                        "text": "Auf der <a href=\"/dokument/XX/NRSITZ/174/TO.html\">Tagesordnung<\/a> der <a href=\"/gegenstand/XX/NRSITZ/174\">174. Sitzung des Nationalrates<\/a>"
+                        "text": "Auf der <a href=\"/dokument/XX/NRSITZ/174/TO.html\">Tagesordnung</a> der <a href=\"/gegenstand/XX/NRSITZ/174\">174. Sitzung des Nationalrates</a>"
                     },
                     {
                         "date": "16.06.1999",
@@ -264,7 +124,7 @@
                     },
                     {
                         "date": "16.06.1999",
-                        "text": "174. Sitzung des Nationalrates: Gesetzesvorschlag in zweiter Lesung <b>angenommen<\/b><br>Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE"
+                        "text": "174. Sitzung des Nationalrates: Gesetzesvorschlag in zweiter Lesung <b>angenommen</b><br>Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE"
                     },
                     {
                         "date": "16.06.1999",
@@ -308,7 +168,7 @@
                                 ],
                                 "rows": [
                                     [
-                                        "<a href=\"/person/2857\" target=\"_blank\">Mag. Reinhard Firlinger (F)<\/a>",
+                                        "<a href=\"/person/2857\" target=\"_blank\">Mag. Reinhard Firlinger (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -323,7 +183,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/1155\" target=\"_blank\">Rudolf Parnigoni (S)<\/a>",
+                                        "<a href=\"/person/1155\" target=\"_blank\">Rudolf Parnigoni (S)</a>",
                                         "Pro",
                                         [
                                             {
@@ -338,7 +198,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/59\" target=\"_blank\">Mag. Thomas Barmüller (L)<\/a>",
+                                        "<a href=\"/person/59\" target=\"_blank\">Mag. Thomas Barmüller (L)</a>",
                                         "Contra",
                                         [
                                             {
@@ -353,7 +213,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/943\" target=\"_blank\">Dipl.-Vw. Dr. Dieter Lukesch (V)<\/a>",
+                                        "<a href=\"/person/943\" target=\"_blank\">Dipl.-Vw. Dr. Dieter Lukesch (V)</a>",
                                         "Pro",
                                         [
                                             {
@@ -368,7 +228,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/2853\" target=\"_blank\">Dr. Gabriela Moser (G)<\/a>",
+                                        "<a href=\"/person/2853\" target=\"_blank\">Dr. Gabriela Moser (G)</a>",
                                         "Contra",
                                         [
                                             {
@@ -383,7 +243,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/1833\" target=\"_blank\">Winfried Seidinger (S)<\/a>",
+                                        "<a href=\"/person/1833\" target=\"_blank\">Winfried Seidinger (S)</a>",
                                         "Pro",
                                         [
                                             {
@@ -398,7 +258,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/2839\" target=\"_blank\">Franz Lafer (F)<\/a>",
+                                        "<a href=\"/person/2839\" target=\"_blank\">Franz Lafer (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -413,7 +273,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/1424\" target=\"_blank\">Kurt Wallner (S)<\/a>",
+                                        "<a href=\"/person/1424\" target=\"_blank\">Kurt Wallner (S)</a>",
                                         "Pro",
                                         [
                                             {
@@ -428,7 +288,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/2843\" target=\"_blank\">Dr. Susanne Preisinger (F)<\/a>",
+                                        "<a href=\"/person/2843\" target=\"_blank\">Dr. Susanne Preisinger (F)</a>",
                                         "Contra",
                                         [
                                             {
@@ -448,7 +308,7 @@
                     },
                     {
                         "date": "16.06.1999",
-                        "text": "174. Sitzung des Nationalrates: Gesetzesvorschlag in dritter Lesung <b>angenommen<\/b><br>Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE",
+                        "text": "174. Sitzung des Nationalrates: Gesetzesvorschlag in dritter Lesung <b>angenommen</b><br>Dafür: SPÖ, ÖVP, dagegen: F, L, GRÜNE",
                         "priority": 1
                     },
                     {
@@ -456,9 +316,7 @@
                         "text": "Übermittlung des Beschlusses an den Bundesrat"
                     }
                 ],
-                "documents": [
-
-                ],
+                "documents": [],
                 "vote": {
                     "result": [
                         {
@@ -517,9 +375,7 @@
                         "priority": 1
                     }
                 ],
-                "documents": [
-
-                ]
+                "documents": []
             },
             {
                 "name": "Ausschussberatungen BR",
@@ -527,11 +383,11 @@
                 "stages": [
                     {
                         "date": "22.06.1999",
-                        "text": "Zuweisung an den <a href=\"/ausschuss/BR/A-WS-BR/1/00224\">Ausschuss für Wissenschaft und Verkehr des Bundesrates<\/a>"
+                        "text": "Zuweisung an den <a href=\"/ausschuss/BR/A-WS-BR/1/00224\">Ausschuss für Wissenschaft und Verkehr des Bundesrates</a>"
                     },
                     {
                         "date": "29.06.1999",
-                        "text": "Ausschuss für Wissenschaft und Verkehr des Bundesrates: Bericht <a href=\"/gegenstand/BR/I-BR/6001\">6001/BR d.B.<\/a>",
+                        "text": "Ausschuss für Wissenschaft und Verkehr des Bundesrates: Bericht <a href=\"/gegenstand/BR/I-BR/6001\">6001/BR d.B.</a>",
                         "priority": 1
                     }
                 ],
@@ -557,11 +413,11 @@
                 "stages": [
                     {
                         "date": "01.07.1999",
-                        "text": "Auf der Tagesordnung der <a href=\"/gegenstand/BR/BRSITZ/656\">656. Sitzung<\/a>"
+                        "text": "Auf der Tagesordnung der <a href=\"/gegenstand/BR/BRSITZ/656\">656. Sitzung</a>"
                     },
                     {
                         "date": "01.07.1999",
-                        "text": "656. Sitzung: Berichterstattung durch den Bundesrat <a href=\"/person/2902\" target=\"_blank\">Horst Freiberger<\/a>",
+                        "text": "656. Sitzung: Berichterstattung durch den Bundesrat <a href=\"/person/2902\" target=\"_blank\">Horst Freiberger</a>",
                         "fsth": [
                             {
                                 "gp_code": "BR",
@@ -629,7 +485,7 @@
                                 ],
                                 "rows": [
                                     [
-                                        "<a href=\"/person/2902\" target=\"_blank\">Horst Freiberger<\/a>",
+                                        "<a href=\"/person/2902\" target=\"_blank\">Horst Freiberger</a>",
                                         null,
                                         [
                                             {
@@ -644,7 +500,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/3672\" target=\"_blank\">Engelbert Weilharter<\/a>",
+                                        "<a href=\"/person/3672\" target=\"_blank\">Engelbert Weilharter</a>",
                                         null,
                                         [
                                             {
@@ -659,7 +515,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/6155\" target=\"_blank\">Dr. Ferdinand Maier<\/a>",
+                                        "<a href=\"/person/6155\" target=\"_blank\">Dr. Ferdinand Maier</a>",
                                         null,
                                         [
                                             {
@@ -674,7 +530,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/5097\" target=\"_blank\">Herbert Thumpser<\/a>",
+                                        "<a href=\"/person/5097\" target=\"_blank\">Herbert Thumpser</a>",
                                         null,
                                         [
                                             {
@@ -689,7 +545,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/6816\" target=\"_blank\">Mag. Christof Neuner<\/a>",
+                                        "<a href=\"/person/6816\" target=\"_blank\">Mag. Christof Neuner</a>",
                                         null,
                                         [
                                             {
@@ -704,7 +560,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/5715\" target=\"_blank\">Johann Ledolter<\/a>",
+                                        "<a href=\"/person/5715\" target=\"_blank\">Johann Ledolter</a>",
                                         null,
                                         [
                                             {
@@ -719,7 +575,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/7236\" target=\"_blank\">Mag. Eduard Mainoni<\/a>",
+                                        "<a href=\"/person/7236\" target=\"_blank\">Mag. Eduard Mainoni</a>",
                                         null,
                                         [
                                             {
@@ -734,7 +590,7 @@
                                         null
                                     ],
                                     [
-                                        "<a href=\"/person/2873\" target=\"_blank\">Dr. Caspar Einem<\/a>",
+                                        "<a href=\"/person/2873\" target=\"_blank\">Dr. Caspar Einem</a>",
                                         null,
                                         [
                                             {
@@ -754,7 +610,7 @@
                     },
                     {
                         "date": "01.07.1999",
-                        "text": "656. Sitzung: Antrag, keinen Einspruch zu erheben, <b>angenommen<\/b>",
+                        "text": "656. Sitzung: Antrag, keinen Einspruch zu erheben, <b>angenommen</b>",
                         "priority": 1,
                         "fsth": [
                             {
@@ -800,29 +656,6 @@
                     {
                         "link": "/dokument/XX/I/1833/fnameorig_140760.html",
                         "type": "HTML"
-                    }
-                ]
-            }
-        ],
-        "preconst": [
-            {
-                "gp_code": "XX",
-                "ityp": "ME",
-                "inr": 343,
-                "zukz": null,
-                "betreff": "GGBG-Novelle 1999, Änderung",
-                "zitation": "343/ME",
-                "description": "Ministerialentwurf betreffend Bundesgesetz, mit dem das Gefahrgutbeförderungsgesetz, BGBl.I Nr. 145/1998 geändert wird ( GGBG-Novelle 1999 )",
-                "url": "/gegenstand/XX/ME/343",
-                "documents": [
-                    {
-                        "title": "Entwurf gescannt",
-                        "documents": [
-                            {
-                                "link": "/dokument/XX/ME/343/imfname_137587.pdf",
-                                "type": "PDF"
-                            }
-                        ]
                     }
                 ]
             }
@@ -914,6 +747,8 @@
                     }
                 ]
             }
-        }
+        },
+        "statementsstate": "",
+        "approvalstate": ""
     }
 }

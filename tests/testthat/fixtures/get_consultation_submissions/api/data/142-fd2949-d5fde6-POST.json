@@ -1,6 +1,5 @@
 {
     "pages": 0,
-    "lastSync": "2026-09-13 17:32:48.0",
     "count": 0,
     "header": [
         {
@@ -204,7 +203,5 @@
             "feld_name": "VHG"
         }
     ],
-    "rows": [
-
-    ]
+    "rows": []
 }

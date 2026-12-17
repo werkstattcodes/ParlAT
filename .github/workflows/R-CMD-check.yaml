@@ -73,6 +73,8 @@ jobs:
         if: matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release'
         # Let the project .Rprofile activate the renv library populated during setup.
         run: |
+          python3 tools/sanitize_fixtures.py --check
+          Rscript tools/check_fixture_capture.R
           Rscript tools/sample_item_fixtures.R
           git diff --exit-code -- tests/testthat/fixtures/get_items_sample
           Rscript -e 'testthat::test_local(stop_on_failure = TRUE)'

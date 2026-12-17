@@ -5,7 +5,7 @@
 #   1. Mocked (default): Uses httptest2 fixtures for fast offline testing
 #   2. Live (PARLAT_LIVE_API=true): Makes real API calls
 #   3. Recording (PARLAT_RECORD_FIXTURES=true): Makes real API calls AND saves
-#      responses as fixtures for future mocked testing
+#      screened fixtures from a checkout with Python 3
 
 # Validation tests only need a successful, empty search response.
 empty_filter_response <- function(req) {
@@ -39,7 +39,7 @@ empty_filter_response <- function(req) {
 #' In mocked mode (default), uses httptest2 fixtures from the specified subdirectory.
 #' In live mode (PARLAT_LIVE_API=true), makes real API calls.
 #' In recording mode (PARLAT_RECORD_FIXTURES=true), makes real API calls and
-#' saves responses as fixtures.
+#' screens responses before saving fixtures.
 #'
 #' @param expr An expression containing API calls to execute
 #' @param fixture_subdir Subdirectory within fixtures/ containing mock responses
@@ -48,18 +48,9 @@ run_api_call <- function(expr, fixture_subdir = NULL) {
   if (.parlat_recording() && !is.null(fixture_subdir)) {
     # Recording mode: make real API calls and save responses as fixtures
     skip_if_offline()
-    fixture_path <- file.path(.httptest2_fixtures(), fixture_subdir)
-    if (!dir.exists(fixture_path)) {
-      dir.create(fixture_path, recursive = TRUE)
-    }
-    old_paths <- httptest2::.mockPaths()
-    httptest2::.mockPaths(fixture_path)
-    httptest2::start_capturing()
-    on.exit({
-      httptest2::stop_capturing()
-      httptest2::.mockPaths(old_paths)
-    })
-    force(expr)
+    tools_dir <- testthat::test_path("..", "..", "tools")
+    source(file.path(tools_dir, "capture_fixtures.R"), local = TRUE)
+    capture_fixtures(fixture_subdir, expr)
   } else if (.parlat_live_api()) {
     # Live mode: skip if offline, then execute real API call
     skip_if_offline()

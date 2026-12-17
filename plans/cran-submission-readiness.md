@@ -1,8 +1,8 @@
 # ParlAT first CRAN submission
 
 **17 December 2026 — release preparation in progress.** Offline tests and
-vignette builds pass. Before submission, confirm the release version, rights
-to redistribute recordings and figures, licence wording and cross-platform
+vignette builds pass. Before submission, confirm the release version,
+licence wording and cross-platform
 checks. See sections 2 and 3 for the remaining work.
 
 The baseline was [e5bf9ca](https://github.com/werkstattcodes/ParlAT/commit/e5bf9ca)
@@ -52,12 +52,12 @@ Extended examples took 31 seconds, including 0.99 seconds for
   when refreshing the published graphs. Reference links now use public URLs.
 - [x] **Fixture portability and size.** The [redactor](../inst/httptest2/redact.R)
   shortens detail URLs for capture and playback without replacing links
-  in JSON. All 21 moved recordings match their originals byte for byte.
+  in JSON. The initial move preserved all 21 responses byte for byte.
   [#43](https://github.com/werkstattcodes/ParlAT/issues/43) remains open
-  pending integration. The source archive omits eight unused event responses,
-  one live-only MP response and ten legacy HTML pages. The files remain in
-  Git. The source archive also substitutes smaller samples for five item
-  responses as described in section 2. Recheck the exclusions after
+  pending integration. The source archive omits eight unused event responses
+  and one live-only MP response. Ten obsolete HTML pages have since been
+  removed from the checkout. The source archive also substitutes smaller
+  samples for five item responses as described in section 2. Recheck the exclusions after
   recording new fixtures.
 - [x] **Package and README.** Corrected title case, rewrote DESCRIPTION,
   updated the development installation command and added future CRAN
@@ -71,10 +71,34 @@ Extended examples took 31 seconds, including 0.99 seconds for
 
 ## 2. Prepare the release candidate
 
-- [ ] **Confirm redistribution rights.** Review retained JSON, HTML and
-  vignette output against [Parliament's dataset-specific terms](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html).
-  Document attribution and modifications, remove unnecessary personal data
-  and substitute synthetic examples wherever permissions are unclear.
+- [x] **Reduce redistribution risks (17 December).** Replaced consultation
+  lists, submission text and attachments, participation, person search,
+  Federal Assembly and guest examples with synthetic records. Retained
+  names and mandate data needed for MP tests. Removed profile contact and
+  media fields, embedded consultation data, search subjects and written
+  question titles in meeting and activity results. Removed the obsolete
+  HTML responses and a tracked vignette cache with 77,208 question records.
+  See [COPYRIGHTS](../inst/COPYRIGHTS) for attribution and modifications.
+  Both offline suites passed 1,635 expectations with 14 skips and no warnings
+  or failures. The source archive contained 454 fixtures.
+- [x] **Review question metadata and chart (17 December).** Parliament's
+  [written-question terms](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/datensatz-schriftliche-anfragen-nr/index.html)
+  cover the retained National Council metadata under CC BY 4.0 and exclude
+  titles, summaries, documents and full texts. The
+  [dataset catalogue](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html)
+  lists no equivalent licence for oral questions. Keep the attributed
+  vignette chart because it shows only counts by party and legislative
+  period. We assess this as low risk and will proceed with submission
+  on that basis. Revisit the assessment if the chart starts showing
+  individual records. Earlier Git history and published archives remain
+  outside this cleanup.
+- **When refreshing fixtures**, both recording modes use a temporary
+  directory and [screen the results](../tools/sanitize_fixtures.py) with
+  Python 3 (standard library only). New request paths and changed filter
+  columns require review. Check the dataset terms and extend the policy
+  before adding a new example. Run `python3 tools/sanitize_fixtures.py --check`
+  and regenerate item samples after manual changes. The automated checks
+  cover known fields and cannot determine the rights to new content.
 - [ ] **Confirm ownership and licensing.** `Authors@R` lists Roland Schmidt
   as author and maintainer. Confirm the holder before adding the `cph` role
   recommended by Posit. The one-line `LICENSE` repeats `GPL-3`. If no extra
@@ -111,9 +135,9 @@ Extended examples took 31 seconds, including 0.99 seconds for
   in the vignette returned results in a live run.
 - [x] **Reduce archive size.** On 16 December the source archive shrank
   from 9,526,695 to 5,550,202 bytes (42%). The checkout uses all five
-  original `get_items()` recordings. The archive uses 33–109 rows per
-  recording for six tests of filters and output structure. All tests,
-  exact-count recordings and MP data remain unchanged. Separate offline
+  full-length `get_items()` recordings. The archive uses 33–109 rows per
+  recording for six tests of filters and output structure. Sampling preserved
+  all tests, exact-count recordings and MP data. Separate offline
   runs of `testthat::test_local()` in the checkout and extracted archive
   each passed 1,635 expectations with 14 skips and no warnings or failures.
   The per-test traces differed only in the five recording paths.

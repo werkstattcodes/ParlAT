@@ -64,6 +64,10 @@ jobs:
           source("tools/record_fixtures.R")
         shell: Rscript {0}
 
+      - name: Screen refreshed fixtures
+        if: ${{ github.event.inputs.refresh_fixtures == 'true' && success() }}
+        run: python3 tools/sanitize_fixtures.py --check
+
       - name: Commit updated fixtures
         if: ${{ github.event.inputs.refresh_fixtures == 'true' && success() }}
         uses: stefanzweifel/git-auto-commit-action@v5

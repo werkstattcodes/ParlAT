@@ -32,7 +32,9 @@ knitr::opts_chunk$set(eval = live, collapse = TRUE, comment = "#>")
 This guide shows how to retrieve and analyze open data from the Austrian
 Parliament. Run the examples in order with an internet connection. The
 charts use data retrieved on 16 December 2026 from the
-[Austrian Parliament](https://www.parlament.gv.at/recherchieren/open-data/).
+[Austrian Parliament (Parlamentsdirektion)](https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html).
+ParlAT grouped and counted the records to create the three charts.
+The source open data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 To refresh the examples when knitting this vignette, set
 `PARLAT_LIVE_API=true` before rendering. Package builds use the saved charts
 by default. See the [function reference](https://werkstattcodes.github.io/ParlAT/reference/index.html)
